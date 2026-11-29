@@ -370,6 +370,7 @@ select::-ms-expand { display: none; }
 .page-head h1 { font-size: var(--hero-title-size); line-height: var(--heading-leading); letter-spacing: var(--title-tracking); }
 .page-head h1 .serif { font-size: 1em; }
 .stock-page .page-head h1 { margin-top: 0; }
+.stock-page .car-media > .badge:not(.badge-featured) { display: none; }
 
 .estoque-layout { display: grid; grid-template-columns: 258px minmax(0,1fr); gap: var(--grid-gap); align-items: start; padding: var(--section-padding) 0; }
 @media (min-width: 1200px) {
@@ -390,7 +391,8 @@ select::-ms-expand { display: none; }
 .check input:checked { background: var(--accent); border-color: var(--accent); }
 .check input:checked::after { content: '✓'; color: var(--accent-ink); font-size: 11px; font-weight: 700; }
 .check .cnt { margin-left: auto; font-family: var(--mono); font-size: var(--caption-size); color: var(--txt-3); line-height: var(--caption-leading); }
-.f-select { width: 100%; height: var(--control-height); padding: 7px 12px; line-height: var(--body-leading); background: var(--surface); border: 1px solid var(--field-border); border-radius: var(--control-radius); color: var(--txt); font-size: var(--body-size); font-family: inherit; }
+.f-select { width: 100%; height: var(--control-height); padding: 7px 12px; line-height: var(--body-leading); background-color: var(--surface); border: 1px solid var(--field-border); border-radius: var(--control-radius); color: var(--txt); font-size: var(--body-size); font-family: inherit; }
+select.f-select { padding-right: 32px; background-position: right 12px center; }
 .f-select::placeholder, .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--txt-3); opacity: 1; }
 .range-val { display: flex; justify-content: space-between; font-family: var(--mono); font-size: var(--caption-size); color: var(--txt); margin-bottom: 12px; letter-spacing: .02em; line-height: var(--caption-leading); }
 .range-val span:first-child { color: var(--txt-3); }

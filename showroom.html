@@ -30,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=showroom-v2-20261117">
+  <link rel="stylesheet" href="assets/styles.css?v=showroom-filtros-20261129">
   <link rel="stylesheet" href="assets/institucional.css?v=carrosseis-20261111">
 
   <script type="application/ld+json">
@@ -72,6 +72,15 @@
         </div>
 
         <label class="check rodizio-toggle"><input type="checkbox" id="f-rodizio"> Isento de rodízio <span class="cnt" id="rodizio-cnt"></span></label>
+
+        <div class="fgroup">
+          <label for="f-blindagem">Blindagem</label>
+          <select id="f-blindagem" class="f-select">
+            <option value="">Todos os veículos</option>
+            <option value="true">Blindado</option>
+            <option value="false">Não blindado</option>
+          </select>
+        </div>
 
         <details class="stock-refinements" id="stock-refinements" open><summary>Refinar por marca, preço e mais</summary>
         <div class="fgroup">
@@ -144,13 +153,14 @@
     wideFilters.addEventListener('change', syncFilterPanel);
 
     const limites = { preco: Math.ceil(Math.max(...CARROS.map(c => c.preco)) / 10000) * 10000, ano: Math.min(...CARROS.map(c => c.ano)), km: Math.ceil(Math.max(...CARROS.map(c => c.km ?? 0)) / 5000) * 5000 };
-    const state = { search:'', marcas:new Set(), carrocerias:new Set(), combustiveis:new Set(), preco:limites.preco, ano:limites.ano, km:limites.km, rodizio:false, sort:'relevancia' };
+    const state = { search:'', marcas:new Set(), carrocerias:new Set(), combustiveis:new Set(), preco:limites.preco, ano:limites.ano, km:limites.km, rodizio:false, blindado:'', sort:'relevancia' };
 
     // pré-preenche via querystring vindo da home
     const qs = new URLSearchParams(location.search);
     if (qs.get('marca')) state.marcas.add(qs.get('marca'));
     if (qs.get('carroceria')) state.carrocerias.add(qs.get('carroceria'));
     if (qs.get('rodizio')) state.rodizio = true;
+    if (['true', 'false'].includes(qs.get('blindado'))) state.blindado = qs.get('blindado');
     if (qs.get('precoMax')) state.preco = +qs.get('precoMax');
 
     // helper contagem
@@ -174,6 +184,9 @@
     checkGroup('f-carrocerias', CARROCERIAS, state.carrocerias, 'carroceria');
     checkGroup('f-combustiveis', COMBUSTIVEIS, state.combustiveis, 'combustivel');
 
+    const bEl = document.getElementById('f-blindagem'); bEl.value = state.blindado;
+    bEl.addEventListener('change', () => { state.blindado = bEl.value; render(); });
+
     // sliders
     const rEl = document.getElementById('f-rodizio'); rEl.checked = state.rodizio;
     document.getElementById('rodizio-cnt').textContent = CARROS.filter(isentoRodizio).length;
@@ -187,7 +200,7 @@
     document.getElementById('f-search').addEventListener('input', e => { state.search = e.target.value.toLowerCase(); render(); });
     document.getElementById('f-sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
     document.getElementById('clear-filters').addEventListener('click', () => {
-      state.search=''; state.rodizio=false; state.marcas.clear(); state.carrocerias.clear(); state.combustiveis.clear();
+      state.search=''; state.rodizio=false; state.blindado=''; bEl.value=''; state.marcas.clear(); state.carrocerias.clear(); state.combustiveis.clear();
       state.preco=limites.preco; state.ano=limites.ano; state.km=limites.km; state.sort='relevancia';
       document.getElementById('f-search').value=''; pEl.value=limites.preco; aEl.value=limites.ano; kEl.value=limites.km;
       document.getElementById('f-sort').value='relevancia';
@@ -201,6 +214,7 @@
         if (!hay.includes(state.search)) return false;
       }
       if (state.rodizio && !isentoRodizio(c)) return false;
+      if (state.blindado && c.blindado !== (state.blindado === 'true')) return false;
       if (state.marcas.size && !state.marcas.has(c.marca)) return false;
       if (state.carrocerias.size && !state.carrocerias.has(c.carroceria)) return false;
       if (state.combustiveis.size && !state.combustiveis.has(c.combustivel)) return false;
@@ -224,6 +238,7 @@
     function activeChips() {
       const chips = [];
       if (state.rodizio) chips.push(['rodizio','Isento de rodízio']);
+      if (state.blindado) chips.push(['blindado', state.blindado === 'true' ? 'Blindado' : 'Não blindado']);
       state.marcas.forEach(m => chips.push(['marca',m]));
       state.carrocerias.forEach(m => chips.push(['carroceria',m]));
       state.combustiveis.forEach(m => chips.push(['combustivel',m]));
@@ -231,10 +246,11 @@
       if (state.ano > limites.ano) chips.push(['ano', 'A partir de '+state.ano]);
       if (state.km < limites.km) chips.push(['km', 'Até '+state.km.toLocaleString('pt-BR')+' km']);
       const box = document.getElementById('active-filters');
-      box.innerHTML = chips.map(([k,v]) => `<span class="fchip">${v} <button data-k="${k}" data-v="${v}">✕</button></span>`).join('');
+      box.innerHTML = chips.map(([k,v]) => `<span class="fchip">${v} <button data-k="${k}" data-v="${v}" aria-label="Remover filtro">✕</button></span>`).join('');
       box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         const k=b.dataset.k, v=b.dataset.v;
         if (k==='rodizio') { state.rodizio=false; rEl.checked=false; }
+        else if (k==='blindado') { state.blindado=''; bEl.value=''; }
         else if (k==='marca') state.marcas.delete(v);
         else if (k==='carroceria') state.carrocerias.delete(v);
         else if (k==='combustivel') state.combustiveis.delete(v);
