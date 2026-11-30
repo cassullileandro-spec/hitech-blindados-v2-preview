@@ -764,7 +764,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .brand-filter-list { display: flex; flex-direction: column; }
 .brand-filter-list .brand-filter { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--txt-2); cursor: pointer; transition: color .2s; }
 .brand-filter-list .brand-filter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.brand-filter-list .brand-filter-name { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; text-transform: uppercase; }
+.brand-filter-list .brand-filter-name { font-size: var(--aux-size); line-height: var(--body-leading); font-weight: 400; text-transform: uppercase; }
 .brand-filter-list .cnt { font-family: var(--mono); font-size: var(--caption-size); color: var(--txt-3); }
 .brand-filter-list .brand-filter:hover, .brand-filter-list .brand-filter:has(input:checked) { color: var(--txt); }
 .brand-filter-list .brand-filter:has(input:checked) .brand-filter-name { color: var(--accent); }
