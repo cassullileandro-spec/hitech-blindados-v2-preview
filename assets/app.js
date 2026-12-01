@@ -1,5 +1,5 @@
 /* ============================================================
-   Hi-Tech Blindados — Protótipo — lógica compartilhada
+   Hi-Tech Blindagens — Protótipo — lógica compartilhada
    ============================================================ */
 
 const CONTACT_MESSAGES = {
@@ -9,7 +9,7 @@ const CONTACT_MESSAGES = {
   revisao: 'Olá! Gostaria de agendar a revisão da blindagem do meu veículo.',
   consignacao: 'Olá! Gostaria de conversar sobre a venda ou consignação do meu veículo.',
   jeep: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem certificada Jeep.',
-  caoa: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem homologada CAOA.',
+  caoa: 'Olá! Gostaria de conhecer os modelos e as condições da parceria de blindagem CAOA Chery.',
   gwm: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem certificada GWM.',
   ram: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem homologada RAM.',
   empresa: 'Olá! Gostaria de conhecer melhor a Hi-Tech e seus serviços.',
@@ -28,7 +28,7 @@ const SITE_PAGES = [
   ['blindagem', 'blindagem.html', 'Processo de blindagem'],
   ['estoque', 'showroom.html', 'Showroom'],
   ['empresa', 'empresa.html', 'A Hi-Tech'],
-  ['homologacoes', 'homologacoes.html', 'Homologações'],
+  ['homologacoes', 'homologacoes.html', 'Certificações'],
   ['assistencia', 'assistencia.html', 'Assistência'],
   ['blog', 'blog.html', 'Insights'], // nome provisório (call 17/11); a URL muda junto quando o nome for definido
   ['contato', 'contato.html', 'Contato']
@@ -96,8 +96,8 @@ function renderChrome(active) {
     </filter>
   </defs></svg>
   <header class="header ${overMedia ? 'over-media' : ''}"><div class="wrap">
-    <a href="index.html" class="logo" aria-label="Hi-Tech Blindados">
-      <img src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindados">
+    <a href="index.html" class="logo" aria-label="Hi-Tech Blindagens">
+      <img src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindagens">
     </a>
     <nav class="nav" aria-label="Navegação principal">
       ${SITE_PAGES.map(([key, href, label]) => `<a href="${href}"${current === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
@@ -108,12 +108,13 @@ function renderChrome(active) {
 
   const footer = `
   <footer class="footer" id="contato"><div class="wrap">
-    <div class="footer-invitation">
-      <div class="footer-intro">
+    <div class="footer-invitation${isHome ? ' footer-invitation--simple' : ''}">
+${isHome ? '' : `      <div class="footer-intro">
         <p class="footer-intro-title">Conte com a gente em cada etapa.</p>
         <p>Converse sobre blindagem, escolha do veículo ou assistência. Nossa equipe orienta o seu próximo passo.</p>
         <div class="footer-team"><img src="assets/media/logo-hitech.webp" alt="" width="96" height="48" loading="lazy"><div><strong>Equipe Hi-Tech</strong><span>Atendimento e orientação</span></div></div>
       </div>
+`}
       <div class="footer-cta">
         <h2>Seu próximo passo começa com uma conversa.</h2>
         <a href="${whatsappLink('empresa')}" class="btn btn-primary" data-contact="empresa">Falar com a Hi-Tech <span aria-hidden="true">↗</span></a>
@@ -121,8 +122,7 @@ function renderChrome(active) {
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="logo" aria-label="Hi-Tech Blindados"><img src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindados"></a>
-        <p>Fábrica própria, showroom e assistência para acompanhar você.</p>
+        <a href="index.html" class="logo" aria-label="Hi-Tech Blindagens"><img src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindagens"></a>
         <div class="socials">
           <a href="https://www.facebook.com/hitechblindados/" target="_blank" rel="noopener" aria-label="Facebook">${I.fb}</a>
           <a href="https://www.instagram.com/hitech.blindagens/" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>
@@ -133,35 +133,27 @@ function renderChrome(active) {
         ${SITE_PAGES.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
         <li><a href="trabalhe-conosco.html"${active === 'carreiras' ? ' aria-current="page"' : ''}>Trabalhe conosco</a></li>
       </ul></div>
-      <div><h4>Serviços</h4><ul>
-        <li><a href="blindagem.html">Blindagem de veículos</a></li>
-        <li><a href="assistencia.html">Assistência técnica</a></li>
-        <li><a href="assistencia.html#revisoes">Revisão de blindados</a></li>
-        <li><a href="${whatsappLink('consignacao')}" data-contact="consignacao">Consignação</a></li>
-        <li><a href="documentos.html">Documentação</a></li>
-        <li><a href="iso-14001.html">ISO 14001</a></li>
-      </ul></div>
-      <div class="footer-units"><h4>Conheça nossas unidades</h4><div class="footer-maps">
+      <div class="footer-units"><h4>Conheça nossa estrutura</h4><div class="footer-maps">
         <div class="footer-location">
           <iframe title="Mapa do Showroom Aeroporto Hi-Tech" src="https://www.google.com/maps?q=Av.+Washington+Luis,+5670,+Sao+Paulo,+SP&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <p class="addr"><b>Showroom Aeroporto</b><br>Av. Washington Luís, 5670<br>Jardim Aeroporto — São Paulo/SP<br><a href="tel:+551132027777">(11) 3202-7777</a></p>
+          <p class="addr"><b>Showroom Hi-Tech · Aeroporto</b><br>Av. Washington Luís, 5670<br>Jardim Aeroporto — São Paulo/SP<br><a href="https://wa.me/5511975548105">WhatsApp da loja: (11) 97554-8105</a></p>
           <a href="https://www.google.com/maps/search/?api=1&query=Av.+Washington+Luis+5670+Sao+Paulo" class="footer-unit-link" target="_blank" rel="noopener">Como chegar ↗</a>
         </div>
         <div class="footer-location">
           <iframe title="Mapa da fábrica e assistência Hi-Tech" src="https://www.google.com/maps?q=Rua+Barao+de+Monte+Santo,+426,+Sao+Paulo,+SP&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <p class="addr"><b>Fábrica e assistência</b><br>Rua Barão de Monte Santo, 426<br>Moóca — São Paulo/SP<br><a href="tel:+551132027676">(11) 3202-7676</a></p>
+          <p class="addr"><b>Hi-Tech Mooca · Produção e pós-venda</b><br>Rua Barão de Monte Santo, 426<br>Mooca — São Paulo/SP · CEP 03123-020<br><a href="https://wa.me/5511975305417">WhatsApp pós-venda: (11) 97530-5417</a></p>
           <a href="https://www.google.com/maps/search/?api=1&query=Rua+Barao+de+Monte+Santo+426+Sao+Paulo" class="footer-unit-link" target="_blank" rel="noopener">Como chegar ↗</a>
         </div>
       </div>
       </div>
     </div>
     <div class="footer-bot">
-      <span>© ${new Date().getFullYear()} Hi-Tech Blindados</span>
-      <span>Design & desenvolvimento — RNW</span>
+      <span>© ${new Date().getFullYear()} Hi-Tech Blindagens</span>
+      <a href="mailto:hitech@hitechblindados.com.br">hitech@hitechblindados.com.br</a><span>Design & desenvolvimento — RNW</span>
     </div>
   </div></footer>
   <a href="${whatsappLink(current === 'estoque' ? 'estoque' : CONTACT_MESSAGES[active] ? active : 'blindagem')}" class="wa-float" aria-label="Falar com a Hi-Tech pelo WhatsApp"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></a>
-  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo escuro"><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>`;
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo escuro"><svg class="theme-brightness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>`;
 
   document.getElementById('site-header').innerHTML = header;
   document.getElementById('site-footer').innerHTML = footer;
@@ -192,7 +184,7 @@ function renderChrome(active) {
   menu.innerHTML = `
     ${SITE_PAGES.map(([key, href, label]) => `<a class="mm-link" href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     <div class="mm-foot">
-      <div class="mm-phone">Showroom Aeroporto · (11) 3202-7777</div>
+      <div class="mm-phone">Showroom Hi-Tech · (11) 97554-8105</div>
       <a href="${whatsappLink('blindagem')}" class="btn btn-quote btn-lg btn-block" data-contact="blindagem"><span>Faça seu orçamento</span></a>
     </div>`;
   document.body.appendChild(menu);

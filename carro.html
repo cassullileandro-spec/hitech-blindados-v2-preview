@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{if(sessionStorage.getItem('htpre'))document.documentElement.classList.add('pre-skip')}catch(e){}</script>
-  <title>Veículo Blindado NIII-A — Hi-Tech Blindados</title>
-  <meta name="description" content="Veículo blindado nível NIII-A à venda na Hi-Tech Blindados, São Paulo. Ficha técnica completa, galeria de fotos, simulação de financiamento e negociação pelo WhatsApp.">
+  <title>Veículo Blindado NIII-A — Hi-Tech Blindagens</title>
+  <meta name="description" content="Veículo blindado nível NIII-A à venda na Hi-Tech Blindagens, São Paulo. Ficha técnica completa, galeria de fotos, simulação de financiamento e negociação pelo WhatsApp.">
 
   <meta name="theme-color" content="#F4F6F8">
   <script src="assets/theme.js?v=cards-frios-20261111-r10"></script>
@@ -15,10 +15,10 @@
   <link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp">
 
   <meta property="og:type" content="product">
-  <meta property="og:site_name" content="Hi-Tech Blindados">
+  <meta property="og:site_name" content="Hi-Tech Blindagens">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Veículo Blindado NIII-A — Hi-Tech Blindados">
-  <meta property="og:description" content="Veículo blindado nível NIII-A à venda na Hi-Tech Blindados, São Paulo.">
+  <meta property="og:title" content="Veículo Blindado NIII-A — Hi-Tech Blindagens">
+  <meta property="og:description" content="Veículo blindado nível NIII-A à venda na Hi-Tech Blindagens, São Paulo.">
   <meta property="og:image" content="https://cassullileandro-spec.github.io/hitech-blindados-v2-preview/assets/media/estoque/caoa-chery-tiggo-7-pro/01.webp">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -28,14 +28,14 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=showroom-v2-20261117">
+  <link rel="stylesheet" href="assets/styles.css?v=home-planilha-20261130">
   <link rel="stylesheet" href="assets/institucional.css?v=carrosseis-20261111">
 </head>
 <body class="vehicle-page">
   <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
   <div class="preloader" id="preloader" role="status" aria-label="Carregando">
     <div class="pre-logo-wrap">
-      <img class="pre-base" src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindados" width="250" height="128">
+      <img class="pre-base" src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindagens" width="250" height="128">
       <img class="pre-fill" src="assets/media/logo-hitech.webp" alt="" aria-hidden="true" width="250" height="128">
     </div>
   </div>
@@ -60,7 +60,7 @@
 
   <script src="assets/data.js?v=showroom-20261127"></script>
   <script src="assets/galerias.js?v=estoque-webp-2"></script>
-  <script src="assets/app.js?v=iso14001-20261117"></script>
+  <script src="assets/app.js?v=home-planilha-20261130"></script>
   <script>
     renderChrome();
     document.getElementById('rel-all').innerHTML = 'Ver showroom ' + I.arrow;
@@ -68,12 +68,12 @@
     const id = new URLSearchParams(location.search).get('id') || CARROS[0].id;
     const c = CARROS.find(x => x.id === id);
     if (!c) {
-      document.title = 'Veículo indisponível — Hi-Tech Blindados';
+      document.title = 'Veículo indisponível — Hi-Tech Blindagens';
       document.getElementById('pdp').innerHTML = '<h1>Veículo indisponível.</h1><p>Este anúncio não está no showroom atual.</p><a class="btn btn-primary" href="showroom.html">Explorar showroom atual</a>';
       document.getElementById('relacionados').closest('section').hidden = true;
     } else {
     const protecao = armorLabel(c);
-    document.title = `${c.marca} ${c.modelo} — ${protecao} — Hi-Tech Blindados`;
+    document.title = `${c.marca} ${c.modelo} — ${protecao} — Hi-Tech Blindagens`;
 
     document.getElementById('crumb').innerHTML =
       `<a href="index.html">Início</a> / <a href="showroom.html">Showroom</a> / <span>${c.marca} ${c.modelo}</span>`;
@@ -86,7 +86,7 @@
     // ===== SEO/GEO por veículo: meta dinâmico + JSON-LD (Vehicle/Product) =====
     (function seo() {
       const url = `https://cassullileandro-spec.github.io/hitech-blindados-v2-preview/carro.html?id=${c.id}`;
-      const desc = `${c.marca} ${c.modelo} ${c.versao}, ${protecao}, ${c.ano}, ${fmtKm(c.km)}, ${c.cambio || 'Câmbio sob consulta'}, ${c.combustivel}. À venda por ${fmtPrice(c.preco)} na Hi-Tech Blindados, São Paulo. ${c.resumo}`;
+      const desc = `${c.marca} ${c.modelo} ${c.versao}, ${protecao}, ${c.ano}, ${fmtKm(c.km)}, ${c.cambio || 'Câmbio sob consulta'}, ${c.combustivel}. À venda por ${fmtPrice(c.preco)} na Hi-Tech Blindagens, São Paulo. ${c.resumo}`;
       const setMeta = (sel, val) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', val); };
       setMeta('meta[name="description"]', desc);
       setMeta('meta[property="og:title"]', `${c.marca} ${c.modelo} — ${protecao} — ${fmtPrice(c.preco)}`);
@@ -122,7 +122,7 @@
           "availability": c.disponibilidade === "sob_consulta" ? undefined : "https://schema.org/InStock",
           "itemCondition": c.condicao === "Novo" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
           "url": url,
-          "seller": { "@type": "AutoDealer", "name": "Hi-Tech Blindados", "telephone": "+551132027777", "areaServed": "São Paulo" }
+          "seller": { "@type": "AutoDealer", "name": "Hi-Tech Blindagens", "telephone": "+551132027777", "areaServed": "São Paulo" }
         },
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Blindagem", "value": protecao }

@@ -1,0 +1,315 @@
+{
+  "source": "Alteracoes_Home_Site_HiTech.xlsx, TEXTOS – LEANDRO, 30/11/2026",
+  "brands": [
+    {
+      "id": "jeep",
+      "slug": "jeep",
+      "name": "Jeep",
+      "label": "Homologação Jeep",
+      "title": "Proteção com o respaldo do programa Jeep.",
+      "text": "A Hi-Tech é blindadora homologada pela Jeep no Brasil e tem certificado de qualidade Stellantis. Veículos novos e seminovos podem participar, após avaliação e conforme as regras do programa.",
+      "benefits": [
+        "Garantia de fábrica Jeep preservada após a blindagem.",
+        "5 anos de garantia da blindagem.",
+        "Blindagem que pode entrar no financiamento do seu Jeep 0 km."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 610 2048 828\" width=\"2048\" height=\"828\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/filtros/jeep.svg\" width=\"2048\" height=\"2048\"></image></svg>",
+      "models": [
+        {
+          "name": "Compass",
+          "image": "assets/media/modelos-homologados/jeep-compass.webp",
+          "alt": "Ilustração do Compass prata, de perfil"
+        },
+        {
+          "name": "Commander",
+          "image": "assets/media/modelos-homologados/jeep-commander.webp",
+          "alt": "Ilustração do Commander prata, de perfil"
+        }
+      ],
+      "program_url": "https://www.jeep.com.br/proprietarios/blindagem.html",
+      "conditions": "A garantia da montadora cobre os componentes não alterados. Os componentes modificados passam à cobertura da blindadora, conforme as regras do programa e do manual da blindagem.",
+      "models_text": "Compass e Commander, novos ou seminovos, após avaliação de elegibilidade.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a Jeep?",
+          "answer": "A Hi-Tech é blindadora homologada pela Jeep no Brasil e tem certificado de qualidade Stellantis. Veículos novos e seminovos podem participar, após avaliação e conforme as regras do programa."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu Jeep?",
+          "answer": "Compass e Commander, novos ou seminovos, após avaliação de elegibilidade. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu Jeep blindado?",
+          "answer": "A garantia da montadora cobre os componentes não alterados. Os componentes modificados passam à cobertura da blindadora, conforme as regras do programa e do manual da blindagem. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem homologada Jeep | Hi-Tech Blindagens",
+      "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028."
+    },
+    {
+      "id": "caoa",
+      "slug": "caoa-chery",
+      "name": "CAOA Chery",
+      "label": "Parceria exclusiva",
+      "title": "Uma parceria construída com confiança. Uma exclusividade que faz a diferença.",
+      "text": "A Hi-Tech é a parceira exclusiva de blindagem da CAOA Chery e a primeira parceira de blindagem da história da CAOA. Uma relação de confiança que segue com o mesmo cuidado em cada projeto.",
+      "benefits": [
+        "Blindagem realizada pela parceira exclusiva CAOA Chery.",
+        "Uma das marcas que mais crescem no Brasil, entre as líderes em vendas ao consumidor final.",
+        "Rede de concessionárias em todo o país."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 2048 786\" width=\"2048\" height=\"786\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/filtros/chery.svg\" width=\"2048\" height=\"786\"></image></svg>",
+      "models": [
+        {
+          "name": "Tiggo 7 Pro",
+          "image": "assets/media/modelos-homologados/caoa-chery-tiggo-7-pro.webp",
+          "alt": "Ilustração do Tiggo 7 Pro prata, de perfil"
+        }
+      ],
+      "program_url": null,
+      "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
+      "models_text": "Informe modelo, versão e ano do seu CAOA Chery para consultar a configuração de blindagem disponível.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a CAOA Chery?",
+          "answer": "A Hi-Tech é a parceira exclusiva de blindagem da CAOA Chery e a primeira parceira de blindagem da história da CAOA. Uma relação de confiança que segue com o mesmo cuidado em cada projeto."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu CAOA Chery?",
+          "answer": "Informe modelo, versão e ano do seu CAOA Chery para consultar a configuração de blindagem disponível. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu CAOA Chery blindado?",
+          "answer": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem CAOA Chery: parceria exclusiva | Hi-Tech Blindagens"
+    },
+    {
+      "id": "gwm",
+      "slug": "gwm",
+      "name": "GWM",
+      "label": "Certificação GWM",
+      "title": "Proteção com o respaldo da GWM.",
+      "text": "A Hi-Tech é blindadora parceira certificada pela GWM no Brasil. Blindagem integrada aos sistemas do veículo, inclusive nos modelos híbridos e elétricos.",
+      "benefits": [
+        "Garantia de fábrica GWM preservada após a blindagem.",
+        "5 anos de garantia da blindagem.",
+        "Integração com airbags, sensores e eletrônica do veículo."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 2048 416\" width=\"2048\" height=\"416\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/gwm.svg\" width=\"2048\" height=\"416\"></image></svg>",
+      "models": [
+        {
+          "name": "Haval H6",
+          "image": "assets/media/modelos-homologados/gwm-haval-h6.webp",
+          "alt": "Ilustração do Haval H6 prata, de perfil"
+        }
+      ],
+      "program_url": "https://www.gwmmotors.com.br/pt/servicos/blindagem",
+      "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
+      "models_text": "Informe modelo, versão e ano do seu GWM para consultar a configuração de blindagem disponível.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a GWM?",
+          "answer": "A Hi-Tech é blindadora parceira certificada pela GWM no Brasil. Blindagem integrada aos sistemas do veículo, inclusive nos modelos híbridos e elétricos."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu GWM?",
+          "answer": "Informe modelo, versão e ano do seu GWM para consultar a configuração de blindagem disponível. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu GWM blindado?",
+          "answer": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem certificada GWM | Hi-Tech Blindagens"
+    },
+    {
+      "id": "gac",
+      "slug": "gac",
+      "name": "GAC",
+      "label": "Certificação GAC",
+      "title": "Proteção com o respaldo da GAC.",
+      "text": "A Hi-Tech é blindadora certificada pela GAC no Brasil. Projetos desenvolvidos para cada modelo, preservando o design, a tecnologia e a dirigibilidade do veículo.",
+      "benefits": [
+        "Garantia de fábrica GAC preservada após a blindagem.",
+        "5 anos de garantia da blindagem.",
+        "Proteção nível III-A, conforme a norma NBR 15.000."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 340 73\" width=\"340\" height=\"73\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/gac.webp\" width=\"340\" height=\"73\"></image></svg>",
+      "models": [],
+      "program_url": null,
+      "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
+      "models_text": "Informe modelo, versão e ano do seu GAC para consultar a configuração de blindagem disponível.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a GAC?",
+          "answer": "A Hi-Tech é blindadora certificada pela GAC no Brasil. Projetos desenvolvidos para cada modelo, preservando o design, a tecnologia e a dirigibilidade do veículo."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu GAC?",
+          "answer": "Informe modelo, versão e ano do seu GAC para consultar a configuração de blindagem disponível. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu GAC blindado?",
+          "answer": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem certificada GAC | Hi-Tech Blindagens"
+    },
+    {
+      "id": "ram",
+      "slug": "ram",
+      "name": "RAM",
+      "label": "Homologação Ram",
+      "title": "Proteção com o respaldo do programa Ram.",
+      "text": "A Hi-Tech é blindadora homologada pela Ram no Brasil e tem certificado de qualidade Stellantis. Picapes novas e seminovas podem participar, após avaliação e conforme as regras do programa.",
+      "benefits": [
+        "Garantia de fábrica Ram preservada após a blindagem.",
+        "5 anos de garantia da blindagem.",
+        "Blindagem que pode entrar no financiamento da sua Ram 0 km."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 2048 305\" width=\"2048\" height=\"305\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/ram.svg\" width=\"2048\" height=\"305\"></image></svg>",
+      "models": [
+        {
+          "name": "Rampage",
+          "image": "assets/media/modelos-homologados/ram-rampage.webp",
+          "alt": "Ilustração do Rampage prata, de perfil"
+        },
+        {
+          "name": "1500",
+          "image": "assets/media/modelos-homologados/ram-1500.webp",
+          "alt": "Ilustração do 1500 prata, de perfil"
+        },
+        {
+          "name": "2500",
+          "image": "assets/media/modelos-homologados/ram-2500.webp",
+          "alt": "Ilustração do 2500 prata, de perfil"
+        },
+        {
+          "name": "3500",
+          "image": "assets/media/modelos-homologados/ram-3500.webp",
+          "alt": "Ilustração do 3500 prata, de perfil"
+        }
+      ],
+      "program_url": "https://www.ram.com.br/servicos-e-manuais/blindagem.html",
+      "conditions": "A garantia da montadora cobre os componentes não alterados. Os componentes modificados passam à cobertura da blindadora, conforme as regras do programa e do manual da blindagem.",
+      "models_text": "Rampage, RAM 1500, RAM 2500 e RAM 3500, novas ou seminovas, após avaliação de elegibilidade.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a RAM?",
+          "answer": "A Hi-Tech é blindadora homologada pela Ram no Brasil e tem certificado de qualidade Stellantis. Picapes novas e seminovas podem participar, após avaliação e conforme as regras do programa."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu RAM?",
+          "answer": "Rampage, RAM 1500, RAM 2500 e RAM 3500, novas ou seminovas, após avaliação de elegibilidade. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu RAM blindado?",
+          "answer": "A garantia da montadora cobre os componentes não alterados. Os componentes modificados passam à cobertura da blindadora, conforme as regras do programa e do manual da blindagem. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem homologada RAM | Hi-Tech Blindagens",
+      "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028."
+    },
+    {
+      "id": "changan",
+      "slug": "caoa-changan",
+      "name": "CAOA Changan",
+      "label": "Parceria CAOA",
+      "title": "Uma parceria construída com confiança. A mesma qualidade em cada projeto.",
+      "text": "A Hi-Tech é parceira de blindagem da CAOA Changan, primeira parceira de blindagem da história da CAOA e parceira exclusiva da CAOA Chery. Uma relação de confiança que segue com o mesmo cuidado em cada projeto.",
+      "benefits": [
+        "Blindagem realizada pela parceira CAOA Changan.",
+        "Uma das marcas que mais crescem no Brasil, com concessionárias que vendem três vezes a média do varejo.",
+        "Rede de concessionárias em todo o país."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"7 10 772 139\" width=\"772\" height=\"139\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/changan-horizontal.webp\" width=\"789\" height=\"154\"></image></svg>",
+      "models": [],
+      "program_url": null,
+      "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
+      "models_text": "Informe modelo, versão e ano do seu CAOA Changan para consultar a configuração de blindagem disponível.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a CAOA Changan?",
+          "answer": "A Hi-Tech é parceira de blindagem da CAOA Changan, primeira parceira de blindagem da história da CAOA e parceira exclusiva da CAOA Chery. Uma relação de confiança que segue com o mesmo cuidado em cada projeto."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu CAOA Changan?",
+          "answer": "Informe modelo, versão e ano do seu CAOA Changan para consultar a configuração de blindagem disponível. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu CAOA Changan blindado?",
+          "answer": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem CAOA Changan: parceria Hi-Tech | Hi-Tech Blindagens"
+    },
+    {
+      "id": "mitsubishi",
+      "slug": "mitsubishi",
+      "name": "Mitsubishi",
+      "label": "Parceria Mitsubishi",
+      "title": "Proteção com o respaldo da Mitsubishi.",
+      "text": "A Hi-Tech é blindadora parceira recomendada pela Mitsubishi no Brasil. Blindagem que preserva a originalidade, o conforto e a dirigibilidade do veículo.",
+      "benefits": [
+        "Garantia de fábrica Mitsubishi preservada após a blindagem.",
+        "5 anos de garantia da blindagem.",
+        "Blindadora auditada pela Mitsubishi, com testes balísticos certificados."
+      ],
+      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 114 33\" width=\"114\" height=\"33\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/mitsubishi-horizontal.svg\" width=\"114\" height=\"33\"></image></svg>",
+      "models": [],
+      "program_url": "https://www.mitsubishimotors.com.br/servicos/mit-blindagem",
+      "conditions": "As condições dependem do modelo e da solução contratada. Componentes afetados pela blindagem passam à responsabilidade da blindadora.",
+      "models_text": "Informe modelo, versão e ano do seu Mitsubishi para consultar a configuração de blindagem disponível.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a Mitsubishi?",
+          "answer": "A Hi-Tech é blindadora parceira recomendada pela Mitsubishi no Brasil. Blindagem que preserva a originalidade, o conforto e a dirigibilidade do veículo."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu Mitsubishi?",
+          "answer": "Informe modelo, versão e ano do seu Mitsubishi para consultar a configuração de blindagem disponível. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu Mitsubishi blindado?",
+          "answer": "As condições dependem do modelo e da solução contratada. Componentes afetados pela blindagem passam à responsabilidade da blindadora. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem Mitsubishi: parceira recomendada | Hi-Tech Blindagens"
+    },
+    {
+      "id": "renault",
+      "slug": "renault",
+      "name": "Renault",
+      "label": "Certificação Renault",
+      "title": "Proteção com o respaldo da Renault.",
+      "text": "A Hi-Tech é blindadora parceira certificada pela Renault no Brasil, com blindagem desenvolvida para o Renault Boreal e qualidade certificada pela engenharia Renault.",
+      "benefits": [
+        "Garantia de fábrica Renault preservada após a blindagem.",
+        "5 anos de garantia da blindagem, oferecida pela Renault e pela Hi-Tech.",
+        "Translado ida e volta gratuito na Grande São Paulo."
+      ],
+      "logo": "<span class=\"hh-logo-with-name\"><img src=\"assets/logos/renault.svg\" alt=\"\" width=\"66\" height=\"86\"><span>Renault</span></span>",
+      "models": [],
+      "program_url": "https://www.renault.com.br/todos-os-servicos/blindagem.html",
+      "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
+      "models_text": "Programa desenvolvido para o Renault Boreal. Consulte a versão e as condições na concessionária.",
+      "faqs": [
+        {
+          "question": "Qual é a relação da Hi-Tech com a Renault?",
+          "answer": "A Hi-Tech é blindadora parceira certificada pela Renault no Brasil, com blindagem desenvolvida para o Renault Boreal e qualidade certificada pela engenharia Renault."
+        },
+        {
+          "question": "Como consultar a blindagem para o meu Renault?",
+          "answer": "Programa desenvolvido para o Renault Boreal. Consulte a versão e as condições na concessionária. A equipe Hi-Tech orienta a avaliação e o orçamento."
+        },
+        {
+          "question": "O que conferir na garantia do meu Renault blindado?",
+          "answer": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação. Solicite à Hi-Tech as condições do projeto antes de contratar."
+        }
+      ],
+      "page_title": "Blindagem certificada Renault | Hi-Tech Blindagens"
+    }
+  ]
+}

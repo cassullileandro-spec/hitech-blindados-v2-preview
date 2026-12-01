@@ -77,3 +77,30 @@
   .coverage-number { margin-bottom: 24px; }
 }
 .homolog-links { display: flex; flex-wrap: wrap; gap: 8px; } .homolog-links [hidden] { display: none; }
+
+.homolog-brand-mark .hh-logo { display: block; width: 128px; height: 40px; filter: brightness(0) invert(1); }
+:root[data-theme="light"] .homolog-brand-mark .hh-logo { filter: brightness(0); opacity: .75; }
+.homolog-brand-mark .hh-wordmark { display: block; max-width: 128px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.homolog-models .hh-models { width: 100%; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.homolog-models .hh-models[data-count="1"] { grid-template-columns: minmax(0,320px); }
+.homolog-models .hh-models[data-count="2"] { grid-template-columns: repeat(2,minmax(0,320px)); }
+.hh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+.homolog-audit { margin-top: 32px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 32px; }
+.homolog-audit h3 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
+.homolog-audit p { max-width: 72ch; color: var(--txt-2); margin-bottom: 24px; }
+.certification-detail-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--grid-gap-wide); }
+.certification-detail .hh-models { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; list-style: none; padding: 0; }
+.certification-detail .hh-models[data-count="1"] { grid-template-columns: 1fr; }
+.certification-detail .hh-models img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; }
+.certification-detail .hh-models span { color: var(--txt-2); font-size: var(--aux-size); }
+.certification-models-note { margin-top: 24px; color: var(--txt-2); }
+.certification-detail .faq-list { display: grid; gap: 24px; margin-bottom: 32px; }
+.certification-detail .faq-list details { padding: 24px 0; border-top: 1px solid var(--line-2); }
+.certification-detail .faq-list summary { font-size: 20px; line-height: 28px; font-weight: 500; cursor: pointer; }
+.certification-detail .faq-list p { max-width: 78ch; margin-top: 16px; color: var(--txt-2); }
+@media (max-width: 760px) { .certification-detail-grid { grid-template-columns: 1fr; gap: 24px; } .homolog-models .hh-models { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.homolog-brand .hh-logo-with-name { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.homolog-brand .hh-logo-with-name img { width: 24px; height: 32px; filter: brightness(0); }
+[data-theme="dark"] .homolog-brand .hh-logo-with-name img { filter: brightness(0) invert(1); }
+.certification-detail .faq-list summary h3 { display: inline; font: inherit; }

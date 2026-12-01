@@ -1,0 +1,96 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow = '<span aria-hidden="true">↗</span>';
+const brandURL = b => `certificacoes/${b.slug}/`;
+const budgetURL = b => 'https://wa.me/5511975548105?text=' + encodeURIComponent(`Olá! Gostaria de um orçamento de blindagem para o meu ${b.name}.`);
+
+function validate(data) {
+  const ids = new Set();
+  const slugs = new Set();
+  for (const b of data.brands) {
+    assert(/^[a-z][a-z0-9-]*$/.test(b.id) && !ids.has(b.id)); ids.add(b.id);
+    assert(/^[a-z][a-z0-9-]*$/.test(b.slug) && !slugs.has(b.slug)); slugs.add(b.slug);
+    assert(b.name && b.label && b.title && b.page_title && b.text && b.conditions && b.models_text);
+    assert(b.benefits.length === 3 && b.benefits.every(x => typeof x === 'string' && x));
+    assert(b.faqs.length >= 3 && b.faqs.every(x => x.question && x.answer));
+    assert(!b.program_url || new URL(b.program_url).protocol === 'https:');
+    for (const m of b.models) assert(/^assets\/media\/[a-z0-9/-]+\.webp$/.test(m.image) && fs.existsSync(path.join(root,m.image)) && m.alt);
+  }
+  assert(!ids.has('leapmotor') && !ids.has('geely'), 'Programas pendentes não podem entrar no site');
+}
+function actions(b, detail = true) {
+  const program = b.program_url
+    ? `<a class="tlink" href="${escape(b.program_url)}" target="_blank" rel="noopener">Ver programa no site da ${escape(b.name)} ${arrow}</a>`
+    : `<a class="tlink" href="blindagem.html">Conheça a blindagem Hi-Tech ${arrow}</a>`;
+  return `<div class="hh-actions"><a class="btn btn-primary" href="${escape(budgetURL(b))}">Solicitar orçamento ${arrow}</a>${program}${detail ? `<a class="tlink" href="${brandURL(b)}">Saiba mais ${arrow}</a>` : ''}</div>`;
+}
+const benefits = b => `<ul class="hh-benefits">${b.benefits.map(t=>`<li>${escape(t)}</li>`).join('')}</ul>`;
+function models(b) {
+  if (!b.models.length) return '';
+  return `<ul class="hh-models" data-count="${b.models.length}">${b.models.map(m=>`<li><img src="${m.image}" alt="${escape(m.alt)}" width="720" height="480" loading="lazy" decoding="async"><span>${escape(m.name)}</span></li>`).join('')}</ul>`;
+}
+function homeSection(brands) {
+  const tabs = brands.map((b,i)=>`<li role="presentation"><button class="hh-tab" type="button" role="tab" id="hh-tab-${b.id}" aria-controls="hh-${b.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-label="${escape(b.name)}">${b.logo}</button></li>`).join('\n');
+  const panels = brands.map((b,i)=>`<div class="hh-panel${b.models.length?'':' hh-panel--text'}" role="tabpanel" id="hh-${b.id}" aria-labelledby="hh-tab-${b.id}" tabindex="0"${i?' hidden':''}>
+${models(b)}<div class="hh-copy"><span class="hh-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p>${b.models.length?`${benefits(b)}${actions(b)}`:''}</div>
+${b.models.length?'':`<div class="hh-info">${benefits(b)}${actions(b)}</div>`}
+</div>`).join('\n');
+  return `<section class="section home-homologations" id="homologacoes-home" data-grid-section="Certificações" aria-labelledby="home-homologations-title"><div class="wrap">
+<div class="home-homologations-intro"><h2 id="home-homologations-title">Blindagem Hi-Tech certificada <span class="light">para o seu veículo.</span></h2><p>Conectados a mais de 15 montadoras por meio de parcerias, homologações e certificações, atendemos do cliente civil às forças policiais com o mesmo rigor.</p></div>
+<ul class="hh-brands" role="tablist" aria-label="Certificações, homologações e parcerias">${tabs}</ul>
+${panels}
+<div class="hh-credentials"><a href="homologacoes.html#qualidade"><img src="assets/logos/iso-vanzolini-hitech.webp" alt="Fundação Vanzolini — ISO 9001" width="541" height="523" loading="lazy"><span><b>ISO 9001:2015</b> Gestão da qualidade</span></a><a class="btn btn-primary hh-credentials-cta" href="homologacoes.html">Veja os detalhes de cada certificação Hi-Tech ${arrow}</a><a href="homologacoes.html#qualidade"><img src="assets/logos/abrablin.webp" alt="Abrablin" width="140" height="48" loading="lazy"><span><b>Abrablin</b> Associada desde 2006</span></a></div>
+</div></section>`;
+}
+function programs(brands) {
+  return `<section class="section homolog-programs" id="programas"><div class="wrap"><div class="editorial-heading"><h2>Montadoras.<br><span class="light">Certificações, homologações e parcerias.</span></h2><p>Cada programa tem critérios próprios. Conheça a relação da Hi-Tech com cada marca e consulte a elegibilidade do seu veículo.</p></div><div class="homolog-list">
+${brands.map((b,i)=>`<details class="homolog-program" id="${b.id}"${i===0?' open':''}><summary><span class="homolog-brand homolog-brand-mark">${b.logo}</span><span class="homolog-summary">${escape(b.name)}<span>${escape(b.label)}</span></span><span class="homolog-toggle" aria-hidden="true"></span></summary><div class="homolog-body"><div class="homolog-overview"><span class="homolog-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div><div class="homolog-models">${models(b)}<p>${escape(b.models_text)}</p>${actions(b)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p>${escape(b.conditions)}</p></div></div></details>`).join('\n')}
+</div><div class="homolog-consult" id="outras-marcas"><div><h3>Quer consultar outro modelo?</h3><p>Converse com a equipe sobre os projetos disponíveis e as condições específicas para seu veículo.</p></div><a class="btn btn-line" href="https://wa.me/5511975548105">Consultar meu modelo ${arrow}</a></div></div></section>`;
+}
+function detailPage(b, base, robots) {
+  const title = b.page_title;
+  const url = base + brandURL(b);
+  const schema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:b.faqs.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}})) };
+  return `<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><base href="../../">
+<title>${escape(title)}</title><meta name="description" content="${escape(b.text)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(b.text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}assets/media/hitech/linha-montagem-1600.webp">
+<script src="assets/theme.js?v=cards-frios-20261111-r10"></script><link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=home-planilha-20261130"><link rel="stylesheet" href="assets/institucional.css?v=local-video-20261112"><link rel="stylesheet" href="assets/homologacoes.css?v=home-planilha-20261130">
+<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
+</head><body class="inner institutional institutional-page editorial-page certification-detail" data-page="homologacoes"><a href="${brandURL(b)}#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div><main id="conteudo">
+<header class="institutional-hero photo-hero"><img class="photo-hero-photo" src="assets/media/hitech/linha-montagem-1600.webp" alt="Linha de montagem da fábrica Hi-Tech" width="1600" height="900" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Início</a><span>/</span><a href="homologacoes.html">Certificações</a><span>/</span><span>${escape(b.name)}</span></div><h1>Blindagem ${escape(b.name)}.<br><span class="light">${escape(b.label)}.</span></h1><p class="page-intro">${escape(b.title)}</p></div></header>
+<section class="section"><div class="wrap"><div class="editorial-heading"><h2>${escape(b.title)}</h2><p>${escape(b.text)}</p></div><div class="certification-detail-grid"><div>${models(b)}<p class="certification-models-note">${escape(b.models_text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div></div>${actions(b,false)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></section>
+<section class="section page-band"><div class="wrap"><div class="editorial-heading"><h2>Como funciona.</h2><p>Da consulta do veículo ao orçamento, a equipe Hi-Tech orienta cada etapa.</p></div><ol class="editorial-steps"><li><h3>Consulte seu veículo.</h3><p>${escape(b.models_text)}</p></li><li><h3>Conheça as condições.</h3><p>${escape(b.conditions)}</p></li><li><h3>Solicite seu orçamento.</h3><p>Fale com a Hi-Tech para consultar a configuração, os materiais e o prazo do projeto para o seu ${escape(b.name)}.</p></li></ol></div></section>
+<section class="section"><div class="wrap"><div class="editorial-heading"><h2>Perguntas sobre <span class="light">${escape(b.name)}.</span></h2></div><div class="faq-list">${b.faqs.map(f=>`<details open><summary><h3>${escape(f.question)}</h3></summary><p>${escape(f.answer)}</p></details>`).join('')}</div><a class="tlink" href="homologacoes.html">Todas as certificações ${arrow}</a></div></section>
+</main><div id="site-footer"></div><script src="assets/app.js?v=home-planilha-20261130"></script><script src="assets/institucional.js?v=links-marcas-20261126"></script></body></html>\n`;
+}
+function build() {
+  const data = JSON.parse(fs.readFileSync(path.join(root,'content/certificacoes.json'),'utf8'));
+  validate(data);
+  const homeFile=path.join(root,'index.html');
+  const home=fs.readFileSync(homeFile,'utf8');
+  const base=home.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  const robots=home.match(/<meta name="robots" content="([^"]+)"/)[1];
+  const homePattern=/<section class="section home-homologations"[\s\S]*?<\/section>/;
+  assert(homePattern.test(home));
+  fs.writeFileSync(homeFile,home.replace(homePattern,homeSection(data.brands)));
+  const mainFile=path.join(root,'homologacoes.html');
+  const main=fs.readFileSync(mainFile,'utf8');
+  const programPattern=/<section class="section homolog-programs"[\s\S]*?<\/section>/;
+  assert(programPattern.test(main));
+  fs.writeFileSync(mainFile,main.replace(programPattern,programs(data.brands)));
+  for(const b of data.brands) { const dir=path.join(root,brandURL(b)); fs.mkdirSync(dir,{recursive:true}); fs.writeFileSync(path.join(dir,'index.html'),detailPage(b,base,robots)); }
+  const sitemap=path.join(root,'sitemap.xml');
+  if(fs.existsSync(sitemap)) {
+    let xml=fs.readFileSync(sitemap,'utf8').replace(/\s*<url><loc>[^<]+\/certificacoes\/[^<]+<\/loc>[\s\S]*?<\/url>/g,'');
+    xml=xml.replace('</urlset>',data.brands.map(b=>`  <url><loc>${base}${brandURL(b)}</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n')+'\n</urlset>');
+    fs.writeFileSync(sitemap,xml);
+  }
+  return data.brands.length;
+}
+if(require.main===module) console.log(`${build()} páginas de certificações geradas.`);
+module.exports={validate,build};
