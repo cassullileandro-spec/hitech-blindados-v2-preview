@@ -131,6 +131,7 @@ ${isHome ? '' : `      <div class="footer-intro">
       </div>
       <div><h4>Navegação</h4><ul>
         ${SITE_PAGES.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
+        <li><a href="perguntas-frequentes.html"${active === 'faq' ? ' aria-current="page"' : ''}>Perguntas frequentes</a></li>
         <li><a href="trabalhe-conosco.html"${active === 'carreiras' ? ' aria-current="page"' : ''}>Trabalhe conosco</a></li>
       </ul></div>
       <div class="footer-units"><h4>Conheça nossa estrutura</h4><div class="footer-maps">

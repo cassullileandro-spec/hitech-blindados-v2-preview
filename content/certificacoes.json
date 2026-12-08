@@ -291,7 +291,13 @@
         "Translado ida e volta gratuito na Grande São Paulo."
       ],
       "logo": "<span class=\"hh-logo-with-name\"><img src=\"assets/logos/renault.svg\" alt=\"\" width=\"66\" height=\"86\"><span>Renault</span></span>",
-      "models": [],
+      "models": [
+        {
+          "name": "Boreal",
+          "image": "assets/media/modelos-homologados/renault-boreal.webp",
+          "alt": "Renault Boreal verde visto de frente e de lado, em imagem oficial da Renault"
+        }
+      ],
       "program_url": "https://www.renault.com.br/todos-os-servicos/blindagem.html",
       "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
       "models_text": "Programa desenvolvido para o Renault Boreal. Consulte a versão e as condições na concessionária.",

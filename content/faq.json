@@ -1,0 +1,142 @@
+{
+  "groups": [
+    {
+      "id": "montadoras-e-garantia",
+      "title": "Montadoras e garantia",
+      "questions": [
+        {
+          "question": "A quais montadoras a Hi-Tech Blindagens está conectada por certificações, homologações e parcerias?",
+          "answer": "A Hi-Tech é blindadora homologada pela Jeep e pela Ram; parceira certificada da GWM, GAC e Renault; parceira recomendada da Mitsubishi; parceira exclusiva de blindagem da CAOA Chery; e parceira de blindagem da CAOA Changan. Ao todo, está conectada a mais de 15 montadoras, entre certificações, homologações e parcerias. Cada relação tem critérios próprios de modelos, projeto e garantia."
+        },
+        {
+          "question": "Posso blindar um carro seminovo dentro do programa da montadora?",
+          "answer": "Sim, nos programas que aceitam seminovos. A elegibilidade depende do modelo, do ano e da avaliação do veículo. A equipe Hi-Tech consulta as condições do programa antes de confirmar o projeto e a cobertura aplicável ao seu carro."
+        },
+        {
+          "question": "Dá para financiar a blindagem junto com o carro 0 km?",
+          "answer": "Nos programas que oferecem essa opção, a blindagem pode entrar no financiamento do carro 0 km na concessionária. A contratação depende da aprovação de crédito e das condições da concessionária e da instituição financeira. Confirme a disponibilidade para o seu modelo com a equipe Hi-Tech."
+        },
+        {
+          "question": "Moro fora de São Paulo. Consigo blindar pelo programa da montadora?",
+          "answer": "Sim. A Hi-Tech atende clientes de outras regiões, conforme as condições de cada programa. A equipe e a concessionária orientam a logística, o local de entrega e as opções de assistência disponíveis para sua cidade. Consulte esses detalhes antes da contratação."
+        }
+      ]
+    },
+    {
+      "id": "protecao-e-materiais",
+      "title": "Proteção e materiais",
+      "questions": [
+        {
+          "question": "O que a blindagem nível III-A protege?",
+          "answer": "O nível III-A contempla proteção balística contra munições como 9 mm e .44 Magnum, nas condições de ensaio correspondentes ao nível e ao projeto. Essa classificação não significa proteção contra qualquer arma ou situação. A equipe Hi-Tech apresenta os materiais e a documentação aplicáveis ao seu veículo."
+        },
+        {
+          "question": "Como é o vidro blindado? Fica com cara de vidro comum?",
+          "answer": "O vidro blindado é formado por várias camadas de materiais transparentes e resistentes, com aparência e transparência próximas às de um vidro comum. A composição e as características variam conforme o vidro escolhido para o projeto."
+        },
+        {
+          "question": "Quanto peso a blindagem acrescenta? Muda o consumo?",
+          "answer": "O peso adicional varia conforme o modelo, os materiais e a configuração da blindagem. Esse peso pode alterar o consumo e a capacidade de carga do veículo. A Hi-Tech informa as características do projeto no orçamento; não existe uma faixa única de peso válida para todos os carros."
+        },
+        {
+          "question": "Qual a diferença entre a blindagem tradicional e a blindagem com Tensylon?",
+          "answer": "O Tensylon é um polietileno de ultra-alto peso molecular usado para substituir parte do aço em projetos compatíveis. Na comparação de peças de coluna do Jeep Compass apresentada pela Hi-Tech, a peça em Tensylon pesa cerca de 800 g, enquanto a equivalente em aço pesa cerca de 4 kg. É um exemplo dessas peças, não uma redução garantida de peso para todo o veículo. O material também é flexível e acompanha os movimentos da carroceria."
+        },
+        {
+          "question": "Dá para blindar carro elétrico ou híbrido? Perde autonomia?",
+          "answer": "Sim, desde que exista um projeto compatível com o modelo. A instalação deve seguir os procedimentos previstos para preservar a bateria e os sistemas do veículo. O peso adicional pode afetar a autonomia e a capacidade de carga; o impacto depende do modelo, da configuração da blindagem e das condições de uso."
+        },
+        {
+          "question": "Carro com teto solar pode ser blindado?",
+          "answer": "Sim, conforme o projeto disponível para o modelo. A Hi-Tech oferece duas soluções: proteção opaca com aramida, mantendo a abertura quando prevista no projeto, ou vidro blindado transparente com o teto fixo. As opções e suas condições de funcionamento são confirmadas para cada veículo."
+        }
+      ]
+    },
+    {
+      "id": "processo-e-documentacao",
+      "title": "Processo e documentação",
+      "questions": [
+        {
+          "question": "Quanto tempo leva para blindar um carro?",
+          "answer": "O prazo é confirmado na proposta e depende do modelo, da documentação, da disponibilidade dos materiais, da execução na fábrica e da logística de entrega. O tempo de instalação é uma parte do processo; a equipe Hi-Tech informa a previsão completa para o seu projeto."
+        },
+        {
+          "question": "Preciso de autorização do Exército para blindar?",
+          "answer": "A blindagem e a regularização do veículo envolvem exigências documentais que devem ser verificadas conforme as regras vigentes e a situação do projeto. A equipe Hi-Tech orienta quais documentos e procedimentos se aplicam ao seu caso, incluindo as etapas necessárias para o registro e o licenciamento do veículo blindado. Confirme essas exigências com a equipe antes de iniciar o processo."
+        },
+        {
+          "question": "Carro blindado paga IPVA ou seguro diferente?",
+          "answer": "O IPVA segue as regras e a base de cálculo do estado; isso não significa que o valor seja necessariamente igual ao de um veículo sem blindagem. Para o seguro, informe a blindagem à seguradora e confira a cobertura contratada. O preço e as condições dependem da análise e da cotação de cada seguradora."
+        },
+        {
+          "question": "Os vidros do carro blindado abrem?",
+          "answer": "A abertura dos vidros depende do modelo e da configuração da blindagem. O projeto define quais vidros permanecem móveis e quais opções estão disponíveis. Confirme o funcionamento dos vidros dianteiros e traseiros com a Hi-Tech antes da contratação."
+        }
+      ]
+    },
+    {
+      "id": "depois-da-entrega",
+      "title": "Depois da entrega",
+      "questions": [
+        {
+          "question": "De quanto em quanto tempo preciso revisar a blindagem?",
+          "answer": "A revisão da blindagem Hi-Tech é feita a cada 12 meses ou 10.000 km, o que ocorrer primeiro, e é sempre agendada com a equipe Hi-Tech. O checklist reúne 14 itens, incluindo vidros, vedação contra água, ruídos, alinhamento das portas, parte elétrica, mantas e aço. Guarde o histórico dos atendimentos e siga as condições do plano do seu veículo."
+        },
+        {
+          "question": "Onde faço a manutenção do carro e da blindagem?",
+          "answer": "A manutenção mecânica, como troca de óleo e revisões da montadora, deve seguir o manual e as condições de garantia do veículo. A Hi-Tech cuida da blindagem, com atendimento na unidade da Mooca, em São Paulo. Para atendimento em outras regiões, consulte as opções disponíveis e agende com a equipe Hi-Tech."
+        },
+        {
+          "question": "A Hi-Tech vende carros já blindados?",
+          "answer": "Sim. O Showroom Hi-Tech, na Av. Washington Luís, 5670, no Jardim Aeroporto, em São Paulo, oferece carros zero km e seminovos já blindados. Os veículos disponíveis estão na página Showroom do site, com preço, ano e quilometragem. A equipe também trabalha com venda em consignação."
+        },
+        {
+          "question": "A Hi-Tech blinda viaturas para as forças de segurança?",
+          "answer": "Sim. A Hi-Tech atende clientes civis e forças de segurança. São mais de 35 mil veículos entregues no total, somando carros de clientes civis e viaturas, com o mesmo rigor em cada projeto."
+        }
+      ]
+    },
+    {
+      "id": "mais-perguntas",
+      "title": "Mais perguntas",
+      "questions": [
+        {
+          "question": "Quais modelos Jeep e Ram podem ser blindados no programa da montadora?",
+          "answer": "O programa Jeep contempla Compass e Commander elegíveis, novos ou seminovos após avaliação. No programa Ram, os modelos são Rampage, 1500, 2500 e 3500. A Hi-Tech é homologada para esses modelos; ano, versão e condições de atendimento devem ser confirmados com a equipe."
+        },
+        {
+          "question": "A blindagem interfere nos airbags, sensores e na eletrônica do carro?",
+          "answer": "Os projetos aprovados seguem procedimentos para preservar os sistemas do veículo. Na Hi-Tech, airbags, cintos e componentes delicados recebem cuidados durante a desmontagem e a montagem, e a parte elétrica passa por verificações antes da entrega. As condições específicas dependem do projeto e do programa aplicável ao modelo."
+        },
+        {
+          "question": "O carro blindado fica mais silencioso?",
+          "answer": "Em geral, os vidros e os materiais da blindagem ajudam a reduzir o ruído externo percebido na cabine. Isso não elimina todo tipo de ruído. Na entrega e nas revisões, a Hi-Tech faz testes de rodagem para identificar e avaliar barulhos."
+        },
+        {
+          "question": "Qualquer pessoa pode dirigir um carro blindado?",
+          "answer": "Para dirigir, é necessário ter habilitação válida e adequada à categoria do veículo. A blindagem, por si só, não exige um curso especial de direção. Na entrega, siga as orientações de uso e os cuidados indicados pela equipe Hi-Tech."
+        },
+        {
+          "question": "Posso instalar acessórios depois de blindar?",
+          "answer": "Consulte a Hi-Tech antes de alterar portas, vidros, acabamentos ou outros componentes relacionados à blindagem. Os acessórios devem ser compatíveis com o veículo e instalados por profissionais capacitados, respeitando as orientações da montadora e as condições de garantia do projeto."
+        },
+        {
+          "question": "Onde retiro o carro comprado blindado na concessionária?",
+          "answer": "Nos programas que preveem essa modalidade, a entrega é feita na concessionária onde o veículo foi comprado. A equipe e a concessionária confirmam a data, o local da retirada e as condições de logística do seu pedido."
+        },
+        {
+          "question": "O que acontece se eu blindar com uma empresa que não é parceira da montadora?",
+          "answer": "As modificações e os componentes afetados pela blindagem podem ter condições de cobertura diferentes. Nos programas em que a Hi-Tech é parceira, a preservação da garantia segue as regras específicas da montadora e do projeto. Consulte essas condições antes da contratação; não existe uma regra única de cobertura para todas as marcas."
+        },
+        {
+          "question": "Quanto custa blindar um carro?",
+          "answer": "O valor depende do modelo, dos materiais e da configuração escolhida. A Hi-Tech prepara um orçamento para cada projeto. Use o botão Solicitar orçamento para conversar com a equipe pelo WhatsApp e receber as condições para o seu veículo."
+        },
+        {
+          "question": "Onde fica a Hi-Tech Blindagens?",
+          "answer": "A estrutura da Hi-Tech fica na Mooca, em São Paulo, com 14.000 m² distribuídos entre a matriz de produção de 6.000 m², a assistência técnica de 1.000 m² e uma nova unidade de 7.000 m² em implantação. O Showroom fica em outro endereço: Av. Washington Luís, 5670, Jardim Aeroporto, São Paulo, com carros zero km e seminovos já blindados."
+        }
+      ]
+    }
+  ]
+}

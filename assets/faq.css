@@ -1,0 +1,8 @@
+.faq-page .faq-topics { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 32px; }
+.faq-page .faq-topics a { white-space: normal; height: auto; min-height: 44px; text-align: center; }
+.faq-page .editorial-questions { scroll-margin-top: 104px; }
+.faq-page .editorial-answers summary h3 { margin: 0; font: inherit; }
+.faq-page .editorial-answers summary::after { flex-shrink: 0; }
+.faq-page .faq-contact { margin-top: 24px; }
+.faq-page .tlink.faq-contact { display: flex; width: fit-content; }
+@media (max-width: 600px) { .faq-page .faq-topics { gap: 8px; } }
