@@ -24,9 +24,10 @@ test('FAQ schema matches every answer present in initial HTML', () => {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.mainEntity.length, 27);
   const headings = [...html.matchAll(/<h3>(.*?)<\/h3>/g)].map(match => match[1]);
-  const answers = [...html.matchAll(/<\/summary><p>(.*?)<\/p>/g)].map(match => match[1]);
+  const answers = [...html.matchAll(/<\/h3><p>(.*?)<\/p>/g)].map(match => match[1]);
   assert.deepEqual(headings, schema.mainEntity.map(item => item.name));
   assert.deepEqual(answers, schema.mainEntity.map(item => item.acceptedAnswer.text));
+  assert.doesNotMatch(html, /<details|<summary/);
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   assert.match(html, /class="institutional-hero photo-hero"/);
   assert.match(read('assets/app.js'), /href="perguntas-frequentes.html"/);

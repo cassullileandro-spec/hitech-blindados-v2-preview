@@ -284,7 +284,7 @@
       "image": "assets/media/hitech/linha-montagem-1600.webp",
       "thumbnail": "assets/media/hitech/linha-montagem-800.webp",
       "imageAlt": "Veículos em diferentes etapas de montagem na fábrica da Hi-Tech",
-      "intro": "Aramida, aço, vidros balísticos e aplicações com Tensylon / UltraPoly fazem parte das opções apresentadas pela Hi-Tech. A composição é definida por projeto: conhecer um material ajuda na escolha, mas não substitui a avaliação do conjunto instalado no veículo.",
+      "intro": "Aramida, aço, vidros balísticos e aplicações com polietileno fazem parte das opções apresentadas pela Hi-Tech. A composição é definida por projeto: conhecer um material ajuda na escolha, mas não substitui a avaliação do conjunto instalado no veículo.",
       "sections": [
         {
           "title": "O que a demonstração de uma peça permite observar",
@@ -294,9 +294,9 @@
           ]
         },
         {
-          "title": "Tensylon é uma opção dentro do projeto",
+          "title": "polietileno é uma opção dentro do projeto",
           "paragraphs": [
-            "A Hi-Tech apresenta aplicações de Tensylon em painéis UltraPoly nas áreas previstas pelo projeto. A proposta deve esclarecer onde esse material será utilizado e quais outros componentes fazem parte da solução.",
+            "A Hi-Tech apresenta aplicações de polietileno em painéis balísticos nas áreas previstas pelo projeto. A proposta deve esclarecer onde esse material será utilizado e quais outros componentes fazem parte da solução.",
             "A escolha de um material não significa que ele substituirá todos os demais. Pergunte à equipe pela composição aplicável ao seu modelo e pelos recursos do veículo que serão considerados na instalação."
           ]
         },
@@ -319,8 +319,8 @@
         "href": "blindagem.html#materiais"
       },
       "tags": [
-        "Tensylon",
-        "UltraPoly",
+        "polietileno",
+        "polietileno",
         "aramida",
         "aço",
         "peso"

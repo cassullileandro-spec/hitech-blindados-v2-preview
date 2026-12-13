@@ -22,7 +22,8 @@
       button.setAttribute('aria-pressed', String(position === index));
       button.classList.toggle('is-complete', position < index);
       scenes[position].toggleAttribute('hidden', position !== index);
-      details[position].hidden = position !== index;
+      details[position].hidden = false;
+      details[position].classList.toggle('is-active', position === index);
     });
   }
 
@@ -41,7 +42,7 @@
     section.dataset.running = String(running);
     playback.setAttribute('aria-label', paused ? 'Reproduzir sequência' : 'Pausar sequência');
     playback.innerHTML = paused ? 'Reproduzir <span aria-hidden="true">▶</span>' : 'Pausar <span aria-hidden="true">Ⅱ</span>';
-    liveRegion.setAttribute('aria-live', paused ? 'polite' : 'off');
+    liveRegion.setAttribute('aria-live', 'off');
     if (running) frame = requestAnimationFrame(tick);
   }
 

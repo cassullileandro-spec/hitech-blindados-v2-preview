@@ -785,3 +785,19 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .footer-invitation--simple .footer-cta h2 { max-width: 32ch; }
 .footer-invitation--simple .footer-cta .btn { margin: 0; flex-shrink: 0; }
 @media (max-width: 760px) { .footer-invitation--simple .footer-cta { flex-direction: column; align-items: start; } }
+
+/* Shared WhatsApp contact options, with the same controls and colors as the site. */
+.wa-float { border: 0; font: inherit; cursor: pointer; }
+.wa-options[hidden] { display: none; }
+.wa-options { position: fixed; right: 32px; bottom: 104px; z-index: 210; width: min(360px,calc(100vw - 32px)); max-height: calc(100svh - 144px); overflow: auto; padding: 28px; border: 1px solid var(--line-3); border-radius: 24px; background: var(--panel-bg); color: var(--txt); box-shadow: 0 16px 56px rgba(0,0,0,.25); }
+.wa-options-close { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; background: var(--button-bg); border-radius: 50%; color: var(--txt); }
+.wa-options-close svg { width: 18px; height: 18px; }
+.wa-options-logo { display: block; width: 120px; height: 38px; object-fit: contain; object-position: left center; margin-bottom: 24px; }
+:root[data-theme="light"] .wa-options-logo { filter: brightness(0); }
+.wa-options h2 { margin: 0 0 20px; font-size: var(--small-title-size); line-height: var(--small-title-leading); font-weight: var(--title-weight); }
+.wa-options > a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px; border: 1px solid var(--line-3); border-radius: 12px; background: var(--button-bg); color: var(--txt); font-size: var(--aux-size); line-height: var(--body-leading); }
+.wa-options > a + a { margin-top: 12px; }
+.wa-options > a:hover { background: var(--button-hover); }
+.wa-options small { display: block; margin-top: 4px; font-size: var(--caption-size); line-height: var(--caption-leading); color: var(--txt-2); }
+.wa-options > a svg { flex: 0 0 24px; width: 24px; height: 24px; }
+@media (max-width:760px) { .wa-options { right: 16px; bottom: 88px; padding: 24px; } }

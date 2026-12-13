@@ -1,7 +1,7 @@
 /* Fotografias editoriais e progresso sincronizados entre as etapas. */
 .armor-process { border-top: 1px solid var(--line-3); }
-.process-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-.process-art { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r); background: #0B1520; }
+.process-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+.process-art { position: sticky; top: 120px; isolation: isolate; overflow: hidden; border-radius: var(--r); background: #0B1520; }
 .process-photo { display: block; width: 100%; height: 440px; object-fit: cover; animation: process-photo-in .6s ease both; }
 .process-photo[hidden], .process-details [hidden] { display: none; }
 .process-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,rgba(7,18,29,.7),transparent 45%); }
@@ -15,7 +15,7 @@
 .process-navigation button[aria-pressed="true"] { color: var(--txt); }
 .process-navigation button[aria-pressed="true"] > span { background: var(--accent); color: var(--accent-ink); }
 .process-navigation button:hover > span { box-shadow: 0 0 0 2px var(--accent); }
-.process-details { min-height: 260px; }
+.process-details { min-height: 0; }
 .process-eyebrow { display: block; margin-bottom: 16px; color: var(--accent); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
 .process-details h3 { font-size: var(--card-title-size); line-height: 1.125; font-weight: 600; }
 .process-details p { margin-top: 24px; font-size: var(--body-size); line-height: var(--body-leading); color: var(--txt-2); }
@@ -27,7 +27,7 @@
   .process-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .process-art-brand { width: 180px; bottom: -10px; right: -24px; }
   .process-navigation { gap: 8px; margin-bottom: 24px; }
-  .process-details { min-height: 172px; }
+  .process-details { min-height: 0; }
   .process-eyebrow { margin-bottom: 12px; }
   .process-details p { margin-top: 16px; }
   .process-content > .btn { margin-top: 16px; }
@@ -46,7 +46,7 @@
 @media (max-width:760px) {
   .process-navigation button:not(:last-child)::before, .process-navigation button:not(:last-child)::after { left: 48px; width: calc(100% - 48px); }
   .process-playback { margin-bottom: 16px; }
-  .process-details { min-height: 164px; }
+  .process-details { min-height: 0; }
 }
 @media (prefers-reduced-motion:reduce) { .process-photo { animation: none; } }
 
@@ -60,3 +60,6 @@
   [data-page="blindagem"] #cuidados .photo-hero-photo { height: 320px; object-position: 78% center; }
   [data-page="blindagem"] #cuidados::before { background: linear-gradient(180deg,transparent 180px,#08090B 330px); }
 }
+
+.process-details [data-process-detail] + [data-process-detail] { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line-3); }
+@media (max-width:760px) { .process-art { position: relative; top: auto; } }

@@ -192,3 +192,5 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 
 .home .hh-logo-with-name { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; font-weight: 600; text-transform: uppercase; }
 .home .hh-logo-with-name img { width: 22px; height: 30px; filter: brightness(0) invert(1); }
+
+:root[data-theme="light"] .hh-credentials .bureau-logo { filter: brightness(0); }

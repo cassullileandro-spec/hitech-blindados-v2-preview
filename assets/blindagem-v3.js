@@ -22,8 +22,8 @@
   const images = new Map();
   // O corte tem o mesmo quadro do giro; ambos acompanham a mesma câmera.
   const views = {
-    vidros:[.22,.10,1.6], portas:[.29,.25,1.6], opaca:[.25,.07,1.6],
-    unioes:[.25,.12,1.6], pneus:[.19,.35,1.6], mecanismos:[.29,.23,1.6]
+    vidros:[.07,.04,1.15], portas:[.085,.065,1.15], opaca:[.075,.04,1.15],
+    unioes:[.085,.04,1.15], pneus:[.09,.055,1.15], mecanismos:[.07,.05,1.15]
   };
   let cameraPart = null, fade = null;
   let mode = 'closed', frame = home, active = null, ready = false, busy = false;
@@ -118,15 +118,17 @@
     panel.scrollTop = 0;
     parts.forEach(button => button.setAttribute('aria-expanded', String(button.dataset.part === key)));
     stage.querySelector('.tour-detail-count').textContent = `${String(keys.indexOf(key) + 1).padStart(2, '0')} / 06`;
-    status.textContent = 'Preparando o corte ilustrativo…';
+    const hasCut = articles[keys.indexOf(key)].dataset.cut !== 'pending';
+    status.textContent = hasCut ? 'Preparando o corte ilustrativo…' : 'Preparando o detalhe…';
     if (!reduced.matches) content.animate([{ opacity:0, transform:'translateY(14px)' }, { opacity:1, transform:'none' }], { duration:320, easing:'ease-out' });
     try {
-      await Promise.all([loadMode('closed'), loadImage(cutSource(key))]);
+      await Promise.all([loadMode('closed'), ...(hasCut ? [loadImage(cutSource(key))] : [])]);
       if (ticket !== revision) return;
       if (!cameraPart) { mode = 'closed'; ready = true; render(home); }
       moveCamera(key);
-      showCut(cutSource(key), `Ilustração gerada por IA: ${articles[keys.indexOf(key)].querySelector('h2').textContent}. Corte conceitual; não representa a construção real.`);
-      hint.textContent = 'Corte ilustrativo. “Visão geral” recompõe o veículo.';
+      if (hasCut) showCut(cutSource(key), `Ilustração gerada por IA: ${articles[keys.indexOf(key)].querySelector('h2').textContent}. Corte conceitual; não representa a construção real.`);
+      else hideCut();
+      hint.textContent = hasCut ? 'Corte ilustrativo. “Visão geral” recompõe o veículo.' : 'Explore o detalhe. “Visão geral” recompõe o veículo.';
       status.textContent = '';
     } catch {
       if (ticket !== revision) return;

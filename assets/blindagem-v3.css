@@ -129,13 +129,9 @@
 }
 @media(prefers-reduced-motion:reduce) { .tour-pin span,.tour-camera { transition:none; } .tour-detail { animation:none; } }
 
-/* Reserve only the tallest step's content, so autoplay does not move the sections below. */
 @media(max-width:1180px) {
  .blindagem-v3 { --section-padding:48px; }
- .blindagem-v3:has(.tour-stage.has-detail) .wa-float { visibility:hidden; }
- .blindagem-v3 .process-details { display:grid; min-height:0; }
- .blindagem-v3 .process-details > div { grid-area:1 / 1; }
- .blindagem-v3 .process-details > [hidden] { display:block; visibility:hidden; pointer-events:none; }
+ .blindagem-v3:has(.tour-stage.has-detail) :is(.wa-float,.theme-toggle) { visibility:hidden; }
 }
 @media(min-width:761px) and (max-width:1180px) {
  .blindagem-v3 .process-photo { height:clamp(280px,36vw,400px); }
@@ -143,6 +139,5 @@
 @media(max-width:760px) {
  .blindagem-v3 .editorial-heading { margin-bottom:32px; }
  .blindagem-v3 .editorial-questions-layout { gap:32px; }
- .blindagem-v3 .editorial-answers summary { padding-block:18px; }
  .blindagem-v3 .process-navigation { margin-bottom:16px; }
 }

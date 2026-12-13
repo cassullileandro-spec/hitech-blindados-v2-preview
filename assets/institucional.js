@@ -13,7 +13,6 @@ renderChrome(document.body.dataset.page);
 function openLinkedHomologation() {
   const program = document.getElementById(location.hash.slice(1));
   if (!program?.matches('.homolog-program')) return;
-  program.open = true;
   requestAnimationFrame(() => program.scrollIntoView({ block: 'start' }));
 }
 openLinkedHomologation();
@@ -25,7 +24,8 @@ const inquiryForm = document.getElementById('inquiry-form');
 if (inquiryForm) {
   inquiryForm.addEventListener('submit', event => {
     event.preventDefault();
-    window.location.assign('https://wa.me/5511975548105?text=' + encodeURIComponent(formatContactMessage(new FormData(inquiryForm))));
+    const values = new FormData(inquiryForm);
+    window.location.assign('https://wa.me/' + whatsappNumber(values.get('assunto')) + '?text=' + encodeURIComponent(formatContactMessage(values)));
   });
 }
 

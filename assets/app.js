@@ -5,6 +5,7 @@
 const CONTACT_MESSAGES = {
   blindagem: 'Olá! Gostaria de um orçamento para blindar meu veículo.',
   estoque: 'Olá! Tenho interesse em um veículo do showroom Hi-Tech.',
+  visita: 'Olá! Quero agendar uma visita à estrutura da Hi-Tech.',
   assistencia: 'Olá! Gostaria de agendar uma assistência para meu blindado.',
   revisao: 'Olá! Gostaria de agendar a revisão da blindagem do meu veículo.',
   consignacao: 'Olá! Gostaria de conversar sobre a venda ou consignação do meu veículo.',
@@ -17,7 +18,8 @@ const CONTACT_MESSAGES = {
   documentos: 'Olá! Gostaria da lista de documentos para iniciar a blindagem do meu veículo.',
   duvidas: 'Olá! Gostaria de tirar algumas dúvidas sobre a blindagem do meu veículo.'
 };
-const whatsappLink = subject => 'https://wa.me/5511975548105?text=' + encodeURIComponent(CONTACT_MESSAGES[subject] || 'Olá! Gostaria de falar com a equipe da Hi-Tech.');
+const whatsappNumber = subject => ['assistencia', 'revisao'].includes(subject) ? '5511975305417' : '5511975548105';
+const whatsappLink = subject => 'https://wa.me/' + whatsappNumber(subject) + '?text=' + encodeURIComponent(CONTACT_MESSAGES[subject] || 'Olá! Gostaria de falar com a equipe da Hi-Tech.');
 const WA = whatsappLink('estoque');
 function vehicleWhatsAppLink(vehicle) {
   const url = new URL(whatsappLink('estoque'));
@@ -27,7 +29,7 @@ function vehicleWhatsAppLink(vehicle) {
 const SITE_PAGES = [
   ['blindagem', 'blindagem.html', 'Processo de blindagem'],
   ['estoque', 'showroom.html', 'Showroom'],
-  ['empresa', 'empresa.html', 'A Hi-Tech'],
+  ['empresa', 'empresa.html', 'Estrutura'],
   ['homologacoes', 'homologacoes.html', 'Certificações'],
   ['assistencia', 'assistencia.html', 'Assistência'],
   ['blog', 'blog.html', 'Insights'], // nome provisório (call 17/11); a URL muda junto quando o nome for definido
@@ -153,12 +155,39 @@ ${isHome ? '' : `      <div class="footer-intro">
       <a href="mailto:hitech@hitechblindados.com.br">hitech@hitechblindados.com.br</a><span>Design & desenvolvimento — RNW</span>
     </div>
   </div></footer>
-  <a href="${whatsappLink(current === 'estoque' ? 'estoque' : CONTACT_MESSAGES[active] ? active : 'blindagem')}" class="wa-float" aria-label="Falar com a Hi-Tech pelo WhatsApp"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></a>
+  <section class="wa-options" id="wa-options" aria-labelledby="wa-options-title" hidden>
+    <button type="button" class="wa-options-close" aria-label="Fechar opções de atendimento">${I.close}</button>
+    <img class="wa-options-logo" src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindagens" width="140" height="44">
+    <h2 id="wa-options-title">Como podemos ajudar?</h2>
+    <a href="${whatsappLink('blindagem')}"><span>Comprar ou blindar<small>Fale com nossa equipe comercial</small></span>${I.wa}</a>
+    <a href="${whatsappLink('assistencia')}"><span>Assistência técnica<small>Revisões e cuidados com seu blindado</small></span>${I.wa}</a>
+  </section>
+  <button type="button" class="wa-float" aria-expanded="false" aria-controls="wa-options" aria-label="Escolher atendimento pelo WhatsApp"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></button>
   <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo escuro"><svg class="theme-brightness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>`;
 
   document.getElementById('site-header').innerHTML = header;
   document.getElementById('site-footer').innerHTML = footer;
 
+  const waToggle = document.querySelector('.wa-float');
+  const waOptions = document.getElementById('wa-options');
+  const closeWhatsApp = (restoreFocus = false) => {
+    waOptions.hidden = true;
+    waToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) waToggle.focus({ preventScroll: true });
+  };
+  waToggle.addEventListener('click', () => {
+    const open = waOptions.hidden;
+    waOptions.hidden = !open;
+    waToggle.setAttribute('aria-expanded', String(open));
+    if (open) waOptions.querySelector('a').focus({ preventScroll: true });
+  });
+  waOptions.querySelector('button').addEventListener('click', () => closeWhatsApp(true));
+  document.addEventListener('click', event => {
+    if (!waOptions.hidden && !waOptions.contains(event.target) && !waToggle.contains(event.target)) closeWhatsApp();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !waOptions.hidden) closeWhatsApp(true);
+  });
   const themeToggle = document.querySelector('.theme-toggle');
   const updateThemeLabel = () => {
     const label = document.documentElement.dataset.theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
