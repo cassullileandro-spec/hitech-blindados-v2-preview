@@ -26,7 +26,7 @@
 /* Imagens editoriais e textos completos da proteção. */
 .armor-specs-section .editorial-heading { display: block; margin-bottom: 40px; }
 .armor-specs-section .editorial-heading h2 { max-width: none; }
-.armor-specs-section .editorial-heading > p { max-width: 65ch; margin-top: var(--text-space); }
+.armor-specs-section .editorial-heading > p { max-width: 78ch; margin-top: var(--text-space); }
 .protection-details { max-width: none; margin-left: 0; }
 .protection-details article { display: grid; grid-template-columns: 224px minmax(0,1fr); gap: 40px; align-items: start; }
 .protection-details article > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
