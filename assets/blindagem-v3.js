@@ -2,13 +2,16 @@
   const stage = document.querySelector('#compass-tour');
   if (!stage) return;
   const image = stage.querySelector('.tour-frame');
+  const video = stage.querySelector('.tour-spin');
   const camera = stage.querySelector('.tour-camera');
   const cut = stage.querySelector('.tour-cut');
+  const dragSurface = stage.querySelector('.tour-drag');
   const pins = stage.querySelector('.tour-pins');
   const panel = stage.querySelector('.tour-detail');
   const content = stage.querySelector('.tour-panel-content');
   const status = stage.querySelector('.tour-status');
   const hint = stage.querySelector('#tour-hint');
+  const play = stage.querySelector('[data-action="play"]');
   const retry = stage.querySelector('[data-action="retry"]');
   const parts = [...stage.querySelectorAll('[data-part]')];
   const articles = [...panel.querySelectorAll('[data-detail]')];
@@ -19,10 +22,29 @@
     vidros:[.051,.039,1.15], portas:[.042,.053,1.15], opaca:[.049,.066,1.15],
     unioes:[.059,.022,1.15], pneus:[.033,.061,1.15], mecanismos:[.059,.035,1.15]
   };
-  let active = null, revision = 0, fade = null, retryAction = null, lastTrigger = null;
+  let active = null, ready = false, busy = false, revision = 0, fade = null;
+  let videoPromise = null, videoURL = null, drag = null, requestedPosition = 0, retryAction = null, lastTrigger = null;
+  let seekTarget = null, seekFrame = 0, playRequested = false;
   const cutSource = key => `assets/media/suv-verde/cortes/${key}.webp?v=verde1`;
+  const position = () => seekTarget ?? (Number.isFinite(video.duration) && video.duration > 0 ? video.currentTime / video.duration * 100 : 0);
+  const wrap = value => (value % 100 + 100) % 100;
+  function syncPosition() {
+    if (video.hidden) return;
+    const value = Math.round(position());
+    dragSurface.setAttribute('aria-valuenow', String(value));
+    dragSurface.setAttribute('aria-valuetext', `${value}% do giro`);
+  }
+  function stop() {
+    video.pause(); playRequested = false;
+    cancelAnimationFrame(seekFrame); seekFrame = 0; seekTarget = null;
+    play.textContent = 'Girar';
+    play.setAttribute('aria-pressed', 'false');
+  }
   function setBusy(value) {
+    busy = value;
     stage.setAttribute('aria-busy', String(value));
+    dragSurface.setAttribute('aria-disabled', String(value || !ready));
+    stage.querySelectorAll('[data-action="previous"], [data-action="next"], [data-action="play"]').forEach(button => { button.disabled = value || !ready; });
   }
   function moveCamera(key) {
     const [x,y,s] = views[key] || [0,0,1];
@@ -49,15 +71,71 @@
     promise.catch(() => images.delete(src));
     return promise;
   }
+  function loadVideo() {
+    if (!video.error && video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0) return Promise.resolve();
+    if (videoPromise) return videoPromise;
+    videoPromise = (async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 45000);
+      try {
+        const pixels = stage.querySelector('.tour-canvas').clientWidth * (window.devicePixelRatio || 1);
+        const source = pixels > 1920 ? video.dataset['src-4k'] : video.dataset['src-1080'];
+        const response = await fetch(source, {signal:controller.signal});
+        if (!response.ok) throw new Error('video');
+        const blob = await response.blob();
+        if (!blob.size) throw new Error('video');
+        if (videoURL) URL.revokeObjectURL(videoURL);
+        videoURL = URL.createObjectURL(blob);
+        // Carregar o arquivo completo evita novas buscas na rede durante o arraste.
+        await new Promise((resolve, reject) => {
+          const cleanup = () => {
+            clearTimeout(decodeTimeout);
+            video.removeEventListener('loadeddata', loaded);
+            video.removeEventListener('error', failed);
+          };
+          const loaded = () => { cleanup(); resolve(); };
+          const failed = () => { cleanup(); reject(new Error('video')); };
+          const decodeTimeout = setTimeout(failed, 15000);
+          video.addEventListener('loadeddata', loaded);
+          video.addEventListener('error', failed);
+          video.src = videoURL;
+          video.load();
+        });
+      } catch (error) {
+        if (videoURL) { URL.revokeObjectURL(videoURL); videoURL = null; video.removeAttribute('src'); }
+        throw error;
+      } finally { clearTimeout(timeout); }
+    })();
+    videoPromise.catch(() => { videoPromise = null; });
+    return videoPromise;
+  }
+  function applySeek() {
+    seekFrame = 0;
+    if (seekTarget === null || video.hidden || !video.paused || video.readyState < 2 || video.seeking) return;
+    const time = seekTarget / 100 * video.duration;
+    if (Math.abs(video.currentTime - time) <= 1 / 60) { seekTarget = null; return; }
+    video.currentTime = time;
+  }
+  function seekTo(value) {
+    seekTarget = wrap(value);
+    // Aguardar o quadro atual impede que movimentos rápidos sobrecarreguem o decodificador.
+    if (!seekFrame) seekFrame = requestAnimationFrame(applySeek);
+  }
+  video.addEventListener('seeked', () => {
+    syncPosition();
+    if (seekTarget !== null && !seekFrame) seekFrame = requestAnimationFrame(applySeek);
+  });
   async function overview(trigger) {
     const ticket = ++revision;
-    closePanel(); pins.hidden = true;
+    stop(); video.hidden = true; closePanel(); pins.hidden = true;
     retry.hidden = true; status.textContent = 'Carregando o veículo…'; setBusy(true);
     try {
       await loadImage(image.src);
       if (ticket !== revision) return;
-      pins.hidden = false; status.textContent = '';
-      hint.textContent = 'Toque nos números para explorar a proteção.';
+      ready = true; pins.hidden = false; status.textContent = '';
+      dragSurface.setAttribute('aria-valuenow', '0');
+      dragSurface.setAttribute('aria-valuetext', 'Visão geral');
+      hint.textContent = 'Arraste para girar. Toque nos números para explorar.';
       trigger?.focus({preventScroll:true});
     } catch {
       if (ticket !== revision) return;
@@ -68,7 +146,7 @@
   async function select(key, trigger) {
     if (!keys.includes(key)) return;
     const ticket = ++revision, article = articles[keys.indexOf(key)];
-    hideCut(); pins.hidden = true; retry.hidden = true; setBusy(true);
+    stop(); video.hidden = true; hideCut(); pins.hidden = true; retry.hidden = true; setBusy(true);
     lastTrigger = trigger || lastTrigger; active = key;
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
     panel.hidden = false; stage.classList.add('has-detail');
@@ -81,7 +159,7 @@
     try {
       await Promise.all([loadImage(image.src),loadImage(cutSource(key))]);
       if (ticket !== revision) return;
-      moveCamera(key);
+      ready = true; moveCamera(key);
       cut.src = cutSource(key);
       cut.alt = `Corte conceitual ilustrativo: ${article.querySelector('.tour-kicker').textContent}.`;
       // Recortar a camada mantém a foto original intacta fora da peça selecionada.
@@ -98,6 +176,30 @@
       if (ticket === revision) { setBusy(false); panel.focus({preventScroll:true}); }
     }
   }
+  async function spinTo(value, autoplay = false) {
+    const ticket = ++revision;
+    requestedPosition = wrap(value);
+    stop(); playRequested = autoplay; closePanel(); pins.hidden = !video.hidden; retry.hidden = true; setBusy(true);
+    status.textContent = 'Preparando o giro…';
+    try {
+      await loadVideo();
+      if (ticket !== revision) return;
+      video.hidden = false; pins.hidden = true;
+      if (autoplay && playRequested) video.currentTime = requestedPosition / 100 * video.duration;
+      else seekTo(requestedPosition);
+      syncPosition();
+      hint.textContent = 'Arraste para girar. “Visão geral” traz os pontos de proteção.';
+      if (autoplay && playRequested) await video.play();
+      if (ticket !== revision) { if (video.hidden) stop(); return; }
+      play.textContent = video.paused ? 'Girar' : 'Pausar giro';
+      play.setAttribute('aria-pressed', String(!video.paused)); status.textContent = '';
+    } catch {
+      if (ticket !== revision || (autoplay && !playRequested)) return;
+      stop(); video.hidden = true; pins.hidden = !ready;
+      status.textContent = 'Não foi possível carregar o giro. Você ainda pode explorar os seis pontos.';
+      retryAction = () => spinTo(value,autoplay); retry.hidden = false;
+    } finally { if (ticket === revision) setBusy(false); }
+  }
   parts.forEach(button => button.addEventListener('click',() => select(button.dataset.part,button)));
   stage.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click',() => {
     const action = button.dataset.action;
@@ -105,7 +207,49 @@
     if (action === 'retry') return retryAction?.();
     if (action === 'close') return overview(lastTrigger);
     if (action.endsWith('-detail')) return select(keys[(keys.indexOf(active)+(action==='next-detail'?1:-1)+keys.length)%keys.length]);
+    if (!ready || busy) return;
+    if (action === 'play') return video.paused ? spinTo(video.hidden ? 0 : position(),true) : stop();
+    if (action === 'previous' || action === 'next') return spinTo((video.hidden ? 0 : position())+(action==='previous'?-5:5));
   }));
   stage.addEventListener('keydown',event => { if(event.key==='Escape' && active) overview(lastTrigger); });
+  dragSurface.addEventListener('keydown',event => {
+    if (!ready || busy) return;
+    const current = video.hidden ? 0 : position();
+    const target = {ArrowLeft:current-5,ArrowRight:current+5,ArrowUp:current+5,ArrowDown:current-5,Home:0,End:99.8}[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    if(event.key==='Home') overview(); else spinTo(target);
+  });
+  dragSurface.addEventListener('pointerdown',event => {
+    if (!ready || busy || !event.isPrimary || event.button !== 0) return;
+    stop(); drag = {x:event.clientX,y:event.clientY,start:video.hidden?0:position(),id:event.pointerId,active:false};
+  });
+  dragSurface.addEventListener('pointermove',event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX-drag.x, dy = event.clientY-drag.y;
+    if (!drag.active) {
+      if (Math.abs(dy)>8 && Math.abs(dy)>Math.abs(dx)) { drag=null; return; }
+      if (Math.abs(dx)<6) return;
+      drag.active=true; ++revision; closePanel(); pins.hidden=true; dragSurface.setPointerCapture(event.pointerId);
+    }
+    if(event.cancelable) event.preventDefault();
+    requestedPosition=wrap(drag.start-dx/dragSurface.clientWidth*100);
+    if(busy) return;
+    if(video.readyState<2) { spinTo(requestedPosition); return; }
+    video.hidden=false; seekTo(requestedPosition); syncPosition();
+    hint.textContent='Arraste para girar. “Visão geral” traz os pontos de proteção.';
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>dragSurface.addEventListener(type,()=>{drag=null;}));
+  video.addEventListener('timeupdate',syncPosition);
+  video.addEventListener('error',()=>{
+    if(video.hidden) return;
+    ++revision; stop(); video.hidden=true; pins.hidden=!ready; setBusy(false); videoPromise=null;
+    status.textContent='O giro foi interrompido. Os seis pontos continuam disponíveis.';
+    retryAction=()=>spinTo(0,true); retry.hidden=false;
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('blur',stop);
+  reduced.addEventListener('change',stop);
+  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(stage);
   overview();
 })();
