@@ -8,8 +8,10 @@
 .tour-visual { width:min(76%,1440px,calc((100svh - 220px) * 16 / 9)); flex-shrink:0; min-width:0; }
 .tour-canvas { position:relative; width:100%; aspect-ratio:16/9; margin:auto; }
 .tour-camera { position:relative; width:100%; height:100%; transform-origin:0 0; transition:transform .95s cubic-bezier(.22,.61,.36,1); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 89%,transparent); mask-composite:intersect; }
-.tour-frame,.tour-cut { display:block; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; }
-.tour-cut { position:absolute; inset:0; }
+.tour-frame,.tour-spin,.tour-cut { display:block; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; }
+.tour-spin,.tour-cut { position:absolute; inset:0; }
+.tour-drag { position:absolute; inset:0; z-index:1; touch-action:pan-y; cursor:grab; }
+.tour-drag:active { cursor:grabbing; }
 .tour-pins { position:absolute; inset:0; pointer-events:none; z-index:2; }
 .tour-pins svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 .tour-pins path { stroke:#13547d; stroke-width:1px; fill:none; vector-effect:non-scaling-stroke; opacity:.5; }
