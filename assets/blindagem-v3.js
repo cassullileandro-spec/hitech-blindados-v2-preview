@@ -98,6 +98,7 @@
           const decodeTimeout = setTimeout(failed, 15000);
           video.addEventListener('loadeddata', loaded);
           video.addEventListener('error', failed);
+          video.preload = 'auto';
           video.src = videoURL;
           video.load();
         });
