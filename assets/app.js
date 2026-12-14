@@ -84,7 +84,7 @@ function parcelaEstimada(preco, entradaPct = 20, meses = 48, taxa = 0.0149) {
 function renderChrome(active) {
   const isHome = active === 'home';
   const current = active === 'carro' ? 'estoque' : active;
-  const overMedia = isHome || active === 'estoque' || !!document.querySelector('main > .photo-hero:first-child');
+  const overMedia = isHome || active === 'estoque' || !!document.querySelector('main > .photo-hero:first-child, .tour-stage');
   if (overMedia || document.body.classList.contains('blindagem-v3')) document.body.classList.add('header-overlay');
   const header = `
   <svg class="brand-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs>
