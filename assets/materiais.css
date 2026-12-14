@@ -22,3 +22,20 @@
 .armor-spec dd b { font-size: var(--body-size); line-height: var(--body-leading); font-weight: 500; color: var(--txt); }
 .armor-spec dd p { font-size: var(--aux-size); line-height: var(--body-leading); color: var(--txt-2); }
 @media (max-width: 860px) { .armor-spec, .armor-spec dd { grid-template-columns: 1fr; gap: 12px; } .armor-spec { padding: 24px 0; } }
+
+/* Imagens editoriais e textos completos da proteção. */
+.armor-specs-section .editorial-heading { display: block; margin-bottom: 40px; }
+.armor-specs-section .editorial-heading h2 { max-width: none; }
+.armor-specs-section .editorial-heading > p { max-width: 65ch; margin-top: var(--text-space); }
+.protection-details { max-width: none; margin-left: 0; }
+.protection-details article { display: grid; grid-template-columns: 224px minmax(0,1fr); gap: 40px; align-items: start; }
+.protection-details article > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
+.protection-detail-copy { min-width: 0; }
+.protection-detail-copy p { max-width: 78ch; }
+@media (max-width: 1080px) {
+  .protection-details article { grid-template-columns: 180px minmax(0,1fr); gap: 24px; }
+}
+@media (max-width: 600px) {
+  .protection-details article { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .protection-details article + article { margin-top: 32px; padding-top: 32px; }
+}
