@@ -38,14 +38,9 @@
 .process-navigation button:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: 52px; width: calc(100% - 48px); height: 2px; background: var(--line-3); pointer-events: none; }
 .process-navigation button:not(:last-child)::after { background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .process-navigation button.is-complete::after { transform: scaleX(1); }
-.process-navigation button[aria-pressed="true"]::after { transform: scaleX(var(--process-progress,0)); }
 .process-navigation button.is-complete > span { background: var(--accent); color: var(--accent-ink); opacity: .7; }
-.process-playback { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; color: var(--txt-3); font-size: 12px; line-height: 20px; }
-.process-play { min-height: 44px; padding: 8px 12px; color: var(--txt-2); background: var(--panel-bg); border-radius: var(--control-radius); font-size: 12px; }
-.process-play span { margin-left: 8px; }
 @media (max-width:760px) {
   .process-navigation button:not(:last-child)::before, .process-navigation button:not(:last-child)::after { left: 48px; width: calc(100% - 48px); }
-  .process-playback { margin-bottom: 16px; }
   .process-details { min-height: 0; }
 }
 @media (prefers-reduced-motion:reduce) { .process-photo { animation: none; } }
