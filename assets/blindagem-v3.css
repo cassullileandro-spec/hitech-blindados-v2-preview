@@ -1,13 +1,13 @@
 .tour-section { padding:0; }
-.tour-stage { position:relative; height:100svh; min-height:580px; overflow:hidden; background:#0b1219; color:#eef3f7; scroll-margin-top:var(--header-h); isolation:isolate; }
-.tour-stage::after { content:''; position:absolute; inset:0 0 auto; height:calc(var(--header-h) + 180px); z-index:1; pointer-events:none; background:linear-gradient(#0b1219ee,transparent); }
+.tour-stage { position:relative; height:100svh; min-height:580px; overflow:hidden; --tour-bg:#0d1522; background:var(--tour-bg); color:#eef3f7; scroll-margin-top:var(--header-h); isolation:isolate; }
+.tour-stage::after { content:''; position:absolute; inset:0 0 auto; height:calc(var(--header-h) + 180px); z-index:1; pointer-events:none; background:linear-gradient(#0d1522ee,transparent); }
 .tour-heading { position:absolute; z-index:3; top:calc(var(--header-h) + 24px); left:clamp(24px,5vw,96px); pointer-events:none; }
 .tour-heading h1 { font-size:clamp(30px,3vw,48px); line-height:1.12; letter-spacing:-.035em; font-weight:600; color:#f2f5f7; }
 .tour-heading h1 span { font-weight:300; }
 .tour-scene { position:absolute; inset:56px 0 0; display:flex; align-items:center; justify-content:center; }
 .tour-visual { width:min(76%,1440px,calc((100svh - 220px) * 16 / 9)); flex-shrink:0; min-width:0; }
 .tour-canvas { position:relative; width:100%; aspect-ratio:16/9; margin:auto; }
-.tour-camera { position:relative; width:100%; height:100%; transform-origin:0 0; transition:transform .95s cubic-bezier(.22,.61,.36,1); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 89%,transparent); mask-composite:intersect; }
+.tour-camera { position:relative; width:100%; height:100%; transform-origin:0 0; transition:transform .95s cubic-bezier(.22,.61,.36,1); mask-image:linear-gradient(90deg,transparent,#00000029 1.5%,#00000080 3%,#000000d6 4.5%,#000 6%,#000 96%,#000000d6 97%,#00000080 98%,#00000029 99%,transparent),linear-gradient(transparent,#00000029 2%,#00000080 4%,#000000d6 6%,#000 8%,#000 89%,#000000d6 91.75%,#00000080 94.5%,#00000029 97.25%,transparent),radial-gradient(ellipse 62% 66% at 50% 52%,#000 78%,#000000c2 85%,#0000004d 92%,#0000000d 97%,transparent 100%); mask-composite:intersect; }
 .tour-frame,.tour-spin,.tour-cut { display:block; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; }
 .tour-spin,.tour-cut { position:absolute; inset:0; }
 /* Giro HQ: o carro do vídeo ocupa ~76% do tamanho da foto da visão geral; ajuste para a troca foto→vídeo não dar salto. */
@@ -62,7 +62,7 @@
 .tour-section button:disabled { opacity:.45; cursor:wait; }
 .tour-section :is(button,a,[tabindex]):focus-visible { outline:3px solid #2698d6; outline-offset:3px; }
 :root:not([data-theme="light"]) .tour-stage { color:#eef3f7; }
-:root:not([data-theme="light"]) .tour-stage::after { background:linear-gradient(#0d1c2bf2,#0d1c2bb3 45%,transparent); }
+:root:not([data-theme="light"]) .tour-stage::after { background:linear-gradient(#0d1522f2,#0d1522b3 45%,transparent); }
 :root:not([data-theme="light"]) .tour-heading h1 { color:#f2f5f7; }
 :root:not([data-theme="light"]) .tour-bottom p { color:#c1cdd6; }
 :root:not([data-theme="light"]) .tour-modes,:root:not([data-theme="light"]) .tour-controls { background:#10233299; }
@@ -89,7 +89,7 @@
  .has-detail .tour-bottom { visibility:hidden; }
 }
 @media(min-width:601px) and (max-width:1180px) and (orientation:portrait) {
- .tour-stage { height:auto; min-height:0; padding:calc(var(--header-h) + 24px) 0 24px; background:#0b1219; }
+ .tour-stage { height:auto; min-height:0; padding:calc(var(--header-h) + 24px) 0 24px; background:var(--tour-bg); }
  .tour-stage.has-detail { min-height:100svh; }
  .tour-heading { position:relative; top:auto; left:auto; right:auto; padding:0 24px; }
  .tour-scene { position:relative; inset:auto; height:clamp(360px,56vw,560px); margin-top:16px; }
@@ -103,7 +103,7 @@
  .tour-detail ul { order:4; }
 }
 @media(max-width:600px) {
- .tour-stage { height:auto; min-height:0; padding:calc(var(--header-h) + 16px) 0 24px; background:#0b1219; }
+ .tour-stage { height:auto; min-height:0; padding:calc(var(--header-h) + 16px) 0 24px; background:var(--tour-bg); }
  .tour-stage.has-detail { min-height:100svh; }
  .tour-heading { position:relative; top:auto; left:auto; padding:0 16px; text-align:center; }
  .tour-heading h1 { font-size:30px; line-height:35px; }
