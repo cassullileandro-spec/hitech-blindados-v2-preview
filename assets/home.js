@@ -107,7 +107,9 @@ if (heroVideo) {
       return;
     }
     if (document.hidden) { heroVideo.pause(); return; }
-    const source = !mobileVideo.matches && window.innerWidth * window.devicePixelRatio > 1920 ? heroVideo.dataset.src : heroVideo.dataset.mobileSrc;
+    const source = mobileVideo.matches
+      ? (heroVideo.dataset.phoneSrc || heroVideo.dataset.mobileSrc)
+      : window.innerWidth * window.devicePixelRatio > 1920 ? heroVideo.dataset.src : heroVideo.dataset.mobileSrc;
     heroVideo.muted = true;
     heroVideo.autoplay = !userPaused;
     if (heroVideo.getAttribute('src') !== source) {
