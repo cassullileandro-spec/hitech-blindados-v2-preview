@@ -10,15 +10,15 @@
 .process-content { min-width: 0; }
 .process-navigation { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
 .process-navigation button { position: relative; display: grid; gap: 8px; justify-items: start; padding: 0; color: var(--txt-3); background: none; text-align: left; }
-.process-navigation button > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--panel-bg); font-size: 14px; line-height: 20px; transition: background .2s,color .2s; }
-.process-navigation small { font-size: 14px; line-height: 20px; }
+.process-navigation button > span { font: var(--typography-body-sm); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--panel-bg); transition: background .2s,color .2s; }
+.process-navigation small { font: var(--typography-body-sm); min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .process-navigation button[aria-pressed="true"] { color: var(--txt); }
 .process-navigation button[aria-pressed="true"] > span { background: var(--accent); color: var(--accent-ink); }
 .process-navigation button:hover > span { box-shadow: 0 0 0 2px var(--accent); }
 .process-details { min-height: 0; }
-.process-eyebrow { display: block; margin-bottom: 16px; color: var(--accent); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
-.process-details h3 { font-size: var(--card-title-size); line-height: 1.125; font-weight: 600; }
-.process-details p { margin-top: 24px; font-size: var(--body-size); line-height: var(--body-leading); color: var(--txt-2); }
+.process-eyebrow { font: var(--typography-eyebrow); letter-spacing: var(--typography-eyebrow-ls); display: block; margin-bottom: 16px; color: var(--accent); text-transform: uppercase; }
+.process-details h3 { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); }
+.process-details p { font: var(--typography-body-md); margin-top: 24px; color: var(--txt-2); }
 .process-content > .btn { margin-top: 24px; }
 @media (max-width:1080px) {
   .process-layout { gap: 32px; }

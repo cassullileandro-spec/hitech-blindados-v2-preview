@@ -131,12 +131,12 @@ ${isHome ? '' : `      <div class="footer-intro">
           <a href="https://www.youtube.com/@GabrielBucker" target="_blank" rel="noopener" aria-label="YouTube">${I.yt}</a>
         </div>
       </div>
-      <div><h4>Navegação</h4><ul>
+      <div><h2 class="footer-title">Navegação</h2><ul>
         ${SITE_PAGES.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
         <li><a href="perguntas-frequentes.html"${active === 'faq' ? ' aria-current="page"' : ''}>Perguntas frequentes</a></li>
         <li><a href="trabalhe-conosco.html"${active === 'carreiras' ? ' aria-current="page"' : ''}>Trabalhe conosco</a></li>
       </ul></div>
-      <div class="footer-units"><h4>Conheça nossa estrutura</h4><div class="footer-maps">
+      <div class="footer-units"><h2 class="footer-title">Conheça nossa estrutura</h2><div class="footer-maps">
         <div class="footer-location">
           <iframe title="Mapa do Showroom Aeroporto Hi-Tech" src="https://www.google.com/maps?q=Av.+Washington+Luis,+5670,+Sao+Paulo,+SP&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <p class="addr"><b>Showroom Hi-Tech · Aeroporto</b><br>Av. Washington Luís, 5670<br>Jardim Aeroporto — São Paulo/SP<br><a href="https://wa.me/5511975548105">WhatsApp da loja: (11) 97554-8105</a></p>
@@ -297,7 +297,8 @@ function semelhantes(car, all, limit = 4) {
 }
 
 /* ---------- Card ---------- */
-function carCard(c) {
+function carCard(c, level = 3) {
+  level = level === 2 ? 2 : 3;
   return `
   <a href="carro.html?id=${c.id}" class="car-card reveal${c.blindado === true ? ' is-armored' : ''}">
     <div class="car-media">
@@ -308,7 +309,7 @@ function carCard(c) {
     </div>
     <div class="car-body">
       <span class="car-brand">${c.marca}</span>
-      <div class="car-head"><h3>${c.modelo}</h3><span class="car-year">${c.ano}</span></div>
+      <div class="car-head"><h${level}>${c.modelo}</h${level}><span class="car-year">${c.ano}</span></div>
       <p class="ver">${c.versao}</p>
       <div class="car-specs">
         <span>${I.gauge}${fmtKm(c.km)}</span>
