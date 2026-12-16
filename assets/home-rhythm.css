@@ -95,7 +95,11 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .hh-tab[aria-selected="true"] { background: rgba(255,255,255,.04); box-shadow: inset 0 -2px var(--accent); }
 .home .hh-logo { display: block; width: 100%; max-width: 88px; height: 32px; overflow: hidden; filter: brightness(0) invert(1); }
 .home .hh-panel { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: var(--grid-gap-wide); align-items: center; padding-top: 48px; }
-.home .hh-panel[hidden] { display: none; }
+/* Planilha 4 (L8 a L15, L18): todos os painéis ocupam a mesma célula; a altura é a do maior,
+   então trocar de aba não move a página. Painéis inativos ficam invisíveis e fora da leitura de tela. */
+.home .hh-stage { display: grid; }
+.home .hh-stage > .hh-panel { grid-area: 1 / 1; }
+.home .hh-panel[hidden] { display: grid; visibility: hidden; pointer-events: none; }
 .home .hh-panel:focus-visible { outline-offset: 8px; }
 .home .hh-models { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .home .hh-models[data-count="1"] { grid-template-columns: minmax(0,1fr); }
@@ -113,7 +117,7 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
   .home .hh-brands { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 420px; margin-inline: auto; }
 }
 @media (max-width: 860px) {
-  .home .hh-panel { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; }
+  .home .hh-panel { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; align-content: start; }
 }
 @media (max-width: 600px) {
   .home .hh-brands { gap: 12px; }

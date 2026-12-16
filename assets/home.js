@@ -45,26 +45,53 @@ if (homeStock && typeof CARROS !== 'undefined') {
 }
 
 // O embed oficial só carrega quando o visitante se aproxima da seção.
+// Planilha 4 L31: o quadro oficial do Instagram é branco por natureza. No tema escuro não carregamos o embed:
+// fica o cartão escuro com o link para o perfil. No tema claro o embed continua. A grade própria depende do WordPress.
 const instagramFeed = document.querySelector('[data-instagram-feed]');
 if (instagramFeed) {
-  const instagramObserver = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    instagramObserver.disconnect();
-    const frameObserver = new MutationObserver(() => {
-      const frame = instagramFeed.querySelector('iframe');
-      if (!frame) return;
-      frame.title = 'Publicações de Gabriel Bucker no Instagram';
-      frameObserver.disconnect();
-    });
-    frameObserver.observe(instagramFeed, { childList: true, subtree: true });
+  const fallbackHtml = instagramFeed.innerHTML;
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  let near = false;
+  let scriptRequested = false;
+  const processEmbed = () => {
+    if (!isDark()) window.instgrm?.Embeds?.process();
+  };
+  const frameObserver = new MutationObserver(() => {
+    const frame = instagramFeed.querySelector('iframe');
+    if (!frame) return;
+    if (isDark()) {
+      instagramFeed.innerHTML = fallbackHtml;
+      return;
+    }
+    frame.title = 'Publicações de Gabriel Bucker no Instagram';
+  });
+  frameObserver.observe(instagramFeed, { childList: true, subtree: true });
+  const syncInstagram = () => {
+    if (!near) return;
+    const hasFrame = !!instagramFeed.querySelector('iframe');
+    if (isDark()) {
+      if (hasFrame) instagramFeed.innerHTML = fallbackHtml;
+      return;
+    }
+    if (hasFrame) return;
+    if (!instagramFeed.querySelector('blockquote.instagram-media')) instagramFeed.innerHTML = fallbackHtml;
+    if (window.instgrm) { processEmbed(); return; }
+    if (scriptRequested) return;
+    scriptRequested = true;
     const script = document.createElement('script');
     script.src = 'https://www.instagram.com/embed.js';
     script.async = true;
-    script.onerror = () => frameObserver.disconnect();
-    script.onload = () => window.instgrm?.Embeds.process();
+    script.onload = processEmbed;
     document.body.append(script);
+  };
+  const instagramObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    instagramObserver.disconnect();
+    near = true;
+    syncInstagram();
   }, { rootMargin: '400px' });
   instagramObserver.observe(instagramFeed);
+  new MutationObserver(syncInstagram).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
 // Vídeos: o iframe do YouTube só é criado no clique (sem cookies nem peso antes disso).
