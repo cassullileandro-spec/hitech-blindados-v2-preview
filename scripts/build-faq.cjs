@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const {faqItem, NOSCRIPT} = require('./faq-markup.cjs');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function validate(data) {
@@ -31,15 +32,15 @@ function build() {
   const description = 'Tire suas dúvidas sobre blindagem, materiais, garantia, documentação, revisões e atendimento da Hi-Tech.';
   const questions = data.groups.flatMap(group => group.questions);
   const schema = {'@context':'https://schema.org', '@type':'FAQPage', mainEntity:questions.map(item => ({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))};
-  const sections = data.groups.map((group, index) => `<section class="section editorial-questions${index % 2 ? ' page-band' : ''}" id="${group.id}" aria-labelledby="${group.id}-titulo"><div class="wrap editorial-questions-layout"><h2 id="${group.id}-titulo">${escape(group.title)}.</h2><div class="editorial-answers">${group.questions.map((item, i) => `<article class="answer"><h3>${escape(item.question)}</h3><p>${escape(item.answer)}</p></article>`).join('\n')}</div></div></section>`).join('\n');
+  const sections = data.groups.map((group, index) => `<section class="section editorial-questions${index % 2 ? ' page-band' : ''}" id="${group.id}" aria-labelledby="${group.id}-titulo"><div class="wrap editorial-questions-layout"><h2 id="${group.id}-titulo">${escape(group.title)}.</h2><div class="editorial-answers">${group.questions.map((item, i) => faqItem('faq-' + group.id, i, item.question, item.answer)).join('\n')}</div></div></section>`).join('\n');
   const html = `<!DOCTYPE html>
 <html lang="pt-BR"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="${robots}"><meta name="theme-color" content="#F4F6F8"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Hi-Tech Blindagens"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}assets/media/hitech/linha-montagem-1600.webp"><meta name="twitter:card" content="summary_large_image">
 <script src="assets/theme.js?v=cards-frios-20261111-r10"></script><link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213"><link rel="stylesheet" href="assets/institucional.css?v=planilha4-20261213"><link rel="stylesheet" href="assets/faq.css?v=planilha4-20261213">
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
+<link rel="stylesheet" href="assets/tipografia.css?v=tipografia-20261216"><link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213"><link rel="stylesheet" href="assets/institucional.css?v=planilha4-20261213"><link rel="stylesheet" href="assets/faq.css?v=planilha4-20261213">
+${NOSCRIPT}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 </head><body class="inner institutional institutional-page editorial-page faq-page" data-page="faq"><a href="#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div><main id="conteudo">
 <header class="institutional-hero photo-hero"><img class="photo-hero-photo" src="assets/media/hitech/linha-montagem-1600.webp" srcset="assets/media/hitech/linha-montagem-800.webp 800w, assets/media/hitech/linha-montagem-1600.webp 1600w, assets/media/hitech/linha-montagem-2400.webp 2400w" sizes="100vw" alt="Veículos nas estações de montagem da fábrica Hi-Tech" width="1600" height="900" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Perguntas frequentes</span></div><h1>Perguntas <span class="light">frequentes.</span></h1><p class="page-intro">Da escolha da blindagem aos cuidados depois da entrega. Encontre as respostas para seguir com confiança.</p></div></header>
 <nav class="faq-topics wrap" aria-label="Assuntos das perguntas frequentes">${data.groups.map(group => `<a class="btn btn-line" href="#${group.id}">${escape(group.title)}</a>`).join('')}</nav>

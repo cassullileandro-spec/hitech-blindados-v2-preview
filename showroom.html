@@ -29,7 +29,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213">
+  <link rel="stylesheet" href="assets/tipografia.css?v=tipografia-20261216"><link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213">
   <link rel="stylesheet" href="assets/institucional.css?v=planilha4-20261213">
 
   <script type="application/ld+json">
@@ -270,8 +270,8 @@
       const list = sortList(CARROS.filter(matches));
       document.getElementById('rc').textContent = list.length;
       const grid = document.getElementById('grid');
-      grid.innerHTML = list.length ? list.map(carCard).join('')
-        : `<div class="empty" style="grid-column:1/-1"><h3>Nenhum veículo encontrado</h3><p>Ajuste os filtros para ver mais opções.</p></div>`;
+      grid.innerHTML = list.length ? list.map(c => carCard(c, 2)).join('')
+        : `<div class="empty" style="grid-column:1/-1"><h2>Nenhum veículo encontrado</h2><p>Ajuste os filtros para ver mais opções.</p></div>`;
       activeChips();
       initMotion(); // re-observa os cards recém-inseridos (.reveal)
     }

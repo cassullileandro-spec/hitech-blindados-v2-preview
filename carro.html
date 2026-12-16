@@ -27,7 +27,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213">
+  <link rel="stylesheet" href="assets/tipografia.css?v=tipografia-20261216"><link rel="stylesheet" href="assets/styles.css?v=planilha4-20261213">
   <link rel="stylesheet" href="assets/institucional.css?v=planilha4-20261213">
 </head>
 <body class="vehicle-page">
@@ -306,7 +306,7 @@
     }
     se.addEventListener('input', sim); sp.addEventListener('input', sim); sim();
 
-    document.getElementById('relacionados').innerHTML = semelhantes(c, CARROS).map(carCard).join('');
+    document.getElementById('relacionados').innerHTML = semelhantes(c, CARROS).map(x => carCard(x, 3)).join('');
 
     // conteúdo da PDP é montado após o renderChrome inicial — re-observa os .reveal
     initMotion();

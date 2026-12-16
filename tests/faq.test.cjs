@@ -23,8 +23,13 @@ test('FAQ schema matches every answer present in initial HTML', () => {
   const html = read('perguntas-frequentes.html');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.mainEntity.length, 27);
-  const headings = [...html.matchAll(/<h3>(.*?)<\/h3>/g)].map(match => match[1]);
-  const answers = [...html.matchAll(/<\/h3><p>(.*?)<\/p>/g)].map(match => match[1]);
+  // Acordeão: pergunta dentro de h3 > button; resposta no painel que o botão controla (conteúdo presente no HTML inicial).
+  const headings = [...html.matchAll(/<h3><button [^>]*><span class="faq-question">(.*?)<\/span><\/button><\/h3>/g)].map(match => match[1]);
+  const answers = [...html.matchAll(/<div class="faq-panel" [^>]*><p>(.*?)<\/p><\/div>/g)].map(match => match[1]);
+  const buttons = [...html.matchAll(/<button type="button" class="faq-trigger" id="([^"]+)" aria-expanded="false" aria-controls="([^"]+)">/g)];
+  assert.equal(buttons.length, 27);
+  for (const [, id, panel] of buttons) assert.match(html, new RegExp(`<div class="faq-panel" id="${panel}" aria-labelledby="${id}" hidden="until-found">`));
+  assert.equal(new Set(buttons.map(b => b[2])).size, 27);
   assert.deepEqual(headings, schema.mainEntity.map(item => item.name));
   assert.deepEqual(answers, schema.mainEntity.map(item => item.acceptedAnswer.text));
   assert.doesNotMatch(html, /<details|<summary/);

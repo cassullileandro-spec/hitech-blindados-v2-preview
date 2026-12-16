@@ -33,3 +33,27 @@ if (inquiryForm) {
 document.querySelectorAll('a[data-doc]').forEach(link => {
   fetch(link.href, { method: 'HEAD' }).then(response => { if (response.ok) link.hidden = false; }).catch(() => {});
 });
+
+// FAQ em acordeão: o botão do título abre e fecha o painel; a busca do navegador (Ctrl+F) e links com # também abrem.
+(() => {
+  const triggers = document.querySelectorAll('.faq-trigger');
+  if (!triggers.length) return;
+  const set = (button, open) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', 'until-found');
+  };
+  triggers.forEach(button => {
+    button.addEventListener('click', () => set(button, button.getAttribute('aria-expanded') !== 'true'));
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (panel) panel.addEventListener('beforematch', () => button.setAttribute('aria-expanded', 'true'));
+  });
+  const openFromHash = () => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const button = target && (target.matches('.faq-trigger') ? target : document.querySelector(`.faq-trigger[aria-controls="${target.id}"]`));
+    if (button) set(button, true);
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
