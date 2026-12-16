@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'assets/blindagem-v3.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'blindagem.html'), 'utf8');
 const keys = ['vidros','portas','opaca','unioes','pneus','mecanismos'];
-const framePath = n => `assets/media/suv-verde/giro-quadros/${String(n).padStart(4,'0')}.webp`;
+const framePath = n => `assets/media/suv-verde/giro-quadros/${String(n).padStart(4,'0')}.webp?v=nitidez-chatgpt-20261216`;
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 class Element {

@@ -28,7 +28,7 @@
   let retryAction = null, lastTrigger = null, pendingFrame = null, paint = 0, playFrame = 0;
   let playing = false, playRequested = false, fromSpin = false, spinZoom = false;
   const cutSource = key => `assets/media/suv-verde/cortes/${key}.webp?v=verde1`;
-  const frameSource = index => `assets/media/suv-verde/giro-quadros/${String(index + 1).padStart(4,'0')}.webp`;
+  const frameSource = index => `assets/media/suv-verde/giro-quadros/${String(index + 1).padStart(4,'0')}.webp?v=nitidez-chatgpt-20261216`;
   const wrap = value => (Math.round(value) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT;
   function showFrame(value) {
     frame = wrap(value);
