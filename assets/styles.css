@@ -385,8 +385,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .spec-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 24px; margin-top: 40px; }
 .spec { background: var(--bg); padding: 20px 18px; }
 .spec svg { width: 17px; height: 17px; color: var(--txt-3); margin-bottom: 14px; }
-.spec span { font: var(--typography-body-sm); display: block; color: var(--txt-2); }
-.spec b { font: var(--typography-body-md); letter-spacing: -.01em; font-weight: 600; margin-top: 5px; display: block; }
+.spec span { font: var(--typography-body-sm); display: block; color: var(--txt-2); overflow-wrap: anywhere; }
+.spec b { font: var(--typography-body-md); letter-spacing: -.01em; font-weight: 600; margin-top: 5px; display: block; overflow-wrap: anywhere; }
 
 .pdp-section { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
 .pdp-section h2 { font: var(--typography-h4); letter-spacing: var(--typography-h4-ls); margin-bottom: 18px; }

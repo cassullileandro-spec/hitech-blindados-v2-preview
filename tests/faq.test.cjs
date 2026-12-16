@@ -24,7 +24,7 @@ test('FAQ schema matches every answer present in initial HTML', () => {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.mainEntity.length, 27);
   // Acordeão: pergunta dentro de h3 > button; resposta no painel que o botão controla (conteúdo presente no HTML inicial).
-  const headings = [...html.matchAll(/<h3><button [^>]*><span class="faq-question">(.*?)<\/span><\/button><\/h3>/g)].map(match => match[1]);
+  const headings = [...html.matchAll(/<h3><button [^>]*><span class="faq-question">(.*?)<\/span><\/button><\/h3>/g)].map(match => match[1].replace(/<\/?span[^>]*>/g, ''));
   const answers = [...html.matchAll(/<div class="faq-panel" [^>]*><p>(.*?)<\/p><\/div>/g)].map(match => match[1]);
   const buttons = [...html.matchAll(/<button type="button" class="faq-trigger" id="([^"]+)" aria-expanded="false" aria-controls="([^"]+)">/g)];
   assert.equal(buttons.length, 27);

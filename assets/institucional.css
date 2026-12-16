@@ -430,6 +430,7 @@ a.photo-card > b { font: var(--typography-h5); letter-spacing: var(--typography-
 /* FAQ em acordeão: h3 > button controla o painel (aria-expanded / aria-controls). */
 .answer h3 { margin: 0; font: var(--typography-faq-question); letter-spacing: var(--typography-h5-ls); }
 .faq-trigger, .faq-trigger:hover:not(:disabled) { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 44px; padding: 0; background: none; border-radius: 0; color: var(--txt); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.nowrap-brand { white-space: nowrap; }
 .faq-trigger:hover .faq-question { color: var(--accent-2); }
 .faq-trigger:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 6px; border-radius: 2px; }
 .faq-trigger::after { content: ''; flex: none; width: 16px; height: 16px; color: var(--accent-2); background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: background-size .25s var(--ease); }

@@ -11,7 +11,7 @@
 .process-navigation { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
 .process-navigation button { position: relative; display: grid; gap: 8px; justify-items: start; padding: 0; color: var(--txt-3); background: none; text-align: left; }
 .process-navigation button > span { font: var(--typography-body-sm); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--panel-bg); transition: background .2s,color .2s; }
-.process-navigation small { font: var(--typography-body-sm); }
+.process-navigation small { font: var(--typography-body-sm); min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .process-navigation button[aria-pressed="true"] { color: var(--txt); }
 .process-navigation button[aria-pressed="true"] > span { background: var(--accent); color: var(--accent-ink); }
 .process-navigation button:hover > span { box-shadow: 0 0 0 2px var(--accent); }

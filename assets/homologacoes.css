@@ -94,6 +94,7 @@
 @media (max-width: 760px) { .certification-detail-grid { grid-template-columns: 1fr; gap: 24px; } .homolog-models .hh-models { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
 .homolog-brand .hh-logo-with-name { font: var(--typography-body-sm); font-weight: 600; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+.homolog-brand .hh-logo-with-name span { white-space: nowrap; overflow-wrap: normal; }
 .homolog-brand .hh-logo-with-name img { width: 24px; height: 32px; filter: brightness(0); }
 [data-theme="dark"] .homolog-brand .hh-logo-with-name img { filter: brightness(0) invert(1); }
 
