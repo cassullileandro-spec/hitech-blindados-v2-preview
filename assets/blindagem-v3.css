@@ -10,8 +10,8 @@
 .tour-camera { position:relative; width:100%; height:100%; transform-origin:0 0; transition:transform .95s cubic-bezier(.22,.61,.36,1); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 89%,transparent); mask-composite:intersect; }
 .tour-frame,.tour-spin,.tour-cut { display:block; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; }
 .tour-spin,.tour-cut { position:absolute; inset:0; }
-/* Giro HQ: o carro do vídeo ocupa ~76% do tamanho da foto da visão geral; ajuste para a troca foto→vídeo não dar salto. */
-.tour-spin { transform-origin:51.6% 59.3%; transform:translate(-.4%,-1.9%) scale(1.25); }
+/* Alinha o primeiro quadro com a foto da visão geral sem alterar a proporção do carro. */
+.tour-spin { transform-origin:51.6% 59.3%; transform:translate(-.4%,-7.5%) scale(1.31); }
 .tour-drag { position:absolute; inset:0; z-index:1; touch-action:pan-y; cursor:grab; }
 .tour-drag:active { cursor:grabbing; }
 .tour-pins { position:absolute; inset:0; pointer-events:none; z-index:2; }
