@@ -24,7 +24,7 @@
   };
   let active = null, ready = false, busy = false, revision = 0, fade = null;
   let videoPromise = null, videoURL = null, drag = null, requestedPosition = 0, retryAction = null, lastTrigger = null;
-  let seekTarget = null, seekFrame = 0, playRequested = false, fromSpin = false;
+  let seekTarget = null, seekFrame = 0, playRequested = false, fromSpin = false, spinZoom = false;
   const cutSource = key => `assets/media/suv-verde/cortes/${key}.webp?v=verde1`;
   const position = () => seekTarget ?? (Number.isFinite(video.duration) && video.duration > 0 ? video.currentTime / video.duration * 100 : 0);
   const wrap = value => (value % 100 + 100) % 100;
@@ -50,20 +50,33 @@
     const [x,y,s] = views[key] || [0,0,1];
     camera.style.transform = key ? `translate(${-s*x*100}%, ${-s*y*100}%) scale(${s})` : 'none';
   }
+  // Toque no carro com o giro visível: aproxima 1,15x centrado no ponto tocado, sem deixar borda vazia.
+  const TAP_ZOOM = 1.15;
+  const HINT_SPIN = 'Arraste para girar. Toque no carro para aproximar. “Visão geral” traz os pontos de proteção.';
+  function zoomAt(fx, fy) {
+    const edge = 1 - TAP_ZOOM, pick = value => Math.min(0, Math.max(edge, .5 - TAP_ZOOM * value));
+    camera.style.transform = `translate(${pick(fx)*100}%, ${pick(fy)*100}%) scale(${TAP_ZOOM})`;
+    spinZoom = true; pins.hidden = true;
+    hint.textContent = 'Toque no carro para voltar ao tamanho normal.';
+  }
+  function zoomOut() {
+    if (!spinZoom) return;
+    spinZoom = false; moveCamera(null); syncPins();
+  }
   function hideCut() {
     fade?.cancel(); fade = null; cut.hidden = true;
   }
   function closePanel() {
-    active = null; panel.hidden = true; stage.classList.remove('has-detail');
+    active = null; spinZoom = false; panel.hidden = true; stage.classList.remove('has-detail');
     parts.forEach(button => button.setAttribute('aria-expanded', 'false'));
     moveCamera(null); hideCut();
   }
   // Os pontos só ficam sobre o carro quando ele está parado no ângulo inicial, o mesmo da foto da visão geral.
   function syncPins() {
-    if (!ready || active || busy) return;
+    if (!ready || active || busy || spinZoom) return;
     const rest = video.hidden || (video.paused && !drag?.active && (position() < 2 || position() > 98));
     pins.hidden = !rest;
-    if (!video.hidden) hint.textContent = rest ? 'Arraste para girar. Toque nos números para explorar.' : 'Arraste para girar. “Visão geral” traz os pontos de proteção.';
+    if (!video.hidden) hint.textContent = rest ? 'Arraste para girar. Toque nos números para explorar.' : HINT_SPIN;
   }
   // Fechar um ponto aberto durante o giro volta ao giro em 1x; a visão geral continua voltando à foto.
   function closeDetail(trigger) {
@@ -161,7 +174,7 @@
     const ticket = ++revision, article = articles[keys.indexOf(key)];
     // Com o giro visível, o vídeo continua na tela: pausa no ângulo inicial e recebe o mesmo aproximar da foto.
     const overVideo = !video.hidden && video.readyState >= 2;
-    stop(); hideCut(); pins.hidden = true; retry.hidden = true; setBusy(true);
+    stop(); hideCut(); spinZoom = false; pins.hidden = true; retry.hidden = true; setBusy(true);
     if (overVideo) seekTo(0); else video.hidden = true;
     fromSpin = overVideo;
     lastTrigger = trigger || lastTrigger; active = key;
@@ -206,7 +219,7 @@
       if (autoplay && playRequested) video.currentTime = requestedPosition / 100 * video.duration;
       else seekTo(requestedPosition);
       syncPosition();
-      hint.textContent = 'Arraste para girar. “Visão geral” traz os pontos de proteção.';
+      hint.textContent = HINT_SPIN;
       if (autoplay && playRequested) await video.play();
       if (ticket !== revision) { if (video.hidden) stop(); return; }
       play.textContent = video.paused ? 'Girar' : 'Pausar giro';
@@ -229,7 +242,7 @@
     if (action === 'play') return video.paused ? spinTo(video.hidden ? 0 : position(),true) : stop();
     if (action === 'previous' || action === 'next') return spinTo((video.hidden ? 0 : position())+(action==='previous'?-5:5));
   }));
-  stage.addEventListener('keydown',event => { if(event.key==='Escape' && active) closeDetail(lastTrigger); });
+  stage.addEventListener('keydown',event => { if(event.key!=='Escape') return; if(active) closeDetail(lastTrigger); else zoomOut(); });
   dragSurface.addEventListener('keydown',event => {
     if (!ready || busy) return;
     const current = video.hidden ? 0 : position();
@@ -255,14 +268,22 @@
     if(busy) return;
     if(video.readyState<2) { spinTo(requestedPosition); return; }
     video.hidden=false; seekTo(requestedPosition); syncPosition();
-    hint.textContent='Arraste para girar. “Visão geral” traz os pontos de proteção.';
+    hint.textContent=HINT_SPIN;
+  });
+  // Toque sem arrastar sobre o giro: aproxima ou volta a 1x. O pointerdown já pausou o giro.
+  dragSurface.addEventListener('pointerup',event=>{
+    if (!drag || drag.active || event.pointerId!==drag.id || !ready || busy || active || video.hidden || video.readyState<2) return;
+    if (spinZoom) return zoomOut();
+    const box = dragSurface.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    zoomAt((event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
   });
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>dragSurface.addEventListener(type,()=>{drag=null; syncPins();}));
   ['play','pause','seeked'].forEach(type=>video.addEventListener(type,syncPins));
   video.addEventListener('timeupdate',syncPosition);
   video.addEventListener('error',()=>{
     if(video.hidden) return;
-    ++revision; stop(); video.hidden=true; pins.hidden=!ready; setBusy(false); videoPromise=null;
+    ++revision; stop(); spinZoom=false; moveCamera(null); video.hidden=true; pins.hidden=!ready; setBusy(false); videoPromise=null;
     status.textContent='O giro foi interrompido. Os seis pontos continuam disponíveis.';
     retryAction=()=>spinTo(0,true); retry.hidden=false;
   });
