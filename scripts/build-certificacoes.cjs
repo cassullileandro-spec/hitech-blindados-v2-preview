@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const iso9001 = require('./iso9001.cjs');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow = '<span aria-hidden="true">↗</span>';
 const brandURL = b => `certificacoes/${b.slug}/`;
@@ -85,6 +86,7 @@ function build() {
   const programPattern=/<section class="section homolog-programs"[\s\S]*?<\/section>/;
   assert(programPattern.test(main));
   fs.writeFileSync(mainFile,main.replace(programPattern,programs(data.brands)));
+  iso9001.sincronizar(root); // mantém a ISO 9001 ligada ou desligada conforme content/iso9001.json
   for(const b of data.brands) { const dir=path.join(root,brandURL(b)); fs.mkdirSync(dir,{recursive:true}); fs.writeFileSync(path.join(dir,'index.html'),detailPage(b,base,robots)); }
   const sitemap=path.join(root,'sitemap.xml');
   if(fs.existsSync(sitemap)) {

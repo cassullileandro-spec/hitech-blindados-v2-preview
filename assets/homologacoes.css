@@ -28,6 +28,7 @@
 .homolog-consult .btn, .homolog-models .btn { flex-shrink: 0; }
 .homolog-quality { background: linear-gradient(120deg,#091c2c,#102b41 65%,#0a1826); color: #F3F5F7; --txt-2:#BCC8D2; --accent:#7BC4F3; }
 .homolog-credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.homolog-credentials--single { grid-template-columns: 1fr; }
 .homolog-credentials article { min-width: 0; padding: 32px; border-radius: 12px; background: rgba(255,255,255,.045); }
 .homolog-credential { font: var(--typography-stat); letter-spacing: var(--typography-number-ls); display: block; margin-bottom: 36px; overflow-wrap: anywhere; }
 .homolog-quality .document-link { border: 0; padding-top: 32px; margin-top: 16px; }
