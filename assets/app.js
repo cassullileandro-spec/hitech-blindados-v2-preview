@@ -104,7 +104,7 @@ function renderChrome(active) {
     <nav class="nav" aria-label="Navegação principal">
       ${SITE_PAGES.map(([key, href, label]) => `<a href="${href}"${current === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <a href="${whatsappLink('blindagem')}" class="btn btn-quote" data-contact="blindagem"><span>Faça seu orçamento</span></a>
+    <a href="contato.html#inquiry-form" class="btn btn-quote"><span>Faça seu orçamento</span></a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">${I.menu}</button>
   </div></header>`;
 
@@ -134,6 +134,8 @@ ${isHome ? '' : `      <div class="footer-intro">
       <div><h2 class="footer-title">Navegação</h2><ul>
         ${SITE_PAGES.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
         <li><a href="perguntas-frequentes.html"${active === 'faq' ? ' aria-current="page"' : ''}>Perguntas frequentes</a></li>
+        <li><a href="privacidade.html"${active === 'privacidade' ? ' aria-current="page"' : ''}>Política de privacidade</a></li>
+        <li><a href="empresa.html#canal-denuncia">Canal de denúncia</a></li>
         <li><a href="trabalhe-conosco.html"${active === 'carreiras' ? ' aria-current="page"' : ''}>Trabalhe conosco</a></li>
       </ul></div>
       <div class="footer-units"><h2 class="footer-title">Conheça nossa estrutura</h2><div class="footer-maps">
@@ -215,7 +217,7 @@ ${isHome ? '' : `      <div class="footer-intro">
     ${SITE_PAGES.map(([key, href, label]) => `<a class="mm-link" href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     <div class="mm-foot">
       <div class="mm-phone">Showroom Hi-Tech · (11) 97554-8105</div>
-      <a href="${whatsappLink('blindagem')}" class="btn btn-quote btn-lg btn-block" data-contact="blindagem"><span>Faça seu orçamento</span></a>
+      <a href="contato.html#inquiry-form" class="btn btn-quote btn-lg btn-block"><span>Faça seu orçamento</span></a>
     </div>`;
   document.body.appendChild(menu);
   const tog = document.querySelector('.menu-toggle');

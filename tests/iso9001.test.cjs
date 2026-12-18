@@ -10,7 +10,7 @@ const ler = f => fs.readFileSync(path.join(root, f), 'utf8');
 const dados = JSON.parse(ler('content/iso9001.json'));
 const home = ler('index.html');
 const pagina = ler('homologacoes.html');
-const RASTROS = /9001|Vanzolini|iso-vanzolini|certificado-iso-9001/;
+const RASTROS = /ISO 9001|iso-vanzolini-hitech|certificado-iso-9001/;
 
 // Os testes valem nos dois estados do repositório (branch ligada e branch com o commit "desligada").
 const homeOn = aplicarHome(home, true), paginaOn = aplicarPagina(pagina, true, dados);
@@ -21,17 +21,17 @@ test('arquivos batem com content/iso9001.json e a ISO ligada tem selo, card e PD
   assert.equal(home, dados.ativo ? homeOn : homeOff);
   assert.equal(pagina, dados.ativo ? paginaOn : paginaOff);
   assert(homeOn.includes('ISO 9001:2015') && homeOn.includes('iso-vanzolini-hitech.webp'));
-  assert(paginaOn.includes('Sistema de gestão') && paginaOn.includes(`${dados.pdf}?v=${dados.versao}`) && paginaOn.includes(dados.numero));
+  assert(paginaOn.includes('Sistema de gestão') && paginaOn.includes(`${dados.pdf}?v=${dados.versao}`) && dados.certificados.every(c => paginaOn.includes(c.numero) && paginaOn.includes(c.unidade)));
   assert(fs.existsSync(path.join(root, dados.pdf)), 'o PDF antigo continua na pasta');
 });
 
 test('desligada: sem selo, sem card, sem link do PDF; Bureau Veritas e Abrablin ficam', () => {
   assert(!RASTROS.test(homeOff), 'Home sem rastro da ISO 9001');
   assert(!RASTROS.test(paginaOff), 'Certificações sem rastro da ISO 9001');
-  assert(!paginaOff.includes('Sistema de gestão'));
+  assert(!paginaOff.includes('<span class="homolog-label">Sistema de gestão</span>'));
   assert(homeOff.includes('Bureau Veritas') && homeOff.includes('Abrablin'));
   assert(paginaOff.includes('Bureau Veritas') && paginaOff.includes('ABRABLIN'));
-  assert(homeOff.includes('hh-credentials hh-credentials--2') && paginaOff.includes('homolog-credentials--single'));
+  assert(homeOff.includes('hh-credentials hh-credentials--3') && paginaOff.includes('ISO 14001') && paginaOff.includes('certificado-iso-14001.pdf'));
   const homeVersion = homeOn.match(/home-rhythm\.css\?v=([^"']+)/)?.[1];
   const pageVersion = paginaOn.match(/homologacoes\.css\?v=([^"']+)/)?.[1];
   assert(homeVersion && pageVersion);

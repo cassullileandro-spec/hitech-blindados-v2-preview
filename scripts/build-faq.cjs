@@ -45,7 +45,7 @@ function build() {
 <nav class="faq-topics wrap" aria-label="Assuntos das perguntas frequentes">${data.groups.map(group => `<a class="btn btn-line" href="#${group.id}">${escape(group.title)}</a>`).join('')}</nav>
 ${sections}
 <section class="section page-band"><div class="wrap editorial-heading"><h2>Vamos conversar <span class="light">sobre seu veículo?</span></h2><div><p>A equipe Hi-Tech orienta a escolha do projeto, os materiais e as condições para cada modelo.</p><a class="btn btn-primary faq-contact" href="https://wa.me/5511975548105?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20blindagem.">Solicitar orçamento <span aria-hidden="true">↗</span></a><a class="tlink faq-contact" href="assistencia.html#checklist-revisao">Conheça o checklist de revisão <span aria-hidden="true">↗</span></a></div></div></section>
-</main><div id="site-footer"></div><script src="assets/app.js?v=v2-20261216"></script><script src="assets/institucional.js?v=planilha4-20261213"></script></body></html>
+</main><div id="site-footer"></div><script src="assets/app.js?v=v2-20261218-gabriel"></script><script src="assets/institucional.js?v=planilha4-20261213"></script></body></html>
 `;
   fs.writeFileSync(path.join(root, 'perguntas-frequentes.html'), html);
   const sitemap = path.join(root, 'sitemap.xml');

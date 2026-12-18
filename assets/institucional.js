@@ -18,14 +18,65 @@ function openLinkedHomologation() {
 openLinkedHomologation();
 window.addEventListener('hashchange', openLinkedHomologation);
 
-// A prévia estática encaminha ao WhatsApp. Destinatários recebidos em 25/11 estão
-// na preparação privada wordpress/v2/formularios.json; ativar o envio no WordPress.
+// A prévia prepara rascunhos locais. O envio direto depende do backend WordPress.
+const QUOTE_RECIPIENTS = 'hitech@hitechblindados.com.br,fernando@hitechblindados.com.br';
+const REPORT_RECIPIENT = 'hitech@hitechblindados.com.br';
+
+function emailDraft(recipients, subject, body) {
+  return 'mailto:' + recipients + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
 const inquiryForm = document.getElementById('inquiry-form');
 if (inquiryForm) {
+  const subject = inquiryForm.elements.assunto;
+  const routeText = document.getElementById('contact-routing');
+  const submitLabel = document.getElementById('contact-submit-label');
+  const updateRoute = () => {
+    const isQuote = subject.value === 'blindagem';
+    routeText.textContent = isQuote
+      ? 'Nesta prévia, o orçamento abre seu aplicativo de e-mail com a mensagem preenchida para revisão e envio.'
+      : 'Ao continuar, o WhatsApp será aberto para você revisar e enviar sua mensagem.';
+    submitLabel.textContent = isQuote ? 'Preparar orçamento por e-mail' : 'Continuar no WhatsApp';
+  };
+  subject.addEventListener('change', updateRoute);
+  updateRoute();
   inquiryForm.addEventListener('submit', event => {
     event.preventDefault();
     const values = new FormData(inquiryForm);
-    window.location.assign('https://wa.me/' + whatsappNumber(values.get('assunto')) + '?text=' + encodeURIComponent(formatContactMessage(values)));
+    const body = formatContactMessage(values);
+    if (values.get('assunto') === 'blindagem') {
+      window.location.assign(emailDraft(QUOTE_RECIPIENTS, 'Orçamento de blindagem — Hi-Tech', body));
+      return;
+    }
+    window.location.assign('https://wa.me/' + whatsappNumber(values.get('assunto')) + '?text=' + encodeURIComponent(body));
+  });
+}
+
+const reportForm = document.getElementById('report-form');
+if (reportForm) {
+  const anonymous = document.getElementById('report-anonymous');
+  const identity = document.getElementById('report-identity');
+  const note = document.getElementById('report-preview');
+  const submit = document.getElementById('report-submit');
+  const updateIdentity = () => {
+    identity.hidden = anonymous.checked;
+    identity.querySelectorAll('input').forEach(input => { input.disabled = anonymous.checked; });
+    submit.disabled = anonymous.checked;
+    note.textContent = anonymous.checked
+      ? 'O envio anônimo depende da ativação do canal no site final. Na prévia, o envio fica indisponível para preservar sua identidade.'
+      : 'Na prévia, o relato é preparado no seu aplicativo de e-mail. O endereço do remetente pode identificar você.';
+  };
+  anonymous.addEventListener('change', updateIdentity);
+  updateIdentity();
+  reportForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (anonymous.checked) return;
+    const values = new FormData(reportForm);
+    const name = String(values.get('nome') || '').trim();
+    const email = String(values.get('email') || '').trim();
+    const body = [name ? 'Nome: ' + name : '', email ? 'E-mail para retorno: ' + email : '',
+      'Relato:', String(values.get('relato') || '').trim()].filter(Boolean).join('\n');
+    window.location.assign(emailDraft(REPORT_RECIPIENT, 'Canal de denúncia — Hi-Tech', body));
   });
 }
 

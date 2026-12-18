@@ -172,11 +172,12 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .video-toggle-icon { display: block; width: 20px; height: 20px; margin: auto; }
 .hh-wordmark { font: var(--typography-body-sm); font-weight: 600; display: block; max-width: 100%; text-align: center; text-transform: uppercase; color: currentColor; }
 .home .hh-tab { color: var(--txt); }
-.home .hh-credentials { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line-2); }
+.home .hh-credentials { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: center; gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line-2); }
 .home .hh-credentials > a:not(.btn) { font: var(--typography-body-sm); display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--txt-2); }
 .home .hh-credentials img { width: 48px; height: 48px; object-fit: contain; }
+.home .hh-credentials img.credential-seal, .home .hh-credentials img.bureau-logo { padding: 3px; background: #fff; border-radius: 4px; }
 .home .hh-credentials b { display: block; color: var(--txt); font-weight: 500; }
-.home .hh-credentials--2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.home .hh-credentials--3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .home .hh-credentials-cta { grid-column: 1 / -1; justify-self: center; white-space: normal; height: auto; min-height: 40px; text-align: center; }
 .home .home-factory-units { padding-block: 48px var(--section-padding); }
 .home .home-factory-unit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--grid-gap); }
@@ -189,8 +190,8 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .showroom-section .home-insights-head p { margin-top: var(--text-space); color: var(--txt-2); max-width: 65ch; }
 .home-stock-price { font: var(--typography-price); letter-spacing: var(--typography-h4-ls); display: block; margin-top: 24px; color: var(--txt); }
 .home .home-stock-more { margin-top: 32px; }
-@media (max-width: 1080px) { .home .hh-credentials { gap: 24px; } }
-@media (max-width: 600px) { .home .hh-credentials, .home .hh-credentials--2 { grid-template-columns: 1fr; } }
+@media (max-width: 1080px) { .home .hh-credentials { gap: 24px; grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .home .hh-credentials, .home .hh-credentials--3 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .home .home-factory-unit-grid { grid-template-columns: 1fr; gap: 32px; } .home .home-factory-total strong { display: block; margin: 0 0 12px; } }
 
 .home .hh-logo-with-name { font: var(--typography-body-sm); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; text-transform: uppercase; }

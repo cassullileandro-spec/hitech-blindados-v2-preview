@@ -458,3 +458,17 @@ a.photo-card > b { font: var(--typography-h5); letter-spacing: var(--typography-
 .story-carousel-controls button { font: var(--typography-button); letter-spacing: var(--typography-button-ls); width: 40px; height: 40px; border: 1px solid var(--line-3); border-radius: var(--control-radius); background: var(--button-bg); color: var(--txt); }
 .story-carousel-controls button:hover:not(:disabled) { background: var(--button-hover); }
 .story-carousel-controls button:disabled { opacity: .3; cursor: default; }
+
+/* Formulários e política de privacidade */
+#inquiry-form { scroll-margin-top: 120px; }
+.inline-link { text-decoration: underline; text-underline-offset: 3px; }
+.report-form .report-anonymous { display: flex; align-items: center; gap: 10px; }
+.report-form .report-anonymous input { width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--accent); }
+.report-identity { display: grid; gap: 8px; }
+.report-identity[hidden] { display: none; }
+.report-form button:disabled { opacity: .55; cursor: not-allowed; }
+.privacy-copy { max-width: 76ch; margin-inline: auto; }
+.privacy-copy p { margin: 0 0 24px; }
+.privacy-copy p:last-child { margin-bottom: 0; }
+
+.privacy-hero { min-height: 0; padding: clamp(48px,8vw,112px) 0 48px; }

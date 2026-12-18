@@ -1,10 +1,23 @@
 {
   "ativo": true,
   "certificadora": "Fundação Vanzolini",
-  "numero": "SQ-26093",
-  "emissao": "01/12/2023",
-  "validade": "18/12/2026",
-  "escopo": "blindagem de veículos automotivos nível III e III-A",
+  "emissao": "20/11/2026",
+  "validade": "30/09/2029",
+  "escopo": "blindagem de veículos e viaturas OSOP, nível III e III-A",
   "pdf": "assets/docs/certificado-iso-9001.pdf",
-  "versao": "20261130"
+  "versao": "20261217",
+  "certificados": [
+    {
+      "numero": "SQ-29558",
+      "unidade": "São Paulo"
+    },
+    {
+      "numero": "SQ-29559",
+      "unidade": "Salto"
+    },
+    {
+      "numero": "SQ-29569",
+      "unidade": "Sorocaba"
+    }
+  ]
 }
