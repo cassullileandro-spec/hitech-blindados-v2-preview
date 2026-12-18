@@ -36,7 +36,7 @@ class Element {
   scrollIntoView() {}
 }
 function setup(t, {width=1920, defer='', failures=new Set(), reduced=false}={}) {
-  const nodes = Object.fromEntries(['stage','image','spin','camera','cut','drag','pins','panel','content','status','hint','play','retry','count'].map(key => [key,new Element()]));
+  const nodes = Object.fromEntries(['stage','image','spin','camera','cut','previousCut','drag','pins','panel','content','status','hint','play','retry','count'].map(key => [key,new Element()]));
   const actions = Object.fromEntries(['previous','next','play','home','retry','close','previous-detail','next-detail'].map(key => [key,key === 'play' || key === 'retry' ? nodes[key] : new Element()]));
   Object.entries(actions).forEach(([key,node]) => {node.dataset.action=key;});
   const parts = [...keys,...keys].map(key => { const item=new Element(); item.dataset.part=key; return item; });
@@ -47,10 +47,10 @@ function setup(t, {width=1920, defer='', failures=new Set(), reduced=false}={}) 
   });
   nodes.panel.querySelectorAll=() => articles;
   nodes.stage.querySelectorAll=selector => selector === '[data-part]' ? parts : selector === '[data-action]' ? Object.values(actions) : [actions.previous,actions.next,actions.play];
-  const selectors={'.tour-frame':'image','.tour-spin':'spin','.tour-camera':'camera','.tour-cut':'cut','.tour-drag':'drag','.tour-pins':'pins','.tour-detail':'panel','.tour-panel-content':'content','.tour-status':'status','#tour-hint':'hint','[data-action="play"]':'play','[data-action="retry"]':'retry','.tour-detail-count':'count'};
+  const selectors={'.tour-frame':'image','.tour-spin':'spin','.tour-camera':'camera','.tour-cut':'cut','.tour-cut-previous':'previousCut','.tour-drag':'drag','.tour-pins':'pins','.tour-detail':'panel','.tour-panel-content':'content','.tour-status':'status','#tour-hint':'hint','[data-action="play"]':'play','[data-action="retry"]':'retry','.tour-detail-count':'count'};
   nodes.stage.querySelector=selector => nodes[selectors[selector]];
   nodes.image.src='assets/media/showroom-03/visao-geral.webp?v=20261218';
-  nodes.spin.src=framePath(1); nodes.spin.hidden=true; nodes.cut.hidden=true; nodes.panel.hidden=true;
+  nodes.spin.src=framePath(1); nodes.spin.hidden=true; nodes.cut.hidden=true; nodes.previousCut.hidden=true; nodes.panel.hidden=true;
   nodes.drag.width=width;
   const requests=[], pending=new Map(), frames=new Map(), timers=new Set(); let id=0;
   class Image {
@@ -132,6 +132,23 @@ test('all six photo cuts retain zoom 1.15, matching card and focus return',async
     assert.equal(s.nodes.panel.hidden,true);assert.equal(s.nodes.camera.style.transform,'none');
     assert.equal(s.nodes.pins.hidden,false);assert.equal(s.parts[index].focused,true);
   }
+});
+
+test('switching cuts keeps the same camera and preserves the previous cut until the next loads',async t => {
+  const nextUrl='assets/media/showroom-03/cortes/portas.webp?v=20261218';
+  const s=setup(t,{defer:nextUrl}); await flush();
+  await s.parts[0].fire('click');
+  const view=s.nodes.camera.style.transform, original=s.nodes.cut.src;
+  const switching=s.parts[1].fire('click');await flush();
+  assert.equal(s.nodes.previousCut.hidden,false);
+  assert.equal(s.nodes.previousCut.src,original);
+  assert.equal(s.nodes.cut.hidden,true);
+  assert.equal(s.nodes.camera.style.transform,view);
+  s.release();await switching;await flush();
+  assert.equal(s.nodes.cut.src,nextUrl);
+  assert.equal(s.nodes.camera.style.transform,view);
+  assert.equal(s.nodes.previousCut.hidden,true);
+  assert.equal(s.nodes.cut.hidden,false);
 });
 
 test('six cards reveal their cuts over the aligned first frame; touch zoom returns to 1x',async t => {

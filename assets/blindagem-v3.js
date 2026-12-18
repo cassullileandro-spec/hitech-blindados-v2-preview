@@ -5,6 +5,7 @@
   const spin = stage.querySelector('.tour-spin');
   const camera = stage.querySelector('.tour-camera');
   const cut = stage.querySelector('.tour-cut');
+  const previousCut = stage.querySelector('.tour-cut-previous');
   const dragSurface = stage.querySelector('.tour-drag');
   const pins = stage.querySelector('.tour-pins');
   const panel = stage.querySelector('.tour-detail');
@@ -19,11 +20,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const images = new Map();
   const FRAME_COUNT = 288;
-  const views = {
-    vidros:[.051,.039,1.15], portas:[.042,.053,1.15], opaca:[.049,.066,1.15],
-    unioes:[.059,.022,1.15], pneus:[.033,.061,1.15], mecanismos:[.059,.035,1.15]
-  };
-  let active = null, ready = false, busy = false, revision = 0, fade = null;
+  // Os seis cortes compartilham uma única câmera de detalhe.
+  const DETAIL_VIEW = [.05,.04,1.15];
+  let active = null, ready = false, busy = false, revision = 0, fade = null, previousFade = null;
   let sequencePromise = null, sequenceReady = false, frame = 0, drag = null, requestedFrame = 0;
   let retryAction = null, lastTrigger = null, pendingFrame = null, paint = 0, playFrame = 0;
   let playing = false, playRequested = false, fromSpin = false, spinZoom = false;
@@ -99,7 +98,7 @@
     stage.querySelectorAll('[data-action="previous"], [data-action="next"], [data-action="play"]').forEach(button => { button.disabled = value || !ready; });
   }
   function moveCamera(key) {
-    const [x,y,preferredScale] = views[key] || [0,0,1];
+    const [x,y,preferredScale] = DETAIL_VIEW;
     if (!key) { camera.style.transform = 'none'; return; }
     let scale = preferredScale, offsetX = -scale * x, offsetY = -scale * y;
     if (!panel.hidden && window.innerWidth) {
@@ -140,8 +139,35 @@
     if (!spinZoom) return;
     spinZoom = false; moveCamera(null); syncPins();
   }
+  function hidePreviousCut() {
+    previousFade?.cancel(); previousFade = null; previousCut.hidden = true;
+  }
   function hideCut() {
-    fade?.cancel(); fade = null; cut.hidden = true;
+    fade?.cancel(); fade = null; cut.hidden = true; hidePreviousCut();
+  }
+  function keepCutForTransition() {
+    if (reduced.matches) { hideCut(); return false; }
+    if (!cut.hidden) {
+      hidePreviousCut();
+      previousCut.src = cut.src;
+      previousCut.style.clipPath = cut.style.clipPath;
+      previousCut.hidden = false;
+      fade?.cancel(); fade = null; cut.hidden = true;
+    }
+    return !previousCut.hidden;
+  }
+  function revealCut(crossfade) {
+    if (reduced.matches) { hidePreviousCut(); return; }
+    if (crossfade) {
+      const animation = previousCut.animate([{opacity:1},{opacity:0}],{duration:330,fill:'forwards',easing:'ease-in-out'});
+      previousFade = animation;
+      Promise.resolve(animation.finished).then(() => {
+        if (previousFade === animation) hidePreviousCut();
+      }).catch(() => {});
+    }
+    fade = cut.animate([{opacity:0},{opacity:1}],{
+      duration:crossfade ? 330 : 360, delay:crossfade ? 0 : 140,fill:'backwards',easing:'ease-in-out'
+    });
   }
   function closePanel() {
     active = null; spinZoom = false; panel.hidden = true; stage.classList.remove('has-detail'); stage.classList.remove('is-returning');
@@ -155,9 +181,16 @@
     pins.hidden = !rest;
     if (!spin.hidden) hint.textContent = rest ? 'Arraste para girar. Toque nos números para explorar.' : HINT_SPIN;
   }
-  function closeDetail(trigger) {
+  async function closeDetail(trigger) {
+    const ticket = ++revision;
+    if (!reduced.matches && !cut.hidden) {
+      fade?.cancel();
+      fade = cut.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards',easing:'ease-out'});
+      try { await fade.finished; } catch {}
+      if (ticket !== revision) return;
+    }
     if (!fromSpin || spin.hidden) return overview(trigger);
-    ++revision; closePanel(); retry.hidden = true; status.textContent = ''; setBusy(false);
+    closePanel(); retry.hidden = true; status.textContent = ''; setBusy(false);
     syncPins(); trigger?.focus({preventScroll:true});
   }
   function loadImage(src) {
@@ -207,7 +240,9 @@
     if (!keys.includes(key)) return;
     const ticket = ++revision, article = articles[keys.indexOf(key)];
     const overSpin = !spin.hidden && sequenceReady;
-    stop(); drag = null; hideCut(); spinZoom = false; pins.hidden = true; retry.hidden = true; setBusy(true);
+    stop(); drag = null;
+    const crossfade = keepCutForTransition();
+    spinZoom = false; pins.hidden = true; retry.hidden = true; setBusy(true);
     const returning = overSpin && frame !== 0 && !reduced.matches;
     if (!overSpin) spin.hidden = true;
     if (returning) stage.classList.add('is-returning');
@@ -234,7 +269,7 @@
       cut.alt = `Corte conceitual ilustrativo: ${article.querySelector('.tour-kicker').textContent}.`;
       cut.style.clipPath = article.dataset.cutClip;
       cut.hidden = false;
-      if (!reduced.matches) fade = cut.animate([{opacity:0},{opacity:1}],{duration:360,delay:140,fill:'backwards',easing:'ease-in-out'});
+      revealCut(crossfade);
       status.textContent = ''; hint.textContent = 'Toque em “Visão geral” para explorar o veículo novamente.';
     } catch {
       if (ticket !== revision) return;
