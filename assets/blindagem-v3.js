@@ -18,7 +18,7 @@
   const keys = articles.map(article => article.dataset.detail);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const images = new Map();
-  const FRAME_COUNT = 193;
+  const FRAME_COUNT = 288;
   const views = {
     vidros:[.051,.039,1.15], portas:[.042,.053,1.15], opaca:[.049,.066,1.15],
     unioes:[.059,.022,1.15], pneus:[.033,.061,1.15], mecanismos:[.059,.035,1.15]
@@ -27,8 +27,8 @@
   let sequencePromise = null, sequenceReady = false, frame = 0, drag = null, requestedFrame = 0;
   let retryAction = null, lastTrigger = null, pendingFrame = null, paint = 0, playFrame = 0;
   let playing = false, playRequested = false, fromSpin = false, spinZoom = false;
-  const cutSource = key => `assets/media/suv-verde/cortes/${key}.webp?v=verde1`;
-  const frameSource = index => `assets/media/suv-verde/giro-quadros/${String(index + 1).padStart(4,'0')}.webp?v=nitidez-chatgpt-20261216`;
+  const cutSource = key => `assets/media/showroom-03/cortes/${key}.webp?v=20261218`;
+  const frameSource = index => `assets/media/showroom-03/giro-quadros/${String(index + 1).padStart(4,'0')}.webp?v=20261218`;
   const wrap = value => (Math.round(value) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT;
   function showFrame(value) {
     frame = wrap(value);
@@ -168,10 +168,9 @@
     status.textContent = 'Preparando o detalhe…';
     if (!reduced.matches) content.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
     try {
-      await Promise.all([loadImage(image.src), ...(overSpin ? [] : [loadImage(cutSource(key))])]);
+      await Promise.all([loadImage(image.src), loadImage(cutSource(key))]);
       if (ticket !== revision) return;
       ready = true; moveCamera(key);
-      if (overSpin) { status.textContent = ''; hint.textContent = 'Toque em “Visão geral” para explorar o veículo novamente.'; return; }
       cut.src = cutSource(key);
       cut.alt = `Corte conceitual ilustrativo: ${article.querySelector('.tour-kicker').textContent}.`;
       cut.style.clipPath = article.dataset.cutClip;
