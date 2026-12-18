@@ -222,6 +222,8 @@ test('published page points to exactly the available sequence and keeps the over
   assert.doesNotMatch(html,/<video class="tour-spin"/);assert.match(html,/aria-valuemax="287"/);
   const css=fs.readFileSync(path.join(root,'assets/blindagem-v3.css'),'utf8');
   assert.match(css,/\.tour-detail \{ position:absolute; z-index:5/);
+  assert.match(css,/\.tour-stage \{[^}]*aspect-ratio:16\/9/);
+  assert.match(css,/\.tour-visual \{ width:100%/);
   assert.match(css,/touch-action:pan-y/);assert.match(css,/@media\(max-width:600px\)/);
   assert.match(css,/@media\(min-width:601px\) and \(max-width:1180px\)/);
 });
