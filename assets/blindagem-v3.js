@@ -99,27 +99,34 @@
     stage.querySelectorAll('[data-action="previous"], [data-action="next"], [data-action="play"]').forEach(button => { button.disabled = value || !ready; });
   }
   function moveCamera(key) {
-    const [x,y,s] = views[key] || [0,0,1];
+    const [x,y,preferredScale] = views[key] || [0,0,1];
     if (!key) { camera.style.transform = 'none'; return; }
-    let offsetX = -s * x, offsetY = -s * y;
+    let scale = preferredScale, offsetX = -scale * x, offsetY = -scale * y;
     if (!panel.hidden && window.innerWidth) {
       const box = dragSurface.getBoundingClientRect(), card = panel.getBoundingClientRect();
       const sidePanel = window.innerWidth > 1180 || (window.innerWidth > 600 && window.innerWidth >= window.innerHeight);
-      // A carroceria ocupa a área 18–82% × 30–86% no quadro mestre.
-      // Deslocar a câmera somente o suficiente para mantê-la livre do painel.
-      if (sidePanel && box.width && card.left > box.left) {
-        const rightLimit = (card.left - 16 - box.left) / box.width - s * .82;
-        const leftLimit = (16 - box.left) / box.width - s * .18;
-        offsetX = Math.max(leftLimit, Math.min(offsetX, rightLimit));
+      // O cover pode ampliar o quadro além da largura útil. Ajustar o detalhe
+      // para preservar a carroceria inteira, mesmo ao lado do painel.
+      if (sidePanel && box.width && card.left > 32) {
+        const leftMargin = window.innerWidth > 1180 ? 40 : 16;
+        scale = Math.min(scale,(card.left - 16 - leftMargin) / (.64 * box.width));
+        const rightLimit = (card.left - 16 - box.left) / box.width - scale * .82;
+        const leftLimit = (leftMargin - box.left) / box.width - scale * .18;
+        offsetX = Math.max(leftLimit, Math.min(-scale*x, rightLimit));
+        // Manter o ponto de apoio dos pneus na mesma linha da visão geral.
+        offsetY = (1 - scale) * .86;
       } else if (!sidePanel && box.height) {
         const headingBottom = stage.querySelector('.tour-heading')?.getBoundingClientRect().bottom || 0;
         const cardTop = panel.offsetParent === stage ? stage.getBoundingClientRect().top + panel.offsetTop : card.top;
-        const bottomLimit = (cardTop - 16 - box.top) / box.height - s * .86;
-        const topLimit = (headingBottom + 8 - box.top) / box.height - s * .30;
-        offsetY = Math.max(topLimit, Math.min(offsetY, bottomLimit));
+        const availableHeight = cardTop - 16 - headingBottom - 8;
+        if (availableHeight > 0) scale = Math.min(scale,availableHeight / (.56 * box.height));
+        const bottomLimit = (cardTop - 16 - box.top) / box.height - scale * .86;
+        const topLimit = (headingBottom + 8 - box.top) / box.height - scale * .30;
+        offsetX = -scale*x;
+        offsetY = Math.max(topLimit, Math.min(-scale*y, bottomLimit));
       }
     }
-    camera.style.transform = `translate(${offsetX*100}%, ${offsetY*100}%) scale(${s})`;
+    camera.style.transform = `translate(${offsetX*100}%, ${offsetY*100}%) scale(${scale})`;
   }
   const TAP_ZOOM = 1.15;
   const HINT_SPIN = 'Arraste para girar. Toque no carro para aproximar. “Visão geral” traz os pontos de proteção.';
