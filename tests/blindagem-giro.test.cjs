@@ -9,6 +9,12 @@ const html = fs.readFileSync(path.join(root, 'blindagem.html'), 'utf8');
 const keys = ['vidros','portas','opaca','unioes','pneus','mecanismos'];
 const framePath = n => `assets/media/showroom-03/giro-quadros/${String(n).padStart(4,'0')}.webp?v=20261218`;
 const flush = () => new Promise(resolve => setImmediate(resolve));
+async function finishMotion(s, promise) {
+  let done = false;
+  const tracked = promise.finally(() => { done = true; });
+  for (let i = 0; i <= 32 && !done; i++) { await flush(); if (!done) s.paint(i * 100); }
+  await tracked;
+}
 
 class Element {
   constructor() {
@@ -94,7 +100,7 @@ for(const width of [390,768,1024,1920]) test(`approved drag, vertical scroll and
   assert.equal(s.requests.length,loads,'No new requests while dragging');
   await s.nodes.drag.fire('pointercancel'); await s.move(100); s.paint();
   assert.equal(s.nodes.spin.src,framePath(81));
-  await s.actions.home.fire('click');
+  await finishMotion(s,s.actions.home.fire('click'));
   await s.down(300); await s.move(250); await s.move(300); s.paint(); await s.up(300);
   assert.equal(s.nodes.spin.src,framePath(1)); assert.equal(s.nodes.pins.hidden,false);
 });
@@ -105,7 +111,7 @@ test('keyboard wraps through the sequence and explicit playback stops on blur',a
   assert.equal(s.nodes.spin.src,framePath(288));
   await s.nodes.drag.fire('keydown',{key:'ArrowRight'}); assert.equal(s.nodes.spin.src,framePath(10));
   await s.nodes.drag.fire('keydown',{key:'ArrowLeft'}); assert.equal(s.nodes.spin.src,framePath(288));
-  await s.actions.home.fire('click'); await s.actions.play.fire('click');
+  await finishMotion(s,s.actions.home.fire('click')); await s.actions.play.fire('click');
   s.paint(0);s.paint(1000);assert.equal(s.nodes.spin.src,framePath(25));
   assert.equal(s.actions.play.attrs['aria-pressed'],'true');
   await s.window.fire('blur'); s.paint(2000);
@@ -115,7 +121,7 @@ test('keyboard wraps through the sequence and explicit playback stops on blur',a
 test('all six photo cuts retain zoom 1.15, matching card and focus return',async t => {
   const s=setup(t); await flush();
   for(const [index,key] of keys.entries()) {
-    await s.parts[index].fire('click');
+    await finishMotion(s,s.parts[index].fire('click'));
     assert.equal(s.nodes.panel.hidden,false);assert.equal(s.nodes.spin.hidden,true);
     assert.match(s.nodes.camera.style.transform,/scale\(1\.15\)/);
     assert.equal(s.nodes.cut.hidden,false);assert.match(s.nodes.cut.src,new RegExp(`/cortes/${key}\.webp`));
@@ -131,7 +137,7 @@ test('all six photo cuts retain zoom 1.15, matching card and focus return',async
 test('six cards reveal their cuts over the aligned first frame; touch zoom returns to 1x',async t => {
   const s=setup(t); await flush();await s.actions.next.fire('click');
   for(const [index] of keys.entries()) {
-    await s.parts[index].fire('click');
+    await finishMotion(s,s.parts[index].fire('click'));
     assert.equal(s.nodes.spin.hidden,false);assert.equal(s.nodes.spin.src,framePath(1));
     assert.equal(s.nodes.panel.hidden,false);assert.equal(s.nodes.cut.hidden,false);
     assert.match(s.nodes.cut.src,new RegExp(`/cortes/${keys[index]}\\.webp`));
@@ -146,6 +152,40 @@ test('six cards reveal their cuts over the aligned first frame; touch zoom retur
   assert.equal(s.nodes.camera.style.transform,'none');assert.equal(s.nodes.pins.hidden,false);
 });
 
+test('return from an intermediate angle advances through the original sequence before revealing the cut',async t => {
+  const s=setup(t); await flush();
+  for(let i=0;i<11;i++) await s.actions.next.fire('click');
+  assert.equal(s.nodes.spin.src,framePath(111));
+  const selected=s.parts[2].fire('click');
+  assert.equal(s.nodes.spin.src,framePath(111),'No immediate jump to the first frame');
+  assert.equal(s.nodes.cut.hidden,true);
+  s.paint(0);s.paint(500);
+  assert.notEqual(s.nodes.spin.src,framePath(1));
+  assert.notEqual(s.nodes.spin.src,framePath(111));
+  assert.equal(s.nodes.cut.hidden,true);
+  for(let t=600;t<=2500;t+=100){s.paint(t);await flush();}
+  await selected;
+  assert.equal(s.nodes.spin.src,framePath(1));
+  assert.equal(s.nodes.cut.hidden,false);
+  assert.equal(s.nodes.stage.classList.contains('is-returning'),false);
+});
+
+test('return to overview keeps the turntable visible until the opening angle is restored',async t => {
+  const s=setup(t); await flush();
+  for(let i=0;i<10;i++) await s.actions.next.fire('click');
+  const before=s.nodes.spin.src;
+  const home=s.actions.home.fire('click');
+  assert.equal(s.nodes.spin.src,before);
+  assert.equal(s.nodes.spin.hidden,false);
+  s.paint(0);s.paint(500);
+  assert.notEqual(s.nodes.spin.src,before);
+  assert.equal(s.nodes.spin.hidden,false);
+  for(let t=600;t<=2500;t+=100){s.paint(t);await flush();}
+  await home;
+  assert.equal(s.nodes.spin.hidden,true);
+  assert.equal(s.nodes.pins.hidden,false);
+});
+
 test('a failed frame keeps photo and points usable and retries only the failed asset',async t => {
   const bad=framePath(288),s=setup(t,{failures:new Set([bad])}); await flush();
   await s.actions.next.fire('click');
@@ -158,7 +198,7 @@ test('a failed frame keeps photo and points usable and retries only the failed a
 
 test('returning home during a pending rotation prevents late playback',async t => {
   const s=setup(t,{defer:framePath(288)});await flush();
-  const pending=s.actions.play.fire('click');await flush();await s.actions.home.fire('click');
+  const pending=s.actions.play.fire('click');await flush();await finishMotion(s,s.actions.home.fire('click'));
   s.release();await pending;await flush();s.paint(1000);
   assert.equal(s.nodes.spin.hidden,true);assert.equal(s.nodes.pins.hidden,false);
   assert.equal(s.actions.play.attrs['aria-pressed'],'false');assert.equal(s.nodes.status.textContent,'');

@@ -68,6 +68,30 @@
     }
     playFrame = requestAnimationFrame(tick);
   }
+  // Reposicionar usando os próprios quadros do giro, pelo caminho angular mais curto.
+  function alignOpening(ticket) {
+    if (spin.hidden || frame === 0) return Promise.resolve();
+    if (reduced.matches || document.hidden) {
+      showFrame(0);
+      return Promise.resolve();
+    }
+    const origin = frame;
+    const distance = origin <= FRAME_COUNT / 2 ? -origin : FRAME_COUNT - origin;
+    const duration = Math.max(240, Math.min(2400, Math.abs(distance) * 16));
+    return new Promise(resolve => {
+      let started = null;
+      function tick(now) {
+        if (ticket !== revision || spin.hidden) { resolve(); return; }
+        if (started === null) started = now;
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = progress * progress * (3 - 2 * progress);
+        showFrame(origin + distance * eased);
+        if (progress < 1) requestAnimationFrame(tick);
+        else { showFrame(0); resolve(); }
+      }
+      requestAnimationFrame(tick);
+    });
+  }
   function setBusy(value) {
     busy = value;
     stage.setAttribute('aria-busy', String(value));
@@ -76,7 +100,26 @@
   }
   function moveCamera(key) {
     const [x,y,s] = views[key] || [0,0,1];
-    camera.style.transform = key ? `translate(${-s*x*100}%, ${-s*y*100}%) scale(${s})` : 'none';
+    if (!key) { camera.style.transform = 'none'; return; }
+    let offsetX = -s * x, offsetY = -s * y;
+    if (!panel.hidden && window.innerWidth) {
+      const box = dragSurface.getBoundingClientRect(), card = panel.getBoundingClientRect();
+      const sidePanel = window.innerWidth > 1180 || (window.innerWidth > 600 && window.innerWidth >= window.innerHeight);
+      // A carroceria ocupa a área 18–82% × 30–86% no quadro mestre.
+      // Deslocar a câmera somente o suficiente para mantê-la livre do painel.
+      if (sidePanel && box.width && card.left > box.left) {
+        const rightLimit = (card.left - 16 - box.left) / box.width - s * .82;
+        const leftLimit = (16 - box.left) / box.width - s * .18;
+        offsetX = Math.max(leftLimit, Math.min(offsetX, rightLimit));
+      } else if (!sidePanel && box.height) {
+        const headingBottom = stage.querySelector('.tour-heading')?.getBoundingClientRect().bottom || 0;
+        const cardTop = panel.offsetParent === stage ? stage.getBoundingClientRect().top + panel.offsetTop : card.top;
+        const bottomLimit = (cardTop - 16 - box.top) / box.height - s * .86;
+        const topLimit = (headingBottom + 8 - box.top) / box.height - s * .30;
+        offsetY = Math.max(topLimit, Math.min(offsetY, bottomLimit));
+      }
+    }
+    camera.style.transform = `translate(${offsetX*100}%, ${offsetY*100}%) scale(${s})`;
   }
   const TAP_ZOOM = 1.15;
   const HINT_SPIN = 'Arraste para girar. Toque no carro para aproximar. “Visão geral” traz os pontos de proteção.';
@@ -94,7 +137,7 @@
     fade?.cancel(); fade = null; cut.hidden = true;
   }
   function closePanel() {
-    active = null; spinZoom = false; panel.hidden = true; stage.classList.remove('has-detail');
+    active = null; spinZoom = false; panel.hidden = true; stage.classList.remove('has-detail'); stage.classList.remove('is-returning');
     parts.forEach(button => button.setAttribute('aria-expanded', 'false'));
     moveCamera(null); hideCut();
   }
@@ -134,11 +177,13 @@
   }
   async function overview(trigger) {
     const ticket = ++revision;
-    stop(); drag = null; spin.hidden = true; closePanel(); pins.hidden = true;
-    retry.hidden = true; status.textContent = 'Carregando o veículo…'; setBusy(true);
+    const returning = !spin.hidden && sequenceReady && frame !== 0;
+    stop(); drag = null; closePanel(); pins.hidden = true;
+    retry.hidden = true; status.textContent = returning ? 'Voltando à visão geral…' : 'Carregando o veículo…'; setBusy(true);
     try {
-      await loadImage(image.src);
+      await Promise.all([loadImage(image.src), returning ? alignOpening(ticket) : Promise.resolve()]);
       if (ticket !== revision) return;
+      spin.hidden = true;
       ready = true; pins.hidden = false; status.textContent = '';
       dragSurface.setAttribute('aria-valuenow', '0');
       dragSurface.setAttribute('aria-valuetext', 'Visão geral');
@@ -156,7 +201,9 @@
     const ticket = ++revision, article = articles[keys.indexOf(key)];
     const overSpin = !spin.hidden && sequenceReady;
     stop(); drag = null; hideCut(); spinZoom = false; pins.hidden = true; retry.hidden = true; setBusy(true);
-    if (overSpin) showFrame(0); else spin.hidden = true;
+    const returning = overSpin && frame !== 0 && !reduced.matches;
+    if (!overSpin) spin.hidden = true;
+    if (returning) stage.classList.add('is-returning');
     fromSpin = overSpin;
     lastTrigger = trigger || lastTrigger; active = key;
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
@@ -168,14 +215,19 @@
     status.textContent = 'Preparando o detalhe…';
     if (!reduced.matches) content.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
     try {
-      await Promise.all([loadImage(image.src), loadImage(cutSource(key))]);
+      const [assets] = await Promise.allSettled([
+        Promise.all([loadImage(image.src), loadImage(cutSource(key))]),
+        overSpin ? alignOpening(ticket) : Promise.resolve()
+      ]);
       if (ticket !== revision) return;
+      stage.classList.remove('is-returning');
+      if (assets.status === 'rejected') throw assets.reason;
       ready = true; moveCamera(key);
       cut.src = cutSource(key);
       cut.alt = `Corte conceitual ilustrativo: ${article.querySelector('.tour-kicker').textContent}.`;
       cut.style.clipPath = article.dataset.cutClip;
       cut.hidden = false;
-      if (!reduced.matches) fade = cut.animate([{opacity:0},{opacity:1}],{duration:520,delay:600,fill:'backwards',easing:'ease-in-out'});
+      if (!reduced.matches) fade = cut.animate([{opacity:0},{opacity:1}],{duration:360,delay:140,fill:'backwards',easing:'ease-in-out'});
       status.textContent = ''; hint.textContent = 'Toque em “Visão geral” para explorar o veículo novamente.';
     } catch {
       if (ticket !== revision) return;
@@ -183,7 +235,7 @@
       status.textContent = 'O corte não carregou. A explicação continua disponível no card.';
       retryAction = () => select(key,lastTrigger); retry.hidden = false;
     } finally {
-      if (ticket === revision) { setBusy(false); panel.focus({preventScroll:true}); }
+      if (ticket === revision) { stage.classList.remove('is-returning'); setBusy(false); panel.focus({preventScroll:true}); }
     }
   }
   async function spinTo(value, autoplay = false) {
@@ -260,7 +312,11 @@
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('blur',stop);
+  window.addEventListener('resize',()=>{ if (active && !busy && !panel.hidden) moveCamera(active); });
   reduced.addEventListener('change',stop);
-  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(stage);
+  new IntersectionObserver(entries=>{
+    if (entries[0].isIntersecting) stage.classList.add('is-in-view');
+    else { stage.classList.remove('is-in-view'); stop(); }
+  }).observe(stage);
   overview();
 })();

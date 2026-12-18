@@ -54,7 +54,7 @@
 .tour-parts button:is(:hover,:focus-visible) > span:first-child { background:#164d70; color:#fff; }
 .tour-part-label { font: var(--typography-caption); letter-spacing: var(--typography-caption-ls); position:absolute; right:48px; width:max-content; padding:8px 12px; border-radius:8px; background:#f9f9f9f2; color:#164e73; opacity:0; pointer-events:none; }
 .tour-parts button:is(:hover,:focus-visible) .tour-part-label { opacity:1; }
-.has-detail .tour-parts { visibility:hidden; }
+.has-detail .tour-parts,.is-returning .tour-detail { visibility:hidden; }
 :root:not([data-theme="light"]) .tour-parts button > span:first-child,
 :root:not([data-theme="light"]) .tour-part-label { background:#102332e6; color:#e8f2f9; }
 .tour-section [hidden] { display:none!important; }
@@ -115,7 +115,7 @@
  .tour-controls button { font: var(--typography-caption); letter-spacing: var(--typography-caption-ls); padding:8px 10px; }
  .tour-controls [data-action="play"] { min-width:98px; }
  .tour-feedback { bottom:144px; }
- .tour-detail { --detail-top:min(clamp(320px,44svh,400px),calc(100svh - 220px)); top:var(--detail-top); left:12px; right:12px; bottom:auto; width:auto; max-height:calc(100svh - var(--detail-top) - 12px); padding:30px 18px 20px; border-radius:16px; }
+ .tour-detail { --detail-top:min(clamp(410px,50svh,460px),calc(100svh - 190px)); top:var(--detail-top); left:12px; right:12px; bottom:auto; width:auto; max-height:calc(100svh - var(--detail-top) - 12px); padding:30px 18px 20px; border-radius:16px; }
  .has-detail .tour-bottom { visibility:hidden; }
  .tour-stage .tour-close { top:-25px; margin:-25px -13px -19px auto; }
 
@@ -139,4 +139,12 @@
  .blindagem-v3 .editorial-heading { margin-bottom:32px; }
  .blindagem-v3 .editorial-questions-layout { gap:32px; }
  .blindagem-v3 .process-navigation { margin-bottom:16px; }
+}
+
+/* Deixa os dados finais do rodapé acima dos dois controles fixos. */
+.blindagem-v3 .footer { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+.blindagem-v3 .wa-label { animation:none; }
+
+@media(max-width:600px) and (max-height:640px) {
+ .blindagem-v3:has(.tour-stage.is-in-view) :is(.wa-float,.theme-toggle) { visibility:hidden; }
 }
