@@ -103,6 +103,8 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .hh-models[data-count="1"] { grid-template-columns: minmax(0,1fr); }
 .home .hh-models li { font: var(--typography-body-sm); display: grid; gap: 8px; color: var(--txt-2); }
 .home .hh-models img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+.home .hh-lineup { min-width: 0; margin: 0; border-radius: 12px; overflow: hidden; }
+.home .hh-lineup img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .home .hh-label { font: var(--typography-body-sm); font-weight: 500; display: block; margin-bottom: 16px; color: var(--accent); }
 .home .hh-copy h3 { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); }
 .home .hh-copy p { font: var(--typography-body-md); margin-top: var(--text-space); color: var(--txt-2); }

@@ -19,6 +19,7 @@ function validate(data) {
     assert(b.faqs.length >= 3 && b.faqs.every(x => x.question && x.answer));
     assert(!b.program_url || new URL(b.program_url).protocol === 'https:');
     for (const m of b.models) assert(/^assets\/media\/[a-z0-9/-]+\.webp$/.test(m.image) && fs.existsSync(path.join(root,m.image)) && m.alt);
+    assert(b.home_lineup && /^assets\/media\/[a-z0-9/-]+\.webp$/.test(b.home_lineup.image) && fs.existsSync(path.join(root,b.home_lineup.image)) && b.home_lineup.alt);
   }
   assert(!ids.has('leapmotor') && !ids.has('geely'), 'Programas pendentes não podem entrar no site');
 }
@@ -35,9 +36,8 @@ function models(b) {
 }
 function homeSection(brands) {
   const tabs = brands.map((b,i)=>`<li role="presentation"><button class="hh-tab" type="button" role="tab" id="hh-tab-${b.id}" aria-controls="hh-${b.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-label="${escape(b.name)}">${b.logo}</button></li>`).join('\n');
-  const panels = brands.map((b,i)=>`<div class="hh-panel${b.models.length?'':' hh-panel--text'}" role="tabpanel" id="hh-${b.id}" aria-labelledby="hh-tab-${b.id}" tabindex="0"${i?' hidden':''}>
-${models(b)}<div class="hh-copy"><span class="hh-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p>${b.models.length?`${benefits(b)}${actions(b)}`:''}</div>
-${b.models.length?'':`<div class="hh-info">${benefits(b)}${actions(b)}</div>`}
+  const panels = brands.map((b,i)=>`<div class="hh-panel" role="tabpanel" id="hh-${b.id}" aria-labelledby="hh-tab-${b.id}" tabindex="0"${i?' hidden':''}>
+<figure class="hh-lineup"><img src="${escape(b.home_lineup.image)}" alt="${escape(b.home_lineup.alt)}" width="1600" height="900" loading="lazy" decoding="async"></figure><div class="hh-copy"><span class="hh-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p>${benefits(b)}${actions(b)}</div>
 </div>`).join('\n');
   return `<section class="section home-homologations" id="homologacoes-home" data-grid-section="Certificações" aria-labelledby="home-homologations-title"><div class="wrap">
 <div class="home-homologations-intro"><h2 id="home-homologations-title">Blindagem Hi-Tech certificada <span class="light">para o seu veículo.</span></h2><p>Conectados a mais de 15 montadoras por meio de parcerias, homologações e certificações, atendemos do cliente civil às forças policiais com o mesmo rigor.</p></div>
