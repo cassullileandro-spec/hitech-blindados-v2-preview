@@ -206,11 +206,11 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .hh-lineup figcaption, .certification-detail .hh-lineup figcaption { padding: 8px 0; color: var(--txt-2); font: var(--typography-body-sm); }
 .home .home-factory { padding-bottom: var(--section-padding); }
 .home .home-factory-unit-grid { align-items: stretch; }
-.home .home-factory-unit-grid article { padding: 0; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.home .home-factory-unit-grid article { min-width: 0; padding: 0; background: var(--panel-bg); border: 0; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
 .home .home-factory-unit-grid figure { margin: 0; position: relative; overflow: hidden; }
 .home .home-factory-unit-grid figure img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
 .home .home-factory-unit-grid figcaption { position: absolute; inset: auto 0 0; padding: 12px 16px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: white; font: var(--typography-body-sm); }
-.home .home-unit-copy { padding: 24px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.home .home-unit-copy { padding: var(--card-padding); flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .home .home-unit-area { display: block; font: var(--typography-number); letter-spacing: var(--typography-number-ls); margin: 12px 0 16px; white-space: nowrap; font-size: clamp(40px,4.2vw,64px); line-height: 1; }
 .home .home-unit-copy .hh-label { margin-bottom: 0; }
 .home .home-unit-area > span { font-size: .4em; }
