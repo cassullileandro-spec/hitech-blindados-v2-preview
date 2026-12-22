@@ -43,3 +43,23 @@
     margin: 8px 0 0 auto;
   }
 }
+
+/* On the stacked home panels, controls share the certification label row. */
+@media (max-width: 860px) {
+  .home .hh-panel { gap: 12px; }
+  .home .hh-gallery { overflow: visible; }
+  .home .hh-gallery img { border-radius: var(--r); }
+  .home .hh-gallery-controls {
+    position: absolute;
+    inset: calc(100% + 12px) 0 auto auto;
+    width: max-content;
+    margin: 0;
+  }
+  .home .hh-copy .hh-label {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    margin-bottom: 12px;
+  }
+  .home .hh-panel:has(.hh-gallery) .hh-label { max-width: calc(100% - 152px); }
+}
