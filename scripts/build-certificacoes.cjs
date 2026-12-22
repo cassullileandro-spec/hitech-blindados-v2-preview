@@ -29,8 +29,8 @@ function actions(b, onDetailPage = false) {
     : `<a class="tlink" href="${onDetailPage ? 'homologacoes.html#' + b.id : brandURL(b)}">Ver programa ${arrow}</a>`;
   return `<div class="hh-actions"><a class="btn btn-primary" href="${escape(budgetURL(b))}">Solicitar orçamento ${arrow}</a>${program}</div>`;
 }
-function lineup(b) {
-  const caption = b.home_lineup.type === 'composição editorial ilustrativa'
+function lineup(b, showCaption = true) {
+  const caption = showCaption && b.home_lineup.type === 'composição editorial ilustrativa'
     ? '<figcaption>Imagem ilustrativa da linha.</figcaption>' : '';
   return `<figure class="hh-lineup"><img src="${escape(b.home_lineup.image)}" alt="${escape(b.home_lineup.alt)}" width="1600" height="900" loading="lazy" decoding="async">${caption}</figure>`;
 }
@@ -51,7 +51,7 @@ ${panels}
 }
 function programs(brands) {
   return `<section class="section homolog-programs" id="programas"><div class="wrap"><div class="editorial-heading"><h2>Montadoras.<span class="light homolog-programs-subtitle">Certificações, homologações e parcerias.</span></h2><p>Cada programa tem critérios próprios. Conheça a relação da Hi&#8209;Tech com cada marca.</p></div><div class="homolog-list">
-${brands.map(b=>`<article class="homolog-program" id="${b.id}" aria-labelledby="program-${b.id}-title"><header class="homolog-program-heading"><span class="homolog-brand homolog-brand-mark">${b.logo}</span><span class="homolog-summary">${escape(b.name)}<span>${escape(b.label)}</span></span></header><div class="homolog-body">${lineup(b)}<div class="homolog-program-copy"><div class="homolog-overview"><h3 id="program-${b.id}-title">${escape(b.title)}</h3><p>${escape(b.text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div><div class="homolog-actions">${actions(b)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></div></div></article>`).join('\n')}
+${brands.map(b=>`<article class="homolog-program" id="${b.id}" aria-labelledby="program-${b.id}-title"><div class="homolog-body"><header class="homolog-program-heading"><span class="homolog-brand homolog-brand-mark">${b.logo}</span><span class="homolog-summary">${escape(b.label)}</span></header>${lineup(b, false)}<div class="homolog-overview"><h3 id="program-${b.id}-title">${escape(b.title)}</h3><p>${escape(b.text)}</p></div><div class="homolog-actions">${actions(b)}</div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div><div class="homolog-program-conditions">${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></div></article>`).join('\n')}
 </div></div></section>`;
 }
 function detailPage(b, base, robots) {

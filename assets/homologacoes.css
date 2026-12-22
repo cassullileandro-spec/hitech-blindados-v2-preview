@@ -2,16 +2,49 @@
 .homolog-programs-subtitle { display: block; text-wrap: balance; }
 .homolog-programs .editorial-heading > p { text-wrap: pretty; }
 .homolog-program { background: var(--panel-bg); border-radius: 12px; overflow: clip; scroll-margin-top: 110px; }
-.homolog-program-heading { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; padding: 28px 32px; }
-.homolog-brand { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); }
-.homolog-summary { font: var(--typography-h5); letter-spacing: var(--typography-h5-ls); }
-.homolog-summary > span { font: var(--typography-body-sm); display: block; color: var(--txt-2); }
-.homolog-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 32px 64px; padding: 16px 32px 32px; }
-.homolog-program .hh-lineup { margin: 0; min-width: 0; }
+.homolog-program-heading { grid-area: brand; display: flex; gap: 16px; align-items: center; }
+.homolog-brand { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); flex-shrink: 0; }
+.homolog-summary { font: var(--typography-body-sm); color: var(--accent-2); }
+.homolog-body {
+  display: grid;
+  grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
+  grid-template-areas: "photo brand" "photo overview" "photo actions" "benefits benefits" "conditions conditions";
+  grid-template-rows: auto 1fr auto auto auto;
+  align-items: start;
+  gap: 20px 40px;
+  padding: 32px;
+}
+.homolog-program .hh-lineup { grid-area: photo; margin: 0; min-width: 0; }
 .homolog-program .hh-lineup img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r); }
-.homolog-program .hh-lineup figcaption { padding-top: 8px; color: var(--txt-2); font: var(--typography-body-sm); }
-.homolog-program-copy { min-width: 0; display: grid; gap: 24px; }
-@media (max-width: 900px) { .homolog-body { grid-template-columns: minmax(0,1fr); gap: 24px; } }
+.homolog-program .homolog-overview { grid-area: overview; min-width: 0; align-self: center; }
+.homolog-program .homolog-overview h3 { margin-bottom: 12px; }
+.homolog-program .homolog-benefits {
+  grid-area: benefits;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 0 0;
+  background: transparent;
+}
+:root[data-theme="light"] .homolog-program .homolog-benefits { background: transparent; }
+.homolog-program .homolog-benefits .homolog-label { margin-bottom: 12px; }
+.homolog-program .homolog-benefits ul { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+.homolog-program .homolog-benefits li { padding-left: 2px; }
+.homolog-program .homolog-actions { grid-area: actions; align-self: end; }
+.homolog-program-conditions { grid-area: conditions; min-width: 0; display: grid; gap: 8px; }
+.homolog-program-conditions .fine-print { font: var(--typography-body-sm); margin: 0; }
+@media (min-width: 1201px) and (max-width: 1280px) {
+  .homolog-body { row-gap: 12px; }
+  .homolog-program .homolog-overview h3 { font-size: 28px; line-height: 1.15; }
+}
+@media (max-width: 1200px) {
+  .homolog-body {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "brand" "photo" "overview" "actions" "benefits" "conditions";
+    grid-template-rows: auto;
+    gap: 24px;
+  }
+  .homolog-program .homolog-benefits ul { grid-template-columns: 1fr; gap: 12px; }
+}
 .homolog-label { font: var(--typography-eyebrow); letter-spacing: var(--typography-eyebrow-ls); display: block; text-transform: uppercase; color: var(--txt-2); margin-bottom: 16px; }
 .homolog-body h3, .homolog-credentials h3 { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); margin: 0 0 24px; }
 .homolog-body p, .homolog-credentials p, .homolog-consult p { font: var(--typography-body-md); letter-spacing: var(--typography-body-ls); color: var(--txt-2); }
@@ -60,10 +93,8 @@
   .homolog-credential-head { flex-wrap: wrap; }
 }
 @media (max-width: 760px) {
-  .homolog-program-heading { grid-template-columns: 1fr; gap: 8px 16px; padding: 24px; }
-
-  .homolog-summary { grid-column: 1; }
-  .homolog-body { grid-template-columns: 1fr; gap: 32px; padding: 8px 24px 24px; }
+  .homolog-program-heading { flex-wrap: wrap; gap: 8px 16px; }
+  .homolog-body { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
 
   .homolog-benefits { padding: 20px; }
   .homolog-models, .homolog-consult { flex-direction: column; align-items: start; }
