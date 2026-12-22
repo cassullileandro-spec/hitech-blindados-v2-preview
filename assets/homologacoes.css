@@ -1,4 +1,6 @@
 .homolog-list { display: grid; gap: 16px; }
+.homolog-programs-subtitle { display: block; text-wrap: balance; }
+.homolog-programs .editorial-heading > p { text-wrap: pretty; }
 .homolog-program { background: var(--panel-bg); border-radius: 12px; overflow: clip; scroll-margin-top: 110px; }
 .homolog-program-heading { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; padding: 28px 32px; }
 .homolog-brand { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); }
