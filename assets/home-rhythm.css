@@ -80,8 +80,8 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 
 
 
-.home .preloader { background: linear-gradient(rgba(238,241,244,.88),rgba(238,241,244,.88)), url('media/editorial-20261222/hero.webp') center / cover; }
-.home .hero-video { background-image: url('media/editorial-20261222/hero.webp'); }
+.home .preloader { background: linear-gradient(rgba(238,241,244,.88),rgba(238,241,244,.88)), url('media/hero-poster.webp?v=4k-20261112') center / cover; }
+.home .hero-video { background-image: url('media/hero-poster.webp?v=4k-20261112'); }
 /* Call 17/11: a abertura não ocupa a tela toda, para mostrar que há conteúdo abaixo. */
 .home .hero { min-height: max(520px, 86svh); }
 .home .hero > .video-toggle { left: calc(50% - 22px); }
@@ -202,7 +202,6 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 
 
 /* Fotografias editoriais e unidades da Hi-Tech */
-.home .hero-video .hero-banner { display: block; object-position: 62% center; }
 .home .hh-logo--complete { height: 42px; max-width: 126px; object-fit: contain; }
 .home .hh-lineup figcaption, .certification-detail .hh-lineup figcaption { padding: 8px 0; color: var(--txt-2); font: var(--typography-body-sm); }
 .home .home-factory { padding-bottom: var(--section-padding); }
@@ -216,11 +215,4 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .home-unit-copy .hh-label { margin-bottom: 0; }
 .home .home-unit-area > span { font-size: .4em; }
 .home .home-unit-copy .home-unit-status { margin-top: auto; padding-top: 20px; }
-@media (max-width: 760px) { .home .hero-video .hero-banner { object-position: 63% center; } .home .home-factory-unit-grid figure img { aspect-ratio: 4 / 3; } .home .hh-logo--complete { max-width: 96px; height: 36px; } }
-
-
-@media (max-width: 760px) {
-  .home .hero-video { background: #08090b; }
-  .home .hero-video .hero-banner { position: absolute; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 800 / 788; object-fit: contain; object-position: center top; mask-image: linear-gradient(#000 70%, transparent 100%); }
-  .home .hero-scrim { background: linear-gradient(180deg, rgba(8,9,11,.55), transparent 25%, rgba(8,9,11,.12) 45%, #08090b 68%); }
-}
+@media (max-width: 760px) { .home .home-factory-unit-grid figure img { aspect-ratio: 4 / 3; } .home .hh-logo--complete { max-width: 96px; height: 36px; } }
