@@ -81,9 +81,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: var(--
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 
-/* Ajusta a caixa externa dos glifos sem alterar tamanho ou distância entre linhas. */
+/* Títulos isolados mantêm o alinhamento óptico. Textos em sequência
+   preservam a caixa da entrelinha para que a distância entre blocos seja regular. */
 @supports (text-box: trim-both cap alphabetic) {
-  main :is(h1,h2,h3,p,.brand-word) { text-box: trim-both cap alphabetic; }
+  main :is(h1,h2,h3,.brand-word):not(:has(+ p)) { text-box: trim-both cap alphabetic; }
+}
+main :where(p + p) { margin-block-start: 12px; }
+main :where(li) { text-wrap: balance; }
+main :where(.page-intro, .pdp-ver, .car-body .ver, .editorial-heading > p, .photo-card-copy > p, .home-unit-copy > p, .unit-card-info > p, .blog-card-copy > p, .certification-models-note, .home-insights-head p, li > p) {
+  text-wrap: balance;
 }
 
 /* =====================================================================
@@ -257,9 +263,10 @@ select::-ms-expand { display: none; }
 
 .car-body { padding: 24px; display: flex; flex-direction: column; gap: var(--text-space); flex: 1; }
 .car-brand { font: var(--typography-eyebrow); letter-spacing: var(--typography-eyebrow-ls); text-transform: uppercase; color: var(--accent-2); }
-.car-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.car-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.car-head { min-width: 0; }
 .car-head :is(h2, h3) { font: var(--typography-h4); letter-spacing: var(--typography-h4-ls); }
-.car-head .car-year { font: var(--typography-caption); letter-spacing: var(--typography-caption-ls); font-family: var(--mono); color: var(--txt-3); }
+.car-meta .car-year { font: var(--typography-caption); letter-spacing: var(--typography-caption-ls); font-family: var(--mono); color: var(--txt-3); }
 .car-body .ver { font: var(--typography-body-sm); color: var(--txt-2); }
 .car-specs { font: var(--typography-caption); letter-spacing: var(--typography-caption-ls); display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); color: var(--txt-2); padding: 16px 0; border-top: 1px solid var(--line); }
 .car-specs span { display: inline-flex; align-items: center; }
@@ -508,7 +515,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 /* =====================================================================
    FOOTER
    ===================================================================== */
-.footer { --txt: #F3F5F7; --txt-2: #BFC8D1; --txt-3: #A6B3BF; --accent: #6FBAF0; --accent-2: #6FBAF0; --line: rgba(255,255,255,.1); --button-bg: #202B36; --button-hover: #2C3946; --primary-bg: #F9F9F9; --primary-ink: #0B1016; --primary-hover: #FFFFFF; color: var(--txt); background: #0B1016; padding: var(--section-padding) 0 32px; }
+.footer { --txt: #F3F5F7; --txt-2: #BFC8D1; --txt-3: #A6B3BF; --accent: #6FBAF0; --accent-2: #6FBAF0; --line: rgba(255,255,255,.1); --button-bg: #202B36; --button-hover: #2C3946; --primary-bg: #F9F9F9; --primary-ink: #0B1016; --primary-hover: #FFFFFF; color: var(--txt); background: #0B1016; padding: var(--section-padding) 0 max(var(--section-padding), 96px); }
 .footer-invitation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 64px; border-radius: var(--r); background: linear-gradient(120deg,#151F29,#101820); overflow: hidden; }
 .footer-invitation > div { padding: 40px; min-width: 0; }
 .footer-cta { border-left: 1px solid var(--line); background: radial-gradient(ellipse at 100% 100%,rgba(62,155,224,.18),transparent 70%); }
@@ -628,6 +635,15 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .stock-page .stock-intro { color: #dadddf; }
 .vehicle-page .spec-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .vehicle-page .sim { border: 0; border-radius: var(--r); }
+@media (min-width: 1081px) and (max-width: 1320px) {
+  .stock-page .car-head :is(h2,h3) { font: var(--typography-h5); letter-spacing: var(--typography-h5-ls); }
+}
+@media (max-width: 420px) {
+  .vehicle-page .pdp-lead h1 { font-size: var(--typography-h2-size); line-height: var(--typography-h2-lh); }
+}
+@media (max-width: 360px) {
+  .vehicle-page .pdp-lead h1 { font-size: 26px; }
+}
 @media (max-width: 600px) {
   .stock-page .page-head { min-height: 360px; }
   .car-body { padding: 20px; }

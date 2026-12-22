@@ -298,6 +298,11 @@ function semelhantes(car, all, limit = 4) {
   return picked.sort((a, b) => a.preco - b.preco);
 }
 
+/* Mantém as duas últimas palavras do nome juntas, sem alterar o texto exibido. */
+function vehicleTitle(text) {
+  return text.replaceAll('-', '\u2011').replace(/(\S+\s+\S+)\s+(\S+)$/, '$1\u00a0$2');
+}
+
 /* ---------- Card ---------- */
 function carCard(c, level = 3) {
   level = level === 2 ? 2 : 3;
@@ -310,9 +315,9 @@ function carCard(c, level = 3) {
       ${isentoRodizio(c) ? '<span class="badge badge-rodizio">Isento de rodízio</span>' : ''}
     </div>
     <div class="car-body">
-      <span class="car-brand">${c.marca}</span>
-      <div class="car-head"><h${level}>${c.modelo}</h${level}><span class="car-year">${c.ano}</span></div>
-      <p class="ver">${c.versao}</p>
+      <div class="car-meta"><span class="car-brand">${c.marca}</span><span class="car-year">${c.ano}</span></div>
+      <div class="car-head"><h${level}>${vehicleTitle(c.modelo)}</h${level}></div>
+      <p class="ver">${c.versao.replaceAll("-", "\u2011")}</p>
       <div class="car-specs">
         <span>${I.gauge}${fmtKm(c.km)}</span>
         <span>${I.gear}${c.cambio || 'Câmbio sob consulta'}</span>
