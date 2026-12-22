@@ -46,10 +46,19 @@
       "page_title": "Blindagem homologada Jeep | Hi-Tech Blindagens",
       "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028.",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/jeep.webp",
-        "alt": "Jeep Renegade, Compass e Commander em uma fotografia de divulgação.",
-        "source": "https://www.media.stellantis.com/br-pt/jeep/press/jeep-celebra-1-milhao-de-suvs-vendidos-no-brasil-desde-2015",
-        "type": "fotografia de divulgação Jeep"
+        "image": "assets/media/campanhas-montadoras-20261222/jeep-compass.webp",
+        "alt": "Jeep Compass em fotografia da campanha oficial da montadora.",
+        "source": "https://www.jeep.com.br/compass.html",
+        "model": "Jeep Compass",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/jeep-commander.webp",
+            "alt": "Jeep Commander em fotografia da campanha oficial da montadora.",
+            "source": "https://www.jeep.com.br/commander.html",
+            "model": "Jeep Commander"
+          }
+        ]
       }
     },
     {
@@ -136,10 +145,37 @@
       ],
       "page_title": "Blindagem certificada GWM | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/gwm.webp",
-        "alt": "Veículos GWM Haval e ORA em uma fotografia de divulgação no autódromo.",
-        "source": "https://www.gwmmotors.com.br/pt/media-center/news/2024/gwm-brasil-revoluciona-com-o-primeiro-financiamento-100-online-do-mundo",
-        "type": "fotografia oficial de divulgação GWM"
+        "image": "assets/media/campanhas-montadoras-20261222/gwm-haval-h6.webp",
+        "alt": "GWM Haval H6 em fotografia da campanha oficial da montadora.",
+        "source": "https://www.gwmmotors.com.br/pt/modelos/haval-h6-hev",
+        "model": "GWM Haval H6",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/gwm-haval-h9.webp",
+            "alt": "GWM Haval H9 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.gwmmotors.com.br/pt/modelos/haval-h9",
+            "model": "GWM Haval H9"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/gwm-tank-300.webp",
+            "alt": "GWM Tank 300 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.gwmmotors.com.br/pt/modelos/tank-300",
+            "model": "GWM Tank 300"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/gwm-ora-5.webp",
+            "alt": "GWM ORA 5 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.gwmmotors.com.br/pt",
+            "model": "GWM ORA 5"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/gwm-poer-p30.webp",
+            "alt": "GWM Poer P30 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.gwmmotors.com.br/pt/modelos/poer-p30-pro",
+            "model": "GWM Poer P30"
+          }
+        ]
       }
     },
     {
@@ -175,10 +211,19 @@
       ],
       "page_title": "Blindagem certificada GAC | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/gac.webp",
-        "alt": "Cinco modelos GAC: Aion ES, Aion Y, Hyptec HT, Aion V e GS4, em fotografias de divulgação.",
-        "source": "https://www.agazeta.com.br/motor/gac-inicia-operacao-no-brasil-com-lancamento-de-4-carros-eletricos-e-um-hibrido-0525",
-        "type": "conjunto de fotografias de divulgação GAC"
+        "image": "assets/media/campanhas-montadoras-20261222/gac-gs9.webp",
+        "alt": "GAC GS9 em fotografia da campanha oficial da montadora.",
+        "source": "https://www.gacgroup.com/pt-br/todos-os-modelos-gac-hibrido/gs9-hyperhybrid",
+        "model": "GAC GS9",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/gac-aion-v.webp",
+            "alt": "GAC Aion V em fotografia da campanha oficial da montadora.",
+            "source": "https://www.gacgroup.com/pt-br/todos-os-modelos-gac-eletrico/aion-v",
+            "model": "GAC Aion V"
+          }
+        ]
       }
     },
     {
@@ -236,10 +281,31 @@
       "page_title": "Blindagem homologada RAM | Hi-Tech Blindagens",
       "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028.",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/ram.webp",
-        "alt": "Três picapes RAM em fotografia de divulgação, com emblemas visíveis.",
-        "source": "https://www.ramtrucks.com/trucks.html",
-        "type": "fotografia oficial de divulgação RAM"
+        "image": "assets/media/campanhas-montadoras-20261222/ram-1500.webp",
+        "alt": "RAM 1500 em fotografia da campanha oficial da montadora.",
+        "source": "https://www.ram.com.br/picapes/1500.html",
+        "model": "RAM 1500",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/ram-rampage.webp",
+            "alt": "RAM Rampage em fotografia da campanha oficial da montadora.",
+            "source": "https://www.ram.com.br/picapes/rampage/",
+            "model": "RAM Rampage"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/ram-2500.webp",
+            "alt": "RAM 2500 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.ram.com.br/picapes/2500.html",
+            "model": "RAM 2500"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/ram-3500.webp",
+            "alt": "RAM 3500 em fotografia da campanha oficial da montadora.",
+            "source": "https://www.ram.com.br/picapes/3500.html",
+            "model": "RAM 3500"
+          }
+        ]
       }
     },
     {
@@ -275,10 +341,19 @@
       ],
       "page_title": "Blindagem CAOA Changan: parceria Hi-Tech | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/changan.webp",
-        "alt": "Três SUVs da CAOA Changan em uma imagem de divulgação da montadora.",
-        "source": "https://caoachangan.com.br/",
-        "type": "imagem oficial de divulgação CAOA Changan"
+        "image": "assets/media/campanhas-montadoras-20261222/changan-uni-t.webp",
+        "alt": "CAOA Changan UNI-T em fotografia da campanha oficial da montadora.",
+        "source": "https://caoachangan.com.br/novos/uni-t",
+        "model": "CAOA Changan UNI-T",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/changan-linha.webp",
+            "alt": "Linha CAOA Changan em fotografia da campanha oficial da montadora.",
+            "source": "https://caoachangan.com.br/",
+            "model": "Linha CAOA Changan"
+          }
+        ]
       }
     },
     {
@@ -314,10 +389,25 @@
       ],
       "page_title": "Blindagem Mitsubishi: parceira recomendada | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/fotos-marcas-20261222/mitsubishi.webp",
-        "alt": "Três veículos Mitsubishi em uma imagem de divulgação da montadora.",
-        "source": "https://www.mitsubishimotors.com.br/ofertas",
-        "type": "imagem oficial de divulgação Mitsubishi"
+        "image": "assets/media/campanhas-montadoras-20261222/mitsubishi-outlander.webp",
+        "alt": "Mitsubishi Outlander em fotografia da campanha oficial da montadora.",
+        "source": "https://www.mitsubishimotors.com.br/",
+        "model": "Mitsubishi Outlander",
+        "type": "imagem oficial de campanha",
+        "gallery": [
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/mitsubishi-eclipse-cross.webp",
+            "alt": "Mitsubishi Eclipse Cross em fotografia da campanha oficial da montadora.",
+            "source": "https://www.mitsubishimotors.com.br/",
+            "model": "Mitsubishi Eclipse Cross"
+          },
+          {
+            "image": "assets/media/campanhas-montadoras-20261222/mitsubishi-triton.webp",
+            "alt": "Mitsubishi Triton em fotografia da campanha oficial da montadora.",
+            "source": "https://www.mitsubishimotors.com.br/",
+            "model": "Mitsubishi Triton"
+          }
+        ]
       }
     },
     {

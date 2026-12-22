@@ -20,6 +20,9 @@ function validate(data) {
     assert(!b.program_url || new URL(b.program_url).protocol === 'https:');
     for (const m of b.models) assert(/^assets\/media\/[a-z0-9/-]+\.webp$/.test(m.image) && fs.existsSync(path.join(root,m.image)) && m.alt);
     assert(b.home_lineup && /^assets\/media\/[a-z0-9/-]+\.webp$/.test(b.home_lineup.image) && fs.existsSync(path.join(root,b.home_lineup.image)) && b.home_lineup.alt);
+    for (const photo of b.home_lineup.gallery || []) {
+      assert(/^assets\/media\/[a-z0-9/-]+\.webp$/.test(photo.image) && fs.existsSync(path.join(root,photo.image)) && photo.alt && photo.model && new URL(photo.source).protocol === 'https:');
+    }
   }
   assert(!ids.has('leapmotor') && !ids.has('geely'), 'Programas pendentes não podem entrar no site');
 }
@@ -30,9 +33,14 @@ function actions(b, onDetailPage = false) {
   return `<div class="hh-actions"><a class="btn btn-primary" href="${escape(budgetURL(b))}">Solicitar orçamento ${arrow}</a>${program}</div>`;
 }
 function lineup(b, showCaption = true) {
-  const caption = showCaption && b.home_lineup.type === 'composição editorial ilustrativa'
+  const primary = b.home_lineup;
+  const photo = `<img src="${escape(primary.image)}" alt="${escape(primary.alt)}" width="1600" height="900" loading="lazy" decoding="async">`;
+  const caption = showCaption && primary.type === 'composição editorial ilustrativa'
     ? '<figcaption>Imagem ilustrativa da linha.</figcaption>' : '';
-  return `<figure class="hh-lineup"><img src="${escape(b.home_lineup.image)}" alt="${escape(b.home_lineup.alt)}" width="1600" height="900" loading="lazy" decoding="async">${caption}</figure>`;
+  if (!primary.gallery?.length) return `<figure class="hh-lineup">${photo}${caption}</figure>`;
+  const photos = [primary, ...primary.gallery].map(({image, alt, model}) => ({image, alt, model}));
+  const chevron = direction => `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${direction === 'prev' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'}"/></svg>`;
+  return `<figure class="hh-lineup hh-gallery" data-brand-photos="${escape(JSON.stringify(photos))}">${photo}<div class="hh-gallery-controls" hidden role="group" aria-label="Fotos da ${escape(b.name)}"><button type="button" data-gallery-step="-1" aria-label="Foto anterior da ${escape(b.name)}">${chevron('prev')}</button><span data-gallery-count aria-hidden="true">1 / ${photos.length}</span><button type="button" data-gallery-step="1" aria-label="Próxima foto da ${escape(b.name)}">${chevron('next')}</button><span class="hh-gallery-status" data-gallery-status role="status">${escape(primary.model)}, foto 1 de ${photos.length}</span></div>${caption}</figure>`;
 }
 const benefits = b => `<ul class="hh-benefits">${b.benefits.map(t=>`<li>${escape(t)}</li>`).join('')}</ul>`;
 function homeSection(brands) {
@@ -63,7 +71,7 @@ function detailPage(b, base, robots) {
 <title>${escape(title)}</title><meta name="description" content="${escape(b.text)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(b.text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${b.home_lineup.image}">
 <script src="assets/theme.js?v=cards-frios-20261111-r10"></script><link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tipografia.css?v=v2-20261216"><link rel="stylesheet" href="assets/styles.css?v=ritmo-texto-20261222"><link rel="stylesheet" href="assets/institucional.css?v=editorial-20261222"><link rel="stylesheet" href="assets/homologacoes.css?v=ritmo-texto-20261222">
+<link rel="stylesheet" href="assets/tipografia.css?v=v2-20261216"><link rel="stylesheet" href="assets/styles.css?v=ritmo-texto-20261222"><link rel="stylesheet" href="assets/institucional.css?v=editorial-20261222"><link rel="stylesheet" href="assets/homologacoes.css?v=ritmo-texto-20261222"><link rel="stylesheet" href="assets/brand-gallery.css?v=20261222">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <link rel="stylesheet" href="assets/mobile-media.css?v=mobile-20261222" media="(max-width: 760px)">
 </head><body class="inner institutional institutional-page editorial-page certification-detail" data-page="homologacoes"><a href="${brandURL(b)}#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div><main id="conteudo">
@@ -71,7 +79,7 @@ function detailPage(b, base, robots) {
 <section class="section"><div class="wrap"><div class="editorial-heading"><h2>${escape(b.title)}</h2><p>${escape(b.text)}</p></div><div class="certification-detail-grid"><div>${lineup(b)}<p class="certification-models-note">${escape(b.models_text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div></div>${actions(b,true)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></section>
 <section class="section page-band"><div class="wrap"><div class="editorial-heading"><h2>Como funciona.</h2><p>Da consulta do veículo ao orçamento, a equipe Hi‑Tech orienta cada etapa.</p></div><ol class="editorial-steps"><li><h3>Consulte seu veículo.</h3><p>${escape(b.models_text)}</p></li><li><h3>Conheça as condições.</h3><p>${escape(b.conditions)}</p></li><li><h3>Solicite seu orçamento.</h3><p>Fale com a Hi‑Tech para consultar a configuração, os materiais e o prazo do projeto para o seu ${escape(b.name)}.</p></li></ol></div></section>
 <section class="section"><div class="wrap"><div class="editorial-heading"><h2>Perguntas sobre <span class="light">${escape(b.name)}.</span></h2></div><div class="faq-list">${b.faqs.map(f=>`<article class="answer"><h3>${escape(f.question)}</h3><p>${escape(f.answer)}</p></article>`).join('')}</div><a class="tlink" href="homologacoes.html">Todas as certificações ${arrow}</a></div></section>
-</main><div id="site-footer"></div><script src="assets/app.js?v=ritmo-texto-20261222"></script><script src="assets/institucional.js?v=v2-20261218-gabriel"></script></body></html>\n`;
+</main><div id="site-footer"></div><script src="assets/app.js?v=ritmo-texto-20261222"></script><script src="assets/institucional.js?v=v2-20261218-gabriel"></script><script src="assets/brand-gallery.js?v=20261222"></script></body></html>\n`;
 }
 function build() {
   const data = JSON.parse(fs.readFileSync(path.join(root,'content/certificacoes.json'),'utf8'));
