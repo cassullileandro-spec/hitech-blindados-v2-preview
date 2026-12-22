@@ -49,19 +49,21 @@
 .homolog-program-conditions {
   grid-column: 1 / -1;
   display: grid;
-  gap: 6px;
-  padding: 14px 16px;
+  gap: 10px;
+  padding: 12px 16px;
   border-left: 2px solid var(--accent);
   min-width: 0;
 }
 .homolog-program .homolog-program-conditions p {
   margin: 0;
-  text-wrap: pretty;
+  max-width: 84ch;
+  line-height: 1.5;
+  text-box: normal;
+  text-wrap: balance;
 }
 .homolog-program .homolog-program-conditions .homolog-certificate {
   color: var(--txt);
   font-weight: 500;
-  text-wrap: balance;
 }
 @media (min-width: 1201px) and (max-width: 1280px) {
   .homolog-body { row-gap: 12px; }
@@ -78,6 +80,7 @@
 @media (max-width: 900px) {
   .homolog-program .homolog-benefits ul { grid-template-columns: 1fr; gap: 10px; }
   .homolog-program .homolog-benefits li { min-height: 0; padding: 14px 16px; }
+  .homolog-program-conditions { padding-inline: 12px 0; }
 }
 .homolog-label { font: var(--typography-eyebrow); letter-spacing: var(--typography-eyebrow-ls); display: block; text-transform: uppercase; color: var(--txt-2); margin-bottom: 16px; }
 .homolog-body h3, .homolog-credentials h3 { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); margin: 0 0 24px; }
