@@ -46,10 +46,10 @@
       "page_title": "Blindagem homologada Jeep | Hi-Tech Blindagens",
       "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028.",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/jeep.webp",
-        "alt": "Linha Jeep com Avenger, Renegade, Compass, Commander, Wrangler e Gladiator, em uma composição com imagens oficiais.",
+        "image": "assets/media/editorial-20261222/jeep.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha Jeep.",
         "source": "https://www.jeep.com.br/",
-        "type": "composição com fotografias oficiais"
+        "type": "composição editorial ilustrativa"
       }
     },
     {
@@ -64,7 +64,7 @@
         "Uma das marcas que mais crescem no Brasil, entre as líderes em vendas ao consumidor final.",
         "Rede de concessionárias em todo o país."
       ],
-      "logo": "<svg class=\"hh-logo\" viewBox=\"0 0 2048 786\" width=\"2048\" height=\"786\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/filtros/chery.svg\" width=\"2048\" height=\"786\"></image></svg>",
+      "logo": "<img class=\"hh-logo hh-logo--complete\" src=\"assets/logos/caoa-chery-completo.png\" alt=\"\" width=\"556\" height=\"244\">",
       "models": [
         {
           "name": "Tiggo 7 Pro",
@@ -136,10 +136,10 @@
       ],
       "page_title": "Blindagem certificada GWM | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/gwm.webp",
-        "alt": "Linha GWM com modelos Haval H6, H6 GT, H7, H9, Tank 300, Tank 400, ORA 5, Poer P30 e Wey 07, em uma composição de imagens oficiais.",
+        "image": "assets/media/editorial-20261222/gwm.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha GWM.",
         "source": "https://www.gwmmotors.com.br/pt",
-        "type": "composição com imagens oficiais"
+        "type": "composição editorial ilustrativa"
       }
     },
     {
@@ -175,10 +175,10 @@
       ],
       "page_title": "Blindagem certificada GAC | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/gac.webp",
-        "alt": "Linha GAC Brasil com GS3, GS4 Hybrid, GS9, AION UT, AION V, AION ES, AION Y e HYPTEC HT.",
+        "image": "assets/media/editorial-20261222/gac.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha GAC.",
         "source": "https://www.gacgroup.com/pt-br",
-        "type": "composição com imagens oficiais"
+        "type": "composição editorial ilustrativa"
       }
     },
     {
@@ -236,10 +236,10 @@
       "page_title": "Blindagem homologada RAM | Hi-Tech Blindagens",
       "certificate_text": "Certificado de Qualidade Stellantis – Nível 3, nº 0513, válido até abril de 2028.",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/ram.webp",
-        "alt": "Linha de picapes Ram com Rampage, 1500, 2500 e 3500, em uma composição de imagens oficiais.",
+        "image": "assets/media/editorial-20261222/ram.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha RAM.",
         "source": "https://www.ram.com.br/",
-        "type": "composição com imagens oficiais"
+        "type": "composição editorial ilustrativa"
       }
     },
     {
@@ -254,7 +254,7 @@
         "Uma das marcas que mais crescem no Brasil, com concessionárias que vendem três vezes a média do varejo.",
         "Rede de concessionárias em todo o país."
       ],
-      "logo": "<svg class=\"hh-logo\" viewBox=\"7 10 772 139\" width=\"772\" height=\"139\" aria-hidden=\"true\" focusable=\"false\"><image href=\"assets/logos/changan-horizontal.webp\" width=\"789\" height=\"154\"></image></svg>",
+      "logo": "<img class=\"hh-logo hh-logo--complete\" src=\"assets/logos/caoa-changan-completo.png\" alt=\"\" width=\"996\" height=\"135\">",
       "models": [],
       "program_url": null,
       "conditions": "Consulte os modelos, as versões elegíveis e as condições de garantia antes da contratação.",
@@ -275,10 +275,10 @@
       ],
       "page_title": "Blindagem CAOA Changan: parceria Hi-Tech | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/changan.webp",
-        "alt": "Linha divulgada pela CAOA Changan, incluindo UNI-T, CS55, CS75 e AVATR 11.",
+        "image": "assets/media/editorial-20261222/changan.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha CAOA Changan.",
         "source": "https://caoa.com.br/index.php/caoa-chagan",
-        "type": "composição com imagens oficiais"
+        "type": "composição editorial ilustrativa"
       }
     },
     {
@@ -314,10 +314,10 @@
       ],
       "page_title": "Blindagem Mitsubishi: parceira recomendada | Hi-Tech Blindagens",
       "home_lineup": {
-        "image": "assets/media/linhas-montadoras/mitsubishi.webp",
-        "alt": "Linha Mitsubishi com Triton, Outlander e Eclipse Cross em uma imagem de divulgação.",
+        "image": "assets/media/editorial-20261222/mitsubishi.webp",
+        "alt": "Composição editorial ilustrativa com veículos da linha Mitsubishi.",
         "source": "https://www.mitsubishimotors.com.br/imprensa/mitsubishi-motors-anuncia-nova-tabela-de-precos-com-reducoes-significativas-de-ate-r-55-mil-para-toda-a-sua-linha-de-vei",
-        "type": "imagem oficial"
+        "type": "composição editorial ilustrativa"
       }
     },
     {

@@ -107,3 +107,8 @@
 .homolog-actions .fine-print { margin-top: 16px; }
 
 .homolog-audit > .bureau-logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 24px; border-radius: 8px; background: #fff; }
+
+.homolog-brand-mark .hh-logo--complete { object-fit: contain; width: 150px; height: 48px; }
+.certification-detail .hh-lineup { margin: 0 0 16px; }
+.certification-detail .hh-lineup img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.certification-detail .hh-lineup figcaption { padding-top: 8px; color: var(--txt-2); font: var(--typography-body-sm); }

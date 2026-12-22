@@ -80,8 +80,8 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 
 
 
-.home .preloader { background: linear-gradient(rgba(238,241,244,.88),rgba(238,241,244,.88)), url('media/hero-poster.webp?v=4k-20261112') center / cover; }
-.home .hero-video { background-image: url('media/hero-poster.webp?v=4k-20261112'); }
+.home .preloader { background: linear-gradient(rgba(238,241,244,.88),rgba(238,241,244,.88)), url('media/editorial-20261222/hero.webp') center / cover; }
+.home .hero-video { background-image: url('media/editorial-20261222/hero.webp'); }
 /* Call 17/11: a abertura não ocupa a tela toda, para mostrar que há conteúdo abaixo. */
 .home .hero { min-height: max(520px, 86svh); }
 .home .hero > .video-toggle { left: calc(50% - 22px); }
@@ -199,3 +199,28 @@ html:has(#layout-grid-inspector) .home .reveal { opacity: 1; transform: none; tr
 .home .hh-logo-with-name { font: var(--typography-body-sm); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; text-transform: uppercase; }
 .home .hh-logo-with-name span { white-space: nowrap; overflow-wrap: normal; }
 .home .hh-logo-with-name img { width: 22px; height: 30px; filter: brightness(0) invert(1); }
+
+
+/* Fotografias editoriais e unidades da Hi-Tech */
+.home .hero-video .hero-banner { display: block; object-position: 62% center; }
+.home .hh-logo--complete { height: 42px; max-width: 126px; object-fit: contain; }
+.home .hh-lineup figcaption, .certification-detail .hh-lineup figcaption { padding: 8px 0; color: var(--txt-2); font: var(--typography-body-sm); }
+.home .home-factory { padding-bottom: var(--section-padding); }
+.home .home-factory-unit-grid { align-items: stretch; }
+.home .home-factory-unit-grid article { padding: 0; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.home .home-factory-unit-grid figure { margin: 0; position: relative; overflow: hidden; }
+.home .home-factory-unit-grid figure img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+.home .home-factory-unit-grid figcaption { position: absolute; inset: auto 0 0; padding: 12px 16px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: white; font: var(--typography-body-sm); }
+.home .home-unit-copy { padding: 24px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.home .home-unit-area { display: block; font: var(--typography-number); letter-spacing: var(--typography-number-ls); margin: 12px 0 16px; white-space: nowrap; font-size: clamp(40px,4.2vw,64px); line-height: 1; }
+.home .home-unit-copy .hh-label { margin-bottom: 0; }
+.home .home-unit-area > span { font-size: .4em; }
+.home .home-unit-copy .home-unit-status { margin-top: auto; padding-top: 20px; }
+@media (max-width: 760px) { .home .hero-video .hero-banner { object-position: 63% center; } .home .home-factory-unit-grid figure img { aspect-ratio: 4 / 3; } .home .hh-logo--complete { max-width: 96px; height: 36px; } }
+
+
+@media (max-width: 760px) {
+  .home .hero-video { background: #08090b; }
+  .home .hero-video .hero-banner { position: absolute; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 800 / 788; object-fit: contain; object-position: center top; mask-image: linear-gradient(#000 70%, transparent 100%); }
+  .home .hero-scrim { background: linear-gradient(180deg, rgba(8,9,11,.55), transparent 25%, rgba(8,9,11,.12) 45%, #08090b 68%); }
+}

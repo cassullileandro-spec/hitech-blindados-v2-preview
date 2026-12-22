@@ -23,21 +23,22 @@ function validate(data) {
   }
   assert(!ids.has('leapmotor') && !ids.has('geely'), 'Programas pendentes não podem entrar no site');
 }
-function actions(b, detail = true) {
+function actions(b, onDetailPage = false) {
   const program = b.program_url
-    ? `<a class="tlink" href="${escape(b.program_url)}" target="_blank" rel="noopener">Ver programa no site da ${escape(b.name)} ${arrow}</a>`
-    : `<a class="tlink" href="blindagem.html">Conheça a blindagem Hi-Tech ${arrow}</a>`;
-  return `<div class="hh-actions"><a class="btn btn-primary" href="${escape(budgetURL(b))}">Solicitar orçamento ${arrow}</a>${program}${detail ? `<a class="tlink" href="${brandURL(b)}">Saiba mais ${arrow}</a>` : ''}</div>`;
+    ? `<a class="tlink" href="${escape(b.program_url)}" target="_blank" rel="noopener" aria-label="Ver programa no site da ${escape(b.name)}">Ver programa ${arrow}</a>`
+    : `<a class="tlink" href="${onDetailPage ? 'homologacoes.html#' + b.id : brandURL(b)}">Ver programa ${arrow}</a>`;
+  return `<div class="hh-actions"><a class="btn btn-primary" href="${escape(budgetURL(b))}">Solicitar orçamento ${arrow}</a>${program}</div>`;
+}
+function lineup(b) {
+  const caption = b.home_lineup.type === 'composição editorial ilustrativa'
+    ? '<figcaption>Imagem ilustrativa da linha.</figcaption>' : '';
+  return `<figure class="hh-lineup"><img src="${escape(b.home_lineup.image)}" alt="${escape(b.home_lineup.alt)}" width="1600" height="900" loading="lazy" decoding="async">${caption}</figure>`;
 }
 const benefits = b => `<ul class="hh-benefits">${b.benefits.map(t=>`<li>${escape(t)}</li>`).join('')}</ul>`;
-function models(b) {
-  if (!b.models.length) return '';
-  return `<ul class="hh-models" data-count="${b.models.length}">${b.models.map(m=>`<li><img src="${m.image}" alt="${escape(m.alt)}" width="720" height="480" loading="lazy" decoding="async"><span>${escape(m.name)}</span></li>`).join('')}</ul>`;
-}
 function homeSection(brands) {
   const tabs = brands.map((b,i)=>`<li role="presentation"><button class="hh-tab" type="button" role="tab" id="hh-tab-${b.id}" aria-controls="hh-${b.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-label="${escape(b.name)}">${b.logo}</button></li>`).join('\n');
   const panels = brands.map((b,i)=>`<div class="hh-panel" role="tabpanel" id="hh-${b.id}" aria-labelledby="hh-tab-${b.id}" tabindex="0"${i?' hidden':''}>
-<figure class="hh-lineup"><img src="${escape(b.home_lineup.image)}" alt="${escape(b.home_lineup.alt)}" width="1600" height="900" loading="lazy" decoding="async"></figure><div class="hh-copy"><span class="hh-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p>${benefits(b)}${actions(b)}</div>
+${lineup(b)}<div class="hh-copy"><span class="hh-label">${escape(b.label)}</span><h3>${escape(b.title)}</h3><p>${escape(b.text)}</p>${benefits(b)}${actions(b)}</div>
 </div>`).join('\n');
   return `<section class="section home-homologations" id="homologacoes-home" data-grid-section="Certificações" aria-labelledby="home-homologations-title"><div class="wrap">
 <div class="home-homologations-intro"><h2 id="home-homologations-title">Blindagem Hi-Tech certificada <span class="light">para o seu veículo.</span></h2><p>Conectados a mais de 15 montadoras por meio de parcerias, homologações e certificações, atendemos do cliente civil às forças policiais com o mesmo rigor.</p></div>
@@ -50,7 +51,7 @@ ${panels}
 }
 function programs(brands) {
   return `<section class="section homolog-programs" id="programas"><div class="wrap"><div class="editorial-heading"><h2>Montadoras.<br><span class="light">Certificações, homologações e parcerias.</span></h2><p>Cada programa tem critérios próprios. Conheça a relação da Hi-Tech com cada marca.</p></div><div class="homolog-list">
-${brands.map(b=>`<article class="homolog-program" id="${b.id}" aria-labelledby="program-${b.id}-title"><header class="homolog-program-heading"><span class="homolog-brand homolog-brand-mark">${b.logo}</span><span class="homolog-summary">${escape(b.name)}<span>${escape(b.label)}</span></span></header><div class="homolog-body"><div class="homolog-overview"><h3 id="program-${b.id}-title">${escape(b.title)}</h3><p>${escape(b.text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div><div class="homolog-actions">${actions(b,false)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></div></article>`).join('\n')}
+${brands.map(b=>`<article class="homolog-program" id="${b.id}" aria-labelledby="program-${b.id}-title"><header class="homolog-program-heading"><span class="homolog-brand homolog-brand-mark">${b.logo}</span><span class="homolog-summary">${escape(b.name)}<span>${escape(b.label)}</span></span></header><div class="homolog-body"><div class="homolog-overview"><h3 id="program-${b.id}-title">${escape(b.title)}</h3><p>${escape(b.text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div><div class="homolog-actions">${actions(b)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></div></article>`).join('\n')}
 </div></div></section>`;
 }
 function detailPage(b, base, robots) {
@@ -60,16 +61,16 @@ function detailPage(b, base, robots) {
   return `<!DOCTYPE html><html lang="pt-BR"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><base href="../../">
 <title>${escape(title)}</title><meta name="description" content="${escape(b.text)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(b.text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}assets/media/hitech/linha-montagem-1600.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(b.text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${b.home_lineup.image}">
 <script src="assets/theme.js?v=cards-frios-20261111-r10"></script><link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tipografia.css?v=v2-20261216"><link rel="stylesheet" href="assets/styles.css?v=v2-20261216"><link rel="stylesheet" href="assets/institucional.css?v=v2-20261218-gabriel"><link rel="stylesheet" href="assets/homologacoes.css?v=v2-20261218-gabriel">
+<link rel="stylesheet" href="assets/tipografia.css?v=v2-20261216"><link rel="stylesheet" href="assets/styles.css?v=v2-20261216"><link rel="stylesheet" href="assets/institucional.css?v=editorial-20261222"><link rel="stylesheet" href="assets/homologacoes.css?v=editorial-20261222">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 </head><body class="inner institutional institutional-page editorial-page certification-detail" data-page="homologacoes"><a href="${brandURL(b)}#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div><main id="conteudo">
-<header class="institutional-hero photo-hero"><img class="photo-hero-photo" src="assets/media/hitech/linha-montagem-1600.webp" alt="Linha de montagem da fábrica Hi-Tech" width="1600" height="900" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Início</a><span>/</span><a href="homologacoes.html">Certificações</a><span>/</span><span>${escape(b.name)}</span></div><h1>Blindagem ${escape(b.name)}.<br><span class="light">${escape(b.label)}.</span></h1><p class="page-intro">${escape(b.title)}</p></div></header>
-<section class="section"><div class="wrap"><div class="editorial-heading"><h2>${escape(b.title)}</h2><p>${escape(b.text)}</p></div><div class="certification-detail-grid"><div>${models(b)}<p class="certification-models-note">${escape(b.models_text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div></div>${actions(b,false)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></section>
+<header class="institutional-hero photo-hero"><img class="photo-hero-photo" src="assets/media/editorial-20261222/road.webp" alt="" width="1600" height="900" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Início</a><span>/</span><a href="homologacoes.html">Certificações</a><span>/</span><span>${escape(b.name)}</span></div><h1>Blindagem ${escape(b.name)}.<br><span class="light">${escape(b.label)}.</span></h1><p class="page-intro">${escape(b.title)}</p></div></header>
+<section class="section"><div class="wrap"><div class="editorial-heading"><h2>${escape(b.title)}</h2><p>${escape(b.text)}</p></div><div class="certification-detail-grid"><div>${lineup(b)}<p class="certification-models-note">${escape(b.models_text)}</p></div><div class="homolog-benefits"><span class="homolog-label">Benefícios</span>${benefits(b)}</div></div>${actions(b,true)}${b.certificate_text ? `<p class="fine-print">${escape(b.certificate_text)}</p>` : ''}<p class="fine-print">${escape(b.conditions)}</p></div></section>
 <section class="section page-band"><div class="wrap"><div class="editorial-heading"><h2>Como funciona.</h2><p>Da consulta do veículo ao orçamento, a equipe Hi-Tech orienta cada etapa.</p></div><ol class="editorial-steps"><li><h3>Consulte seu veículo.</h3><p>${escape(b.models_text)}</p></li><li><h3>Conheça as condições.</h3><p>${escape(b.conditions)}</p></li><li><h3>Solicite seu orçamento.</h3><p>Fale com a Hi-Tech para consultar a configuração, os materiais e o prazo do projeto para o seu ${escape(b.name)}.</p></li></ol></div></section>
 <section class="section"><div class="wrap"><div class="editorial-heading"><h2>Perguntas sobre <span class="light">${escape(b.name)}.</span></h2></div><div class="faq-list">${b.faqs.map(f=>`<article class="answer"><h3>${escape(f.question)}</h3><p>${escape(f.answer)}</p></article>`).join('')}</div><a class="tlink" href="homologacoes.html">Todas as certificações ${arrow}</a></div></section>
-</main><div id="site-footer"></div><script src="assets/app.js?v=v2-20261218-gabriel"></script><script src="assets/institucional.js?v=v2-20261218-gabriel"></script></body></html>\n`;
+</main><div id="site-footer"></div><script src="assets/app.js?v=editorial-20261222"></script><script src="assets/institucional.js?v=v2-20261218-gabriel"></script></body></html>\n`;
 }
 function build() {
   const data = JSON.parse(fs.readFileSync(path.join(root,'content/certificacoes.json'),'utf8'));

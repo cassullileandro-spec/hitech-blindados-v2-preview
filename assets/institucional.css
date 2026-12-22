@@ -16,7 +16,7 @@ input, select, textarea { font-family: inherit; }
 .home .hero-foot .wrap { padding-right: calc(var(--gut) + 65px); }
 .home .hero-meta .m span { color: #c6c9cd; letter-spacing: .04em; text-transform: none; }
 .home .hero-meta .m b { font-weight: 400; }
-.hero-video { background: url('media/hero-poster.webp') center / cover; }
+.hero-video { background: url('media/editorial-20261222/hero.webp') center / cover; }
 .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .5s; }
 .hero-video.playing video { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {

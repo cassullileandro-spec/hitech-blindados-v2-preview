@@ -39,3 +39,7 @@
   .protection-details article { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .protection-details article + article { margin-top: 32px; padding-top: 32px; }
 }
+
+.protection-details--text { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.protection-details--text article, .protection-details--text article + article { display: block; margin: 0; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--r); }
+@media (max-width: 760px) { .protection-details--text { grid-template-columns: 1fr; } }

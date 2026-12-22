@@ -1,11 +1,11 @@
 /* Galerias completas dos anúncios públicos, conferidas em 11/11/2026. */
 const GALERIAS = {
   "caoa-chery-tiggo-7-pro": [
+    "assets/media/estoque/caoa-chery-tiggo-7-pro/05.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/01.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/02.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/03.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/04.webp",
-    "assets/media/estoque/caoa-chery-tiggo-7-pro/05.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/06.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/07.webp",
     "assets/media/estoque/caoa-chery-tiggo-7-pro/08.webp",
@@ -14,9 +14,9 @@ const GALERIAS = {
     "assets/media/estoque/caoa-chery-tiggo-7-pro/11.webp"
   ],
   "toyota-hilux-sw4": [
+    "assets/media/estoque/toyota-hilux-sw4/03.webp",
     "assets/media/estoque/toyota-hilux-sw4/01.webp",
     "assets/media/estoque/toyota-hilux-sw4/02.webp",
-    "assets/media/estoque/toyota-hilux-sw4/03.webp",
     "assets/media/estoque/toyota-hilux-sw4/04.webp",
     "assets/media/estoque/toyota-hilux-sw4/05.webp",
     "assets/media/estoque/toyota-hilux-sw4/06.webp",
@@ -30,9 +30,9 @@ const GALERIAS = {
     "assets/media/estoque/toyota-hilux-sw4/14.webp"
   ],
   "honda-hr-v-touring": [
+    "assets/media/estoque/honda-hr-v-touring/03.webp",
     "assets/media/estoque/honda-hr-v-touring/01.webp",
     "assets/media/estoque/honda-hr-v-touring/02.webp",
-    "assets/media/estoque/honda-hr-v-touring/03.webp",
     "assets/media/estoque/honda-hr-v-touring/04.webp",
     "assets/media/estoque/honda-hr-v-touring/05.webp",
     "assets/media/estoque/honda-hr-v-touring/06.webp",
@@ -42,8 +42,8 @@ const GALERIAS = {
     "assets/media/estoque/honda-hr-v-touring/10.webp"
   ],
   "audi-q5-prestige": [
-    "assets/media/estoque/audi-q5-prestige/01.webp",
     "assets/media/estoque/audi-q5-prestige/02.webp",
+    "assets/media/estoque/audi-q5-prestige/01.webp",
     "assets/media/estoque/audi-q5-prestige/03.webp",
     "assets/media/estoque/audi-q5-prestige/04.webp",
     "assets/media/estoque/audi-q5-prestige/05.webp",
@@ -65,8 +65,8 @@ const GALERIAS = {
     "assets/media/estoque/jeep-compass-hurricane-blackhawk/01.webp"
   ],
   "audi-q3-preformance-black": [
-    "assets/media/estoque/audi-q3-preformance-black/01.webp",
     "assets/media/estoque/audi-q3-preformance-black/02.webp",
+    "assets/media/estoque/audi-q3-preformance-black/01.webp",
     "assets/media/estoque/audi-q3-preformance-black/03.webp",
     "assets/media/estoque/audi-q3-preformance-black/04.webp",
     "assets/media/estoque/audi-q3-preformance-black/05.webp",
@@ -93,9 +93,9 @@ const GALERIAS = {
     "assets/media/estoque/audi-q3-preformance-black/26.webp"
   ],
   "audi-q3-sportback-performance-quattro": [
+    "assets/media/estoque/audi-q3-sportback-performance-quattro/03.webp",
     "assets/media/estoque/audi-q3-sportback-performance-quattro/01.webp",
     "assets/media/estoque/audi-q3-sportback-performance-quattro/02.webp",
-    "assets/media/estoque/audi-q3-sportback-performance-quattro/03.webp",
     "assets/media/estoque/audi-q3-sportback-performance-quattro/04.webp",
     "assets/media/estoque/audi-q3-sportback-performance-quattro/05.webp",
     "assets/media/estoque/audi-q3-sportback-performance-quattro/06.webp",
@@ -108,8 +108,8 @@ const GALERIAS = {
     "assets/media/estoque/audi-q3-sportback-performance-quattro/13.webp"
   ],
   "land-rover-discovery-sport-p250": [
-    "assets/media/estoque/land-rover-discovery-sport-p250/01.webp",
     "assets/media/estoque/land-rover-discovery-sport-p250/02.webp",
+    "assets/media/estoque/land-rover-discovery-sport-p250/01.webp",
     "assets/media/estoque/land-rover-discovery-sport-p250/03.webp",
     "assets/media/estoque/land-rover-discovery-sport-p250/04.webp",
     "assets/media/estoque/land-rover-discovery-sport-p250/05.webp",
@@ -127,11 +127,11 @@ const GALERIAS = {
     "assets/media/estoque/denza-b5-gs-2/01.webp"
   ],
   "denza-b5-gs": [
+    "assets/media/estoque/denza-b5-gs/05.webp",
     "assets/media/estoque/denza-b5-gs/01.webp",
     "assets/media/estoque/denza-b5-gs/02.webp",
     "assets/media/estoque/denza-b5-gs/03.webp",
     "assets/media/estoque/denza-b5-gs/04.webp",
-    "assets/media/estoque/denza-b5-gs/05.webp",
     "assets/media/estoque/denza-b5-gs/06.webp",
     "assets/media/estoque/denza-b5-gs/07.webp",
     "assets/media/estoque/denza-b5-gs/08.webp",
@@ -142,11 +142,11 @@ const GALERIAS = {
     "assets/media/estoque/denza-b5-gs/13.webp"
   ],
   "bmw-x3-x-drive": [
+    "assets/media/estoque/bmw-x3-x-drive/05.webp",
     "assets/media/estoque/bmw-x3-x-drive/01.webp",
     "assets/media/estoque/bmw-x3-x-drive/02.webp",
     "assets/media/estoque/bmw-x3-x-drive/03.webp",
     "assets/media/estoque/bmw-x3-x-drive/04.webp",
-    "assets/media/estoque/bmw-x3-x-drive/05.webp",
     "assets/media/estoque/bmw-x3-x-drive/06.webp",
     "assets/media/estoque/bmw-x3-x-drive/07.webp",
     "assets/media/estoque/bmw-x3-x-drive/08.webp",
@@ -195,9 +195,9 @@ const GALERIAS = {
     "assets/media/estoque/volkswagen-kombi-1-5-luxo/04.webp"
   ],
   "audi-q5-sportback": [
+    "assets/media/estoque/audi-q5-sportback/03.webp",
     "assets/media/estoque/audi-q5-sportback/01.webp",
     "assets/media/estoque/audi-q5-sportback/02.webp",
-    "assets/media/estoque/audi-q5-sportback/03.webp",
     "assets/media/estoque/audi-q5-sportback/04.webp",
     "assets/media/estoque/audi-q5-sportback/05.webp",
     "assets/media/estoque/audi-q5-sportback/06.webp",
@@ -213,9 +213,9 @@ const GALERIAS = {
     "assets/media/estoque/audi-q5-sportback/16.webp"
   ],
   "omoda-5-prestige": [
+    "assets/media/estoque/omoda-5-prestige/03.webp",
     "assets/media/estoque/omoda-5-prestige/01.webp",
     "assets/media/estoque/omoda-5-prestige/02.webp",
-    "assets/media/estoque/omoda-5-prestige/03.webp",
     "assets/media/estoque/omoda-5-prestige/04.webp",
     "assets/media/estoque/omoda-5-prestige/05.webp",
     "assets/media/estoque/omoda-5-prestige/06.webp",
@@ -230,9 +230,9 @@ const GALERIAS = {
     "assets/media/estoque/omoda-5-prestige/15.webp"
   ],
   "byd-song-plus-4": [
+    "assets/media/estoque/byd-song-plus-4/03.webp",
     "assets/media/estoque/byd-song-plus-4/01.webp",
     "assets/media/estoque/byd-song-plus-4/02.webp",
-    "assets/media/estoque/byd-song-plus-4/03.webp",
     "assets/media/estoque/byd-song-plus-4/04.webp",
     "assets/media/estoque/byd-song-plus-4/05.webp",
     "assets/media/estoque/byd-song-plus-4/06.webp",
@@ -276,9 +276,9 @@ const GALERIAS = {
     "assets/media/estoque/byd-song-plus-2/01.webp"
   ],
   "gwm-haval-h6-2": [
+    "assets/media/estoque/gwm-haval-h6-2/03.webp",
     "assets/media/estoque/gwm-haval-h6-2/01.webp",
     "assets/media/estoque/gwm-haval-h6-2/02.webp",
-    "assets/media/estoque/gwm-haval-h6-2/03.webp",
     "assets/media/estoque/gwm-haval-h6-2/04.webp",
     "assets/media/estoque/gwm-haval-h6-2/05.webp",
     "assets/media/estoque/gwm-haval-h6-2/06.webp",
@@ -291,11 +291,11 @@ const GALERIAS = {
     "assets/media/estoque/gwm-haval-h6-2/13.webp"
   ],
   "gwm-haval-h6": [
+    "assets/media/estoque/gwm-haval-h6/05.webp",
     "assets/media/estoque/gwm-haval-h6/01.webp",
     "assets/media/estoque/gwm-haval-h6/02.webp",
     "assets/media/estoque/gwm-haval-h6/03.webp",
     "assets/media/estoque/gwm-haval-h6/04.webp",
-    "assets/media/estoque/gwm-haval-h6/05.webp",
     "assets/media/estoque/gwm-haval-h6/06.webp",
     "assets/media/estoque/gwm-haval-h6/07.webp",
     "assets/media/estoque/gwm-haval-h6/08.webp",
@@ -306,9 +306,9 @@ const GALERIAS = {
     "assets/media/estoque/gwm-haval-h6/13.webp"
   ],
   "jeep-renegade-2": [
+    "assets/media/estoque/jeep-renegade-2/03.webp",
     "assets/media/estoque/jeep-renegade-2/01.webp",
     "assets/media/estoque/jeep-renegade-2/02.webp",
-    "assets/media/estoque/jeep-renegade-2/03.webp",
     "assets/media/estoque/jeep-renegade-2/04.webp",
     "assets/media/estoque/jeep-renegade-2/05.webp",
     "assets/media/estoque/jeep-renegade-2/06.webp",
@@ -331,9 +331,9 @@ const GALERIAS = {
     "assets/media/estoque/ford-ranger-2/09.webp"
   ],
   "jeep-renegade": [
+    "assets/media/estoque/jeep-renegade/03.webp",
     "assets/media/estoque/jeep-renegade/01.webp",
     "assets/media/estoque/jeep-renegade/02.webp",
-    "assets/media/estoque/jeep-renegade/03.webp",
     "assets/media/estoque/jeep-renegade/04.webp",
     "assets/media/estoque/jeep-renegade/05.webp",
     "assets/media/estoque/jeep-renegade/06.webp",
@@ -346,8 +346,8 @@ const GALERIAS = {
     "assets/media/estoque/jeep-renegade/13.webp"
   ],
   "jeep-commander": [
-    "assets/media/estoque/jeep-commander/01.webp",
     "assets/media/estoque/jeep-commander/02.webp",
+    "assets/media/estoque/jeep-commander/01.webp",
     "assets/media/estoque/jeep-commander/03.webp",
     "assets/media/estoque/jeep-commander/04.webp",
     "assets/media/estoque/jeep-commander/05.webp",
@@ -363,10 +363,10 @@ const GALERIAS = {
     "assets/media/estoque/volkswagen-tiguan-r-line/01.webp"
   ],
   "ford-ranger": [
+    "assets/media/estoque/ford-ranger/04.webp",
     "assets/media/estoque/ford-ranger/01.webp",
     "assets/media/estoque/ford-ranger/02.webp",
     "assets/media/estoque/ford-ranger/03.webp",
-    "assets/media/estoque/ford-ranger/04.webp",
     "assets/media/estoque/ford-ranger/05.webp",
     "assets/media/estoque/ford-ranger/06.webp",
     "assets/media/estoque/ford-ranger/07.webp",
@@ -378,10 +378,10 @@ const GALERIAS = {
     "assets/media/estoque/ford-ranger/13.webp"
   ],
   "jeep-compass": [
+    "assets/media/estoque/jeep-compass/04.webp",
     "assets/media/estoque/jeep-compass/01.webp",
     "assets/media/estoque/jeep-compass/02.webp",
     "assets/media/estoque/jeep-compass/03.webp",
-    "assets/media/estoque/jeep-compass/04.webp",
     "assets/media/estoque/jeep-compass/05.webp",
     "assets/media/estoque/jeep-compass/06.webp",
     "assets/media/estoque/jeep-compass/07.webp",
@@ -398,9 +398,9 @@ const GALERIAS = {
     "assets/media/estoque/jeep-compass/18.webp"
   ],
   "mercedes-e300": [
+    "assets/media/estoque/mercedes-e300/03.webp",
     "assets/media/estoque/mercedes-e300/01.webp",
     "assets/media/estoque/mercedes-e300/02.webp",
-    "assets/media/estoque/mercedes-e300/03.webp",
     "assets/media/estoque/mercedes-e300/04.webp",
     "assets/media/estoque/mercedes-e300/05.webp",
     "assets/media/estoque/mercedes-e300/06.webp",
@@ -415,10 +415,10 @@ const GALERIAS = {
     "assets/media/estoque/mercedes-e300/15.webp"
   ],
   "corolla-cross-xre": [
+    "assets/media/estoque/corolla-cross-xre/04.webp",
     "assets/media/estoque/corolla-cross-xre/01.webp",
     "assets/media/estoque/corolla-cross-xre/02.webp",
     "assets/media/estoque/corolla-cross-xre/03.webp",
-    "assets/media/estoque/corolla-cross-xre/04.webp",
     "assets/media/estoque/corolla-cross-xre/05.webp",
     "assets/media/estoque/corolla-cross-xre/06.webp",
     "assets/media/estoque/corolla-cross-xre/07.webp",
@@ -438,9 +438,9 @@ const GALERIAS = {
     "assets/media/estoque/vw-tera-high-2/01.webp"
   ],
   "honda-hrv-touring": [
+    "assets/media/estoque/honda-hrv-touring/03.webp",
     "assets/media/estoque/honda-hrv-touring/01.webp",
     "assets/media/estoque/honda-hrv-touring/02.webp",
-    "assets/media/estoque/honda-hrv-touring/03.webp",
     "assets/media/estoque/honda-hrv-touring/04.webp",
     "assets/media/estoque/honda-hrv-touring/05.webp",
     "assets/media/estoque/honda-hrv-touring/06.webp",
@@ -462,10 +462,10 @@ const GALERIAS = {
     "assets/media/estoque/honda-hrv-touring/22.webp"
   ],
   "honda-hr-v-touring-2": [
+    "assets/media/estoque/honda-hr-v-touring-2/04.webp",
     "assets/media/estoque/honda-hr-v-touring-2/01.webp",
     "assets/media/estoque/honda-hr-v-touring-2/02.webp",
     "assets/media/estoque/honda-hr-v-touring-2/03.webp",
-    "assets/media/estoque/honda-hr-v-touring-2/04.webp",
     "assets/media/estoque/honda-hr-v-touring-2/05.webp",
     "assets/media/estoque/honda-hr-v-touring-2/06.webp",
     "assets/media/estoque/honda-hr-v-touring-2/07.webp",
@@ -498,9 +498,9 @@ const GALERIAS = {
     "assets/media/estoque/vw-nivus-highline-3/12.webp"
   ],
   "corolla-cross-xrx-hibrido": [
+    "assets/media/estoque/corolla-cross-xrx-hibrido/03.webp",
     "assets/media/estoque/corolla-cross-xrx-hibrido/01.webp",
     "assets/media/estoque/corolla-cross-xrx-hibrido/02.webp",
-    "assets/media/estoque/corolla-cross-xrx-hibrido/03.webp",
     "assets/media/estoque/corolla-cross-xrx-hibrido/04.webp",
     "assets/media/estoque/corolla-cross-xrx-hibrido/05.webp",
     "assets/media/estoque/corolla-cross-xrx-hibrido/06.webp",
@@ -521,8 +521,8 @@ const GALERIAS = {
     "assets/media/estoque/corolla-cross-xrx-hibrido/21.webp"
   ],
   "jeep-renegade-altitude": [
-    "assets/media/estoque/jeep-renegade-altitude/01.webp",
     "assets/media/estoque/jeep-renegade-altitude/02.webp",
+    "assets/media/estoque/jeep-renegade-altitude/01.webp",
     "assets/media/estoque/jeep-renegade-altitude/03.webp",
     "assets/media/estoque/jeep-renegade-altitude/04.webp",
     "assets/media/estoque/jeep-renegade-altitude/05.webp",
@@ -538,10 +538,10 @@ const GALERIAS = {
     "assets/media/estoque/jeep-renegade-altitude/15.webp"
   ],
   "vw-tcross-highline": [
+    "assets/media/estoque/vw-tcross-highline/04.webp",
     "assets/media/estoque/vw-tcross-highline/01.webp",
     "assets/media/estoque/vw-tcross-highline/02.webp",
     "assets/media/estoque/vw-tcross-highline/03.webp",
-    "assets/media/estoque/vw-tcross-highline/04.webp",
     "assets/media/estoque/vw-tcross-highline/05.webp",
     "assets/media/estoque/vw-tcross-highline/06.webp",
     "assets/media/estoque/vw-tcross-highline/07.webp",
@@ -562,8 +562,8 @@ const GALERIAS = {
     "assets/media/estoque/vw-tcross-highline/22.webp"
   ],
   "vw-nivus-highline": [
-    "assets/media/estoque/vw-nivus-highline/01.webp",
     "assets/media/estoque/vw-nivus-highline/02.webp",
+    "assets/media/estoque/vw-nivus-highline/01.webp",
     "assets/media/estoque/vw-nivus-highline/03.webp",
     "assets/media/estoque/vw-nivus-highline/04.webp",
     "assets/media/estoque/vw-nivus-highline/05.webp",
@@ -589,11 +589,11 @@ const GALERIAS = {
     "assets/media/estoque/vw-nivus-highline/25.webp"
   ],
   "vw-tera-high": [
+    "assets/media/estoque/vw-tera-high/05.webp",
     "assets/media/estoque/vw-tera-high/01.webp",
     "assets/media/estoque/vw-tera-high/02.webp",
     "assets/media/estoque/vw-tera-high/03.webp",
     "assets/media/estoque/vw-tera-high/04.webp",
-    "assets/media/estoque/vw-tera-high/05.webp",
     "assets/media/estoque/vw-tera-high/06.webp",
     "assets/media/estoque/vw-tera-high/07.webp",
     "assets/media/estoque/vw-tera-high/08.webp",
@@ -612,10 +612,10 @@ const GALERIAS = {
     "assets/media/estoque/vw-tera-high/21.webp"
   ],
   "corolla-cros-xre": [
+    "assets/media/estoque/corolla-cros-xre/04.webp",
     "assets/media/estoque/corolla-cros-xre/01.webp",
     "assets/media/estoque/corolla-cros-xre/02.webp",
     "assets/media/estoque/corolla-cros-xre/03.webp",
-    "assets/media/estoque/corolla-cros-xre/04.webp",
     "assets/media/estoque/corolla-cros-xre/05.webp",
     "assets/media/estoque/corolla-cros-xre/06.webp",
     "assets/media/estoque/corolla-cros-xre/07.webp",
@@ -637,9 +637,9 @@ const GALERIAS = {
     "assets/media/estoque/corolla-cros-xre/23.webp"
   ],
   "corolla-xei-2-0-2": [
+    "assets/media/estoque/corolla-xei-2-0-2/03.webp",
     "assets/media/estoque/corolla-xei-2-0-2/01.webp",
     "assets/media/estoque/corolla-xei-2-0-2/02.webp",
-    "assets/media/estoque/corolla-xei-2-0-2/03.webp",
     "assets/media/estoque/corolla-xei-2-0-2/04.webp",
     "assets/media/estoque/corolla-xei-2-0-2/05.webp",
     "assets/media/estoque/corolla-xei-2-0-2/06.webp",
@@ -663,11 +663,11 @@ const GALERIAS = {
     "assets/media/estoque/corolla-xei-2-0-2/24.webp"
   ],
   "cayenne-coupe-hibrid": [
+    "assets/media/estoque/cayenne-coupe-hibrid/05.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/01.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/02.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/03.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/04.webp",
-    "assets/media/estoque/cayenne-coupe-hibrid/05.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/06.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/07.webp",
     "assets/media/estoque/cayenne-coupe-hibrid/08.webp",
@@ -689,9 +689,9 @@ const GALERIAS = {
     "assets/media/estoque/cayenne-coupe-hibrid/24.webp"
   ],
   "bmw-x6": [
+    "assets/media/estoque/bmw-x6/03.webp",
     "assets/media/estoque/bmw-x6/01.webp",
     "assets/media/estoque/bmw-x6/02.webp",
-    "assets/media/estoque/bmw-x6/03.webp",
     "assets/media/estoque/bmw-x6/04.webp",
     "assets/media/estoque/bmw-x6/05.webp",
     "assets/media/estoque/bmw-x6/06.webp",
@@ -712,10 +712,10 @@ const GALERIAS = {
     "assets/media/estoque/bmw-x6/21.webp"
   ],
   "corolla-cross-xre-2": [
+    "assets/media/estoque/corolla-cross-xre-2/04.webp",
     "assets/media/estoque/corolla-cross-xre-2/01.webp",
     "assets/media/estoque/corolla-cross-xre-2/02.webp",
     "assets/media/estoque/corolla-cross-xre-2/03.webp",
-    "assets/media/estoque/corolla-cross-xre-2/04.webp",
     "assets/media/estoque/corolla-cross-xre-2/05.webp",
     "assets/media/estoque/corolla-cross-xre-2/06.webp",
     "assets/media/estoque/corolla-cross-xre-2/07.webp",
@@ -734,10 +734,10 @@ const GALERIAS = {
     "assets/media/estoque/corolla-cross-xre-2/20.webp"
   ],
   "corolla-cross-xre-novo": [
+    "assets/media/estoque/corolla-cross-xre-novo/04.webp",
     "assets/media/estoque/corolla-cross-xre-novo/01.webp",
     "assets/media/estoque/corolla-cross-xre-novo/02.webp",
     "assets/media/estoque/corolla-cross-xre-novo/03.webp",
-    "assets/media/estoque/corolla-cross-xre-novo/04.webp",
     "assets/media/estoque/corolla-cross-xre-novo/05.webp",
     "assets/media/estoque/corolla-cross-xre-novo/06.webp",
     "assets/media/estoque/corolla-cross-xre-novo/07.webp",

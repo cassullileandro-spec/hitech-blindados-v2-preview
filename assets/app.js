@@ -104,7 +104,7 @@ function renderChrome(active) {
     <nav class="nav" aria-label="Navegação principal">
       ${SITE_PAGES.map(([key, href, label]) => `<a href="${href}"${current === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <a href="contato.html#inquiry-form" class="btn btn-quote"><span>Faça seu orçamento</span></a>
+    <a href="contato.html#inquiry-form" class="btn btn-quote"><span>Solicitar orçamento</span></a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">${I.menu}</button>
   </div></header>`;
 
@@ -217,7 +217,7 @@ ${isHome ? '' : `      <div class="footer-intro">
     ${SITE_PAGES.map(([key, href, label]) => `<a class="mm-link" href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     <div class="mm-foot">
       <div class="mm-phone">Showroom Hi-Tech · (11) 97554-8105</div>
-      <a href="contato.html#inquiry-form" class="btn btn-quote btn-lg btn-block"><span>Faça seu orçamento</span></a>
+      <a href="contato.html#inquiry-form" class="btn btn-quote btn-lg btn-block"><span>Solicitar orçamento</span></a>
     </div>`;
   document.body.appendChild(menu);
   const tog = document.querySelector('.menu-toggle');

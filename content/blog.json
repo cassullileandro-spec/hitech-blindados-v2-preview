@@ -7,7 +7,7 @@
       "name": "Blindagem",
       "description": "Entenda as etapas do projeto e organize as perguntas para conversar com a equipe.",
       "hero": {
-        "image": "assets/media/hitech/tecnico-porta.webp",
+        "image": "assets/media/editorial-20261222/cabin.webp",
         "width": 3200,
         "height": 2133,
         "position": "25% 55%"
@@ -18,7 +18,7 @@
       "name": "Cuidados e revisão",
       "description": "Informações para preparar o atendimento e acompanhar o seu blindado ao longo do uso.",
       "hero": {
-        "image": "assets/media/manutencao/bmw-revisao.webp",
+        "image": "assets/media/editorial-20261222/urban.webp",
         "width": 1774,
         "height": 887,
         "position": "68% 55%"
@@ -29,7 +29,7 @@
       "name": "Homologações",
       "description": "O que conferir sobre modelos, materiais e condições antes de definir seu projeto.",
       "hero": {
-        "image": "assets/media/empresa-qualidade.webp",
+        "image": "assets/media/editorial-20261222/exterior.webp",
         "width": 3200,
         "height": 2400,
         "position": "22% 55%"
@@ -57,8 +57,8 @@
       "author": "Equipe Hi-Tech",
       "status": "published",
       "featured": true,
-      "image": "assets/media/processo/planejar-editorial.webp",
-      "imageAlt": "Imagem ilustrativa de planejamento de um projeto automotivo",
+      "image": "assets/media/editorial-20261222/urban.webp",
+      "imageAlt": "Fotografia editorial ilustrativa de veículos em uma arquitetura contemporânea",
       "intro": "A primeira conversa é o momento de apresentar o veículo, explicar o que você procura e entender as etapas do atendimento. Reunir algumas informações ajuda a transformar dúvidas em um planejamento claro.",
       "sections": [
         {
@@ -101,8 +101,8 @@
       "date": "2026-11-13",
       "author": "Equipe Hi-Tech",
       "status": "published",
-      "image": "assets/media/manutencao/bmw-revisao.webp",
-      "imageAlt": "Imagem ilustrativa de um veículo em revisão na oficina",
+      "image": "assets/media/editorial-20261222/urban.webp",
+      "imageAlt": "Fotografia editorial ilustrativa de veículos em uma arquitetura contemporânea",
       "intro": "A assistência começa antes da visita à oficina: contar o que você percebeu e reunir o histórico do veículo ajuda a equipe a compreender a necessidade do atendimento.",
       "sections": [
         {
@@ -136,7 +136,7 @@
         "label": "Conhecer a assistência",
         "href": "assistencia.html"
       },
-      "thumbnail": "assets/media/manutencao/bmw-revisao-800.webp"
+      "thumbnail": "assets/media/editorial-20261222/urban-800.webp"
     },
     {
       "slug": "homologacao-o-que-confirmar-no-seu-veiculo",
@@ -146,8 +146,8 @@
       "date": "2026-11-13",
       "author": "Equipe Hi-Tech",
       "status": "published",
-      "image": "assets/media/empresa-qualidade-1600.webp",
-      "imageAlt": "Veículo em avaliação na fábrica Hi-Tech",
+      "image": "assets/media/editorial-20261222/exterior.webp",
+      "imageAlt": "Fotografia editorial ilustrativa da dianteira e dos vidros de um SUV",
       "intro": "Ao conhecer uma opção de blindagem, vale olhar além do nome da marca. A conversa com a equipe deve considerar o veículo específico e as condições do projeto apresentado.",
       "sections": [
         {
@@ -181,7 +181,7 @@
         "label": "Consultar homologações",
         "href": "homologacoes.html"
       },
-      "thumbnail": "assets/media/empresa-qualidade-800.webp"
+      "thumbnail": "assets/media/editorial-20261222/exterior-800.webp"
     },
     {
       "slug": "prepare-sua-visita-ao-showroom",
@@ -231,9 +231,9 @@
       "date": "2026-11-26",
       "author": "Equipe Hi-Tech",
       "status": "published",
-      "image": "assets/media/insights/capa-teto-solar-1600.webp",
-      "thumbnail": "assets/media/insights/capa-teto-solar-800.webp",
-      "imageAlt": "Ilustração do teto solar panorâmico de vidro de um SUV escuro, visto de dentro do veículo",
+      "image": "assets/media/editorial-20261222/cabin.webp",
+      "thumbnail": "assets/media/editorial-20261222/cabin-800.webp",
+      "imageAlt": "Fotografia editorial ilustrativa de interior automotivo com teto panorâmico",
       "intro": "A configuração do teto solar faz parte da escolha do projeto de blindagem. A Hi-Tech apresenta duas soluções: uma opaca, com manta de aramida, e outra com vidro blindado. Elas preservam características diferentes do equipamento, por isso vale entender a escolha antes de contratar.",
       "sections": [
         {
@@ -281,9 +281,9 @@
       "date": "2026-11-26",
       "author": "Equipe Hi-Tech",
       "status": "published",
-      "image": "assets/media/insights/capa-materiais-1600.webp",
-      "thumbnail": "assets/media/insights/capa-materiais-800.webp",
-      "imageAlt": "Ilustração conceitual de três materiais de blindagem separados no ar: vidro, manta de aramida e placa de aço",
+      "image": "assets/media/editorial-20261222/road.webp",
+      "thumbnail": "assets/media/editorial-20261222/road-800.webp",
+      "imageAlt": "Fotografia editorial ilustrativa de SUV azul em estrada litorânea",
       "intro": "Aramida, aço, vidros balísticos e aplicações com polietileno fazem parte das opções apresentadas pela Hi-Tech. A composição é definida por projeto: conhecer um material ajuda na escolha, mas não substitui a avaliação do conjunto instalado no veículo.",
       "sections": [
         {
@@ -334,9 +334,9 @@
       "date": "2026-11-26",
       "author": "Equipe Hi-Tech",
       "status": "published",
-      "image": "assets/media/insights/capa-vidros-balisticos-1600.webp",
-      "thumbnail": "assets/media/insights/capa-vidros-balisticos-800.webp",
-      "imageAlt": "Ilustração conceitual de um vidro balístico visto de lado, com várias camadas sobrepostas",
+      "image": "assets/media/editorial-20261222/exterior.webp",
+      "thumbnail": "assets/media/editorial-20261222/exterior-800.webp",
+      "imageAlt": "Fotografia editorial ilustrativa da dianteira e dos vidros de um SUV",
       "intro": "Os vidros balísticos podem ter composições e condições de garantia diferentes. Para entender a opção do seu projeto, peça à equipe a identificação do produto e as condições que acompanham sua instalação e seu uso.",
       "sections": [
         {
