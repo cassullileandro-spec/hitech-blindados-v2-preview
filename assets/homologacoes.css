@@ -4,7 +4,12 @@
 .homolog-brand { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); }
 .homolog-summary { font: var(--typography-h5); letter-spacing: var(--typography-h5-ls); }
 .homolog-summary > span { font: var(--typography-body-sm); display: block; color: var(--txt-2); }
-.homolog-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; padding: 16px 32px 32px; }
+.homolog-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 32px 64px; padding: 16px 32px 32px; }
+.homolog-program .hh-lineup { margin: 0; min-width: 0; }
+.homolog-program .hh-lineup img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r); }
+.homolog-program .hh-lineup figcaption { padding-top: 8px; color: var(--txt-2); font: var(--typography-body-sm); }
+.homolog-program-copy { min-width: 0; display: grid; gap: 24px; }
+@media (max-width: 900px) { .homolog-body { grid-template-columns: minmax(0,1fr); gap: 24px; } }
 .homolog-label { font: var(--typography-eyebrow); letter-spacing: var(--typography-eyebrow-ls); display: block; text-transform: uppercase; color: var(--txt-2); margin-bottom: 16px; }
 .homolog-body h3, .homolog-credentials h3 { font: var(--typography-h3); letter-spacing: var(--typography-h3-ls); margin: 0 0 24px; }
 .homolog-body p, .homolog-credentials p, .homolog-consult p { font: var(--typography-body-md); letter-spacing: var(--typography-body-ls); color: var(--txt-2); }
