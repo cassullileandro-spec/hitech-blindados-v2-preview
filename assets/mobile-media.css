@@ -1,0 +1,255 @@
+/* No celular, as fotografias editoriais têm espaço próprio, sem o recorte
+   das aberturas e dos cards altos do desktop. */
+@media (max-width: 760px) {
+  header.institutional-hero.photo-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: var(--header-h) 0 40px;
+    gap: 24px;
+  }
+
+  .institutional-hero.photo-hero > .photo-hero-photo,
+  .photo-banner.photo-hero > .photo-hero-photo,
+  body[data-page="blindagem"] #cuidados.photo-banner > .photo-hero-photo {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+  }
+
+  header.institutional-hero.photo-hero::before,
+  header.institutional-hero.photo-hero::after,
+  .photo-banner.photo-hero::before,
+  .photo-banner.photo-hero::after {
+    display: none;
+  }
+
+  header.institutional-hero.photo-hero .breadcrumb {
+    margin-bottom: 20px;
+  }
+
+  .photo-banner.photo-hero,
+  body[data-page="blindagem"] #cuidados.photo-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0 0 40px;
+    gap: 24px;
+  }
+
+  /* O showroom usa uma imagem de fundo no desktop. No celular, a foto
+     aparece inteira antes do título, com a proporção original de 4:3. */
+  .stock-page .page-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: var(--header-h) 0 32px;
+    gap: 24px;
+    background: #08090b;
+  }
+
+  .stock-page .page-head::before {
+    content: '';
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    background: url('media/empresa-showroom-1600.webp') center / contain no-repeat;
+  }
+
+  /* Cards editoriais continuam com texto destacado em uma superfície escura. */
+  main .photo-card:has(> img) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    min-height: 0;
+    background: linear-gradient(135deg, #1e2328, #111518);
+  }
+
+  main .photo-card:has(> img)::before,
+  main .photo-card:has(> img)::after {
+    display: none;
+  }
+
+  main .photo-card > img {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  main .photo-card > .photo-card-copy {
+    width: 100%;
+    max-width: none;
+    padding: var(--card-padding);
+  }
+
+  main a.photo-card > b {
+    top: 16px;
+    right: 16px;
+  }
+
+  .editorial-split > figure > img,
+  .unit-card-media img {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* O carrossel mantém a altura entre uma foto horizontal e a fachada vertical. */
+  .company-structure .story-slide > img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    object-position: center;
+    background: var(--panel-bg);
+  }
+
+  .company-policy-card:has(> .company-policy-background) {
+    padding: 0 0 var(--card-padding);
+    min-height: 0;
+    gap: 0;
+  }
+
+  .company-policy-card > .company-policy-background {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: contain;
+    background: #101820;
+  }
+
+  .company-policy-card:has(> .company-policy-background)::before {
+    display: none;
+  }
+
+  .company-policy-card:has(> .company-policy-background) > :not(img) {
+    margin-inline: var(--card-padding);
+  }
+
+  .company-policy-card:has(> .company-policy-background) > .policy-card-heading {
+    margin-top: var(--card-padding);
+  }
+
+  .blog-feature-image img,
+  .blog-card:not(.home-stock-card) .blog-card-cover img,
+  .process-art .process-photo {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Capas e galeria do showroom exibem a foto inteira, inclusive fotos
+     verticais, quadradas e as que têm indicação de preparação. */
+  .car-media,
+  .home-stock-card .blog-card-cover {
+    background: #e5e7e9;
+  }
+
+  .car-card .car-media img,
+  .car-card:hover .car-media img,
+  .car-card:focus-within .car-media img,
+  .home-stock-card .blog-card-cover img {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+
+  .home-stock-card .blog-card-cover img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .vehicle-page .pg-main {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 8px;
+    aspect-ratio: auto;
+    background: var(--panel-bg);
+    padding: 0 0 8px;
+    align-items: center;
+  }
+
+  .vehicle-page .pg-main > img {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    object-position: center;
+    background: #e5e7e9;
+  }
+
+  .vehicle-page .pg-main .badge,
+  .vehicle-page .pg-count,
+  .vehicle-page .pg-expand,
+  .vehicle-page .pg-nav {
+    position: static;
+    inset: auto;
+    transform: none;
+  }
+
+  .vehicle-page .pg-main .badge {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    justify-self: start;
+    margin: 8px 0 0 8px;
+  }
+
+  .vehicle-page .pg-count {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    padding-inline: 6px;
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+
+  .vehicle-page .pg-nav {
+    grid-row: 3;
+    justify-self: center;
+    opacity: 1;
+    width: 44px;
+    height: 44px;
+  }
+
+  .vehicle-page .pg-prev { grid-column: 1; }
+  .vehicle-page .pg-next { grid-column: 3; }
+
+  .vehicle-page .pg-expand {
+    grid-row: 3;
+    grid-column: 2;
+    justify-content: center;
+    justify-self: stretch;
+    min-height: 44px;
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+
+  .vehicle-page .pg-thumb img,
+  .vehicle-page .lb-thumb img {
+    object-fit: contain;
+    background: #e5e7e9;
+  }
+}
