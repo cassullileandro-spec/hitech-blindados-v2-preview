@@ -15,8 +15,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 const META_ON = 'a gestão da qualidade ISO 9001, a gestão ambiental ISO 14001 e a auditoria de processos Bureau Veritas.';
 const META_OFF = 'a gestão ambiental ISO 14001, a auditoria de processos Bureau Veritas e a participação na Abrablin.';
-const INTRO_ON = 'As certificações de gestão, as auditorias e a participação em uma associação têm papéis próprios.';
-const INTRO_OFF = 'A certificação de gestão ambiental, as auditorias e a participação em uma associação têm papéis próprios.';
+const INTRO_ON = 'Conheça as certificações de gestão, a auditoria de processos e a participação da Hi-Tech no setor de blindagem.';
+const INTRO_OFF = 'Conheça a certificação de gestão ambiental, a auditoria de processos e a participação da Hi-Tech no setor de blindagem.';
 const CRED_ON = '<div class="hh-credentials">';
 const CRED_OFF = '<div class="hh-credentials hh-credentials--3">';
 const ANCORA_HOME = '<a href="homologacoes.html#iso-14001">';
@@ -30,7 +30,7 @@ function artigo(d) {
     ? d.certificados.map(c => `${esc(c.unidade)} — ${esc(c.numero)}`).join('; ')
     : esc(d.numero);
   const registro = d.certificados ? `Certificados: ${unidades}.` : `Certificado ${unidades}.`;
-  return `    <article><span class="homolog-label">Sistema de gestão</span><div class="homolog-credential-head"><img class="credential-seal" src="assets/logos/iso-vanzolini-hitech.webp" alt="${esc(d.certificadora)} — ISO 9001 — Sistema de Gestão Certificado" width="541" height="523" loading="lazy"><span class="homolog-credential">ISO 9001:2015</span></div><h3>Qualidade que se constrói <span class="light">em cada etapa.</span></h3><p>Sistema de gestão da qualidade certificado pela ${esc(d.certificadora)}. ${registro} Emissão: ${esc(d.emissao)}. Validade: ${esc(d.validade)}. Escopo: ${esc(d.escopo)}.</p><div class="homolog-links"><a class="tlink" href="${esc(d.pdf)}?v=${esc(d.versao)}" download="Hi-Tech-ISO-9001.pdf" data-doc hidden>Baixar os certificados (PDF) <span aria-hidden="true">↓</span></a><a class="tlink" href="https://www.hitechblindados.com.br/empresa/" target="_blank" rel="noopener">Informações institucionais ↗</a></div></article>\n`;
+  return `    <article><span class="homolog-label">Sistema de gestão</span><div class="homolog-credential-head"><img class="credential-seal" src="assets/logos/iso-vanzolini-hitech.webp" alt="${esc(d.certificadora)} — ISO 9001 — Sistema de Gestão Certificado" width="541" height="523" loading="lazy"><h3 class="homolog-credential">ISO 9001:2015</h3></div><p>Sistema de gestão da qualidade certificado pela ${esc(d.certificadora)}. Escopo: ${esc(d.escopo)}.</p><p class="homolog-credential-meta">${registro}<br>Emissão: ${esc(d.emissao)}. Validade: ${esc(d.validade)}.</p><div class="homolog-links"><a class="tlink" href="${esc(d.pdf)}?v=${esc(d.versao)}" download="Hi-Tech-ISO-9001.pdf" data-doc hidden aria-label="Baixar certificados ISO 9001 em PDF">Baixar PDF <span aria-hidden="true">↓</span></a><a class="tlink" href="https://www.hitechblindados.com.br/empresa/" target="_blank" rel="noopener">Sobre a Hi-Tech ↗</a></div></article>\n`;
 }
 const trocar = (t, de, para) => t.split(de).join(para);
 // Desligada, o CSS ganha um sufixo na versão (?v=...-iso-off) para o navegador não usar cópia velha sem as regras de organização dos certificados. Ligada, o sufixo some.
