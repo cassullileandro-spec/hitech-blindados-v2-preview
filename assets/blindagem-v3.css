@@ -61,6 +61,7 @@
 :root:not([data-theme="light"]) .tour-part-label { background:#102332e6; color:#e8f2f9; }
 .tour-section [hidden] { display:none!important; }
 .tour-section button:disabled { opacity:.45; cursor:wait; }
+.tour-stage[aria-busy="false"] .tour-controls button:disabled { cursor:default; }
 .tour-section :is(button,a,[tabindex]):focus-visible { outline:3px solid #2698d6; outline-offset:3px; }
 :root:not([data-theme="light"]) .tour-stage { color:#eef3f7; }
 :root:not([data-theme="light"]) .tour-stage::after { background:linear-gradient(#0d1c2bf2,#0d1c2bb3 45%,transparent); }

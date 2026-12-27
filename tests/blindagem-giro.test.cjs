@@ -78,16 +78,16 @@ function setup(t, {width=1920, defer='', failures=new Set(), reduced=false}={}) 
     up:(x,y=100) => nodes.drag.fire('pointerup',{pointerId:1,clientX:x,clientY:y})};
 }
 
-test('prepares all 288 frames before rotating and keeps the latest drag while loading',async t => {
-  const s=setup(t,{defer:framePath(288)}); await flush();
-  assert.equal(s.requests.filter(url=>url.includes('/giro-quadros/')).length,288);
+test('prepares only the 217 frames of the 270-degree arc and keeps the latest drag while loading',async t => {
+  const s=setup(t,{defer:framePath(217)}); await flush();
+  assert.equal(s.requests.filter(url=>url.includes('/giro-quadros/')).length,217);
   assert.equal(s.nodes.pins.hidden,false);
   await s.down(400); await s.move(300); await s.move(200); s.paint();
   assert.equal(s.nodes.spin.hidden,true); assert.equal(s.actions.next.disabled,true);
   s.release(); await flush();
   assert.equal(s.nodes.spin.hidden,false); assert.equal(s.nodes.spin.src,framePath(161));
   assert.equal(s.actions.next.disabled,false);
-  assert.equal(s.requests.length,289);
+  assert.equal(s.requests.length,218);
 });
 
 for(const width of [390,768,1024,1920]) test(`approved drag, vertical scroll and cancellation at ${width}px`,async t => {
@@ -105,17 +105,43 @@ for(const width of [390,768,1024,1920]) test(`approved drag, vertical scroll and
   assert.equal(s.nodes.spin.src,framePath(1)); assert.equal(s.nodes.pins.hidden,false);
 });
 
-test('keyboard wraps through the sequence and explicit playback stops on blur',async t => {
+test('keyboard respects both endpoints and explicit playback stops on blur',async t => {
   const s=setup(t); await flush();
   await s.nodes.drag.fire('keydown',{key:'End'});
-  assert.equal(s.nodes.spin.src,framePath(288));
-  await s.nodes.drag.fire('keydown',{key:'ArrowRight'}); assert.equal(s.nodes.spin.src,framePath(10));
-  await s.nodes.drag.fire('keydown',{key:'ArrowLeft'}); assert.equal(s.nodes.spin.src,framePath(288));
+  assert.equal(s.nodes.spin.src,framePath(217));
+  await s.nodes.drag.fire('keydown',{key:'ArrowRight'}); assert.equal(s.nodes.spin.src,framePath(217));
+  await s.nodes.drag.fire('keydown',{key:'ArrowLeft'}); assert.equal(s.nodes.spin.src,framePath(207));
   await finishMotion(s,s.actions.home.fire('click')); await s.actions.play.fire('click');
   s.paint(0);s.paint(1000);assert.equal(s.nodes.spin.src,framePath(25));
   assert.equal(s.actions.play.attrs['aria-pressed'],'true');
   await s.window.fire('blur'); s.paint(2000);
   assert.equal(s.nodes.spin.src,framePath(25));assert.equal(s.actions.play.attrs['aria-pressed'],'false');
+});
+
+test('playback stops at 270 degrees and a second play returns along the same arc',async t => {
+  const s=setup(t); await flush();
+  await s.actions.play.fire('click');s.paint(0);s.paint(9000);
+  assert.equal(s.nodes.spin.src,framePath(217));
+  assert.equal(s.actions.next.disabled,true);assert.equal(s.actions.previous.disabled,false);
+  assert.equal(s.actions.play.attrs['aria-pressed'],'false');
+  assert.equal(s.nodes.pins.hidden,true);
+  await s.actions.play.fire('click');s.paint(10000);s.paint(11000);
+  assert.equal(s.nodes.spin.src,framePath(193));
+  s.paint(19000);assert.equal(s.nodes.spin.src,framePath(1));
+  assert.equal(s.actions.previous.disabled,true);assert.equal(s.actions.next.disabled,false);
+  assert.equal(s.actions.play.attrs['aria-pressed'],'false');
+  assert.equal(s.nodes.pins.hidden,false);
+  assert(!s.requests.some(url=>/\/giro-quadros\/02(?:1[89]|[2-8]\d)\.webp/.test(url)));
+});
+
+test('drag never crosses either endpoint and reverses immediately at the limit',async t => {
+  const s=setup(t);await flush();
+  await s.down(300);await s.move(-100);s.paint();
+  assert.equal(s.nodes.spin.src,framePath(217));
+  await s.move(-80);s.paint();assert.equal(s.nodes.spin.src,framePath(201));
+  await s.move(400);s.paint();assert.equal(s.nodes.spin.src,framePath(1));
+  await s.move(380);s.paint();assert.equal(s.nodes.spin.src,framePath(17));
+  await s.up(380);
 });
 
 test('all six photo cuts retain zoom 1.15, matching card and focus return',async t => {
@@ -195,13 +221,14 @@ test('return from an intermediate angle advances through the original sequence b
 
 test('return to overview keeps the turntable visible until the opening angle is restored',async t => {
   const s=setup(t); await flush();
-  for(let i=0;i<10;i++) await s.actions.next.fire('click');
+  await s.nodes.drag.fire('keydown',{key:'End'});
+  assert.equal(s.nodes.spin.src,framePath(217));
   const before=s.nodes.spin.src;
   const home=s.actions.home.fire('click');
   assert.equal(s.nodes.spin.src,before);
   assert.equal(s.nodes.spin.hidden,false);
   s.paint(0);s.paint(500);
-  assert.notEqual(s.nodes.spin.src,before);
+  assert(s.nodes.spin.src < before,'Returns backwards rather than crossing the removed arc');
   assert.equal(s.nodes.spin.hidden,false);
   for(let t=600;t<=2500;t+=100){s.paint(t);await flush();}
   await home;
@@ -210,7 +237,7 @@ test('return to overview keeps the turntable visible until the opening angle is 
 });
 
 test('a failed frame keeps photo and points usable and retries only the failed asset',async t => {
-  const bad=framePath(288),s=setup(t,{failures:new Set([bad])}); await flush();
+  const bad=framePath(217),s=setup(t,{failures:new Set([bad])}); await flush();
   await s.actions.next.fire('click');
   assert.match(s.nodes.status.textContent,/Não foi possível/);assert.equal(s.nodes.retry.hidden,false);
   assert.equal(s.nodes.spin.hidden,true);assert.equal(s.nodes.pins.hidden,false);
@@ -220,7 +247,7 @@ test('a failed frame keeps photo and points usable and retries only the failed a
 });
 
 test('returning home during a pending rotation prevents late playback',async t => {
-  const s=setup(t,{defer:framePath(288)});await flush();
+  const s=setup(t,{defer:framePath(217)});await flush();
   const pending=s.actions.play.fire('click');await flush();await finishMotion(s,s.actions.home.fire('click'));
   s.release();await pending;await flush();s.paint(1000);
   assert.equal(s.nodes.spin.hidden,true);assert.equal(s.nodes.pins.hidden,false);
@@ -242,7 +269,7 @@ test('published page points to exactly the available sequence and keeps the over
   assert.deepEqual(files,Array.from({length:288},(_,i)=>`${String(i+1).padStart(4,'0')}.webp`));
   assert.deepEqual(fs.readFileSync(path.join(root,'assets/media/showroom-03/visao-geral.webp')),fs.readFileSync(path.join(root,'assets/media/showroom-03/giro-quadros/0001.webp')));
   assert.match(html,/<img class="tour-spin"[^>]+width="1920"[^>]+height="1080"/);
-  assert.doesNotMatch(html,/<video class="tour-spin"/);assert.match(html,/aria-valuemax="287"/);
+  assert.doesNotMatch(html,/<video class="tour-spin"/);assert.match(html,/aria-valuemax="216"/);
   const css=fs.readFileSync(path.join(root,'assets/blindagem-v3.css'),'utf8');
   assert.match(css,/\.tour-detail \{ position:absolute; z-index:5/);
   assert.match(css,/\.tour-stage \{[^}]*aspect-ratio:16\/9/);

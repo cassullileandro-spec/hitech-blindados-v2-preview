@@ -14,31 +14,36 @@
   const hint = stage.querySelector('#tour-hint');
   const play = stage.querySelector('[data-action="play"]');
   const retry = stage.querySelector('[data-action="retry"]');
+  const rotationButtons = [...stage.querySelectorAll('[data-action="previous"], [data-action="next"], [data-action="play"]')];
   const parts = [...stage.querySelectorAll('[data-part]')];
   const articles = [...panel.querySelectorAll('[data-detail]')];
   const keys = articles.map(article => article.dataset.detail);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const images = new Map();
-  const FRAME_COUNT = 288;
+  const ROTATION_DEGREES = 270;
+  // Mesma cadência angular da sequência original de 288 quadros por volta.
+  const FRAMES_PER_DEGREE = 288 / 360;
+  const LAST_FRAME = Math.round(ROTATION_DEGREES * FRAMES_PER_DEGREE);
+  const FRAME_COUNT = LAST_FRAME + 1;
   // Os seis cortes compartilham uma única câmera de detalhe.
   const DETAIL_VIEW = [.05,.04,1.15];
   let active = null, ready = false, busy = false, revision = 0, fade = null, previousFade = null;
   let sequencePromise = null, sequenceReady = false, frame = 0, drag = null, requestedFrame = 0;
   let retryAction = null, lastTrigger = null, pendingFrame = null, paint = 0, playFrame = 0;
-  let playing = false, playRequested = false, fromSpin = false;
+  let playing = false, playRequested = false, fromSpin = false, playDirection = 1;
   const cutSource = key => `assets/media/showroom-03/cortes/${key}.webp?v=20261218`;
   const frameSource = index => `assets/media/showroom-03/giro-quadros/${String(index + 1).padStart(4,'0')}.webp?v=20261218`;
-  const wrap = value => (Math.round(value) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT;
+  const clampFrame = value => Math.max(0, Math.min(LAST_FRAME, Math.round(value)));
   function showFrame(value) {
-    frame = wrap(value);
+    frame = clampFrame(value);
     const source = frameSource(frame);
     if (spin.getAttribute('src') !== source) spin.src = source;
     dragSurface.setAttribute('aria-valuenow', String(frame));
-    dragSurface.setAttribute('aria-valuetext', `Quadro ${frame + 1} de ${FRAME_COUNT}`);
-    syncPins();
+    dragSurface.setAttribute('aria-valuetext', `Ângulo ${Math.round(frame / FRAMES_PER_DEGREE)}° de ${ROTATION_DEGREES}°`);
+    syncRotationControls(); syncPins();
   }
   function queueFrame(value) {
-    pendingFrame = wrap(value);
+    pendingFrame = clampFrame(value);
     if (paint) return;
     paint = requestAnimationFrame(() => {
       const target = pendingFrame;
@@ -56,18 +61,22 @@
   }
   function start() {
     const first = frame;
+    if (first === 0) playDirection = 1;
+    else if (first === LAST_FRAME) playDirection = -1;
+    const direction = playDirection;
     let started = null;
     playing = true;
     play.textContent = 'Pausar giro'; play.setAttribute('aria-pressed', 'true');
     function tick(now) {
       if (!playing) return;
       if (started === null) started = now;
-      showFrame(first + Math.floor((now - started) * 24 / 1000));
+      showFrame(first + direction * Math.floor((now - started) * 24 / 1000));
+      if (frame === (direction > 0 ? LAST_FRAME : 0)) { stop(); return; }
       playFrame = requestAnimationFrame(tick);
     }
     playFrame = requestAnimationFrame(tick);
   }
-  // Reposicionar usando os próprios quadros do giro, pelo caminho angular mais curto.
+  // Voltar ao ângulo inicial pela mesma sequência, sem atravessar os 90° removidos.
   function alignOpening(ticket) {
     if (spin.hidden || frame === 0) return Promise.resolve();
     if (reduced.matches || document.hidden) {
@@ -75,7 +84,7 @@
       return Promise.resolve();
     }
     const origin = frame;
-    const distance = origin <= FRAME_COUNT / 2 ? -origin : FRAME_COUNT - origin;
+    const distance = -origin;
     const duration = Math.max(240, Math.min(2400, Math.abs(distance) * 16));
     return new Promise(resolve => {
       let started = null;
@@ -91,11 +100,19 @@
       requestAnimationFrame(tick);
     });
   }
+  function syncRotationControls() {
+    const current = spin.hidden ? 0 : frame;
+    for (const button of rotationButtons) {
+      button.disabled = busy || !ready ||
+        (button.dataset.action === 'previous' && current === 0) ||
+        (button.dataset.action === 'next' && current === LAST_FRAME);
+    }
+  }
   function setBusy(value) {
     busy = value;
     stage.setAttribute('aria-busy', String(value));
     dragSurface.setAttribute('aria-disabled', String(value || !ready));
-    stage.querySelectorAll('[data-action="previous"], [data-action="next"], [data-action="play"]').forEach(button => { button.disabled = value || !ready; });
+    syncRotationControls();
   }
   function moveCamera(key) {
     const [x,y,preferredScale] = DETAIL_VIEW;
@@ -127,7 +144,7 @@
     }
     camera.style.transform = `translate(${offsetX*100}%, ${offsetY*100}%) scale(${scale})`;
   }
-  const HINT_SPIN = 'Arraste para girar. “Visão geral” traz os pontos de proteção.';
+  const HINT_SPIN = 'Arraste para explorar os 270°. “Visão geral” traz os pontos de proteção.';
   function hidePreviousCut() {
     previousFade?.cancel(); previousFade = null; previousCut.hidden = true;
   }
@@ -166,7 +183,7 @@
   // Os pontos correspondem ao ângulo inicial, também usado pela foto e pelos cortes.
   function syncPins() {
     if (!ready || active || busy) return;
-    const rest = spin.hidden || (!playing && !drag?.active && (frame < 4 || frame >= FRAME_COUNT - 4));
+    const rest = spin.hidden || (!playing && !drag?.active && frame === 0);
     pins.hidden = !rest;
     if (!spin.hidden) hint.textContent = rest ? 'Arraste para girar. Toque nos números para explorar.' : HINT_SPIN;
   }
@@ -271,7 +288,7 @@
   }
   async function spinTo(value, autoplay = false) {
     const ticket = ++revision;
-    requestedFrame = wrap(value);
+    requestedFrame = clampFrame(value);
     stop(); playRequested = autoplay; closePanel(); pins.hidden = true; retry.hidden = true; setBusy(true);
     status.textContent = 'Preparando o giro…';
     try {
@@ -302,7 +319,7 @@
   dragSurface.addEventListener('keydown',event => {
     if (!ready || busy) return;
     const current = spin.hidden ? 0 : frame;
-    const target = {ArrowLeft:current-10,ArrowRight:current+10,ArrowUp:current+10,ArrowDown:current-10,Home:0,End:FRAME_COUNT-1}[event.key];
+    const target = {ArrowLeft:current-10,ArrowRight:current+10,ArrowUp:current+10,ArrowDown:current-10,Home:0,End:LAST_FRAME}[event.key];
     if (target === undefined) return;
     event.preventDefault();
     if(event.key==='Home') overview(); else spinTo(target);
@@ -321,7 +338,10 @@
     }
     if(event.cancelable) event.preventDefault();
     // Mesma sensibilidade da prévia aprovada: um pixel de arraste equivale a cerca de um grau.
-    requestedFrame=wrap(drag.start-Math.round(dx*FRAME_COUNT/360));
+    const target = drag.start - Math.round(dx * FRAMES_PER_DEGREE);
+    requestedFrame = clampFrame(target);
+    // Ao alcançar um limite, inverter o arraste deve responder imediatamente.
+    if (target !== requestedFrame) { drag.start = requestedFrame; drag.x = event.clientX; }
     if(busy) return;
     if(!sequenceReady) { spinTo(requestedFrame); return; }
     spin.hidden=false; queueFrame(requestedFrame); hint.textContent=HINT_SPIN;
