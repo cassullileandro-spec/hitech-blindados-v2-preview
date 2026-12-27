@@ -151,7 +151,7 @@ test('switching cuts keeps the same camera and preserves the previous cut until 
   assert.equal(s.nodes.cut.hidden,false);
 });
 
-test('six cards reveal their cuts over the aligned first frame; touch zoom returns to 1x',async t => {
+test('six cards reveal their cuts over the aligned first frame; taps keep the spin at 1x',async t => {
   const s=setup(t); await flush();await s.actions.next.fire('click');
   for(const [index] of keys.entries()) {
     await finishMotion(s,s.parts[index].fire('click'));
@@ -164,9 +164,15 @@ test('six cards reveal their cuts over the aligned first frame; touch zoom retur
     assert.equal(s.nodes.camera.style.transform,'none');assert.equal(s.nodes.pins.hidden,false);
   }
   await s.down(200);await s.up(200);
-  assert.match(s.nodes.camera.style.transform,/scale\(1\.15\)/);assert.equal(s.nodes.pins.hidden,true);
-  await s.down(200);await s.up(200);
   assert.equal(s.nodes.camera.style.transform,'none');assert.equal(s.nodes.pins.hidden,false);
+  await s.actions.play.fire('click');s.paint(0);s.paint(1000);
+  const currentFrame=s.nodes.spin.src;
+  await s.down(200);await s.up(200);s.paint(2000);
+  assert.equal(s.nodes.camera.style.transform,'none');
+  assert.equal(s.nodes.spin.src,currentFrame,'A tap pauses without changing the angle or scale');
+  assert.equal(s.actions.play.attrs['aria-pressed'],'false');
+  await s.down(200);await s.up(200);
+  assert.equal(s.nodes.camera.style.transform,'none');
 });
 
 test('return from an intermediate angle advances through the original sequence before revealing the cut',async t => {

@@ -25,7 +25,7 @@
   let active = null, ready = false, busy = false, revision = 0, fade = null, previousFade = null;
   let sequencePromise = null, sequenceReady = false, frame = 0, drag = null, requestedFrame = 0;
   let retryAction = null, lastTrigger = null, pendingFrame = null, paint = 0, playFrame = 0;
-  let playing = false, playRequested = false, fromSpin = false, spinZoom = false;
+  let playing = false, playRequested = false, fromSpin = false;
   const cutSource = key => `assets/media/showroom-03/cortes/${key}.webp?v=20261218`;
   const frameSource = index => `assets/media/showroom-03/giro-quadros/${String(index + 1).padStart(4,'0')}.webp?v=20261218`;
   const wrap = value => (Math.round(value) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT;
@@ -127,18 +127,7 @@
     }
     camera.style.transform = `translate(${offsetX*100}%, ${offsetY*100}%) scale(${scale})`;
   }
-  const TAP_ZOOM = 1.15;
-  const HINT_SPIN = 'Arraste para girar. Toque no carro para aproximar. “Visão geral” traz os pontos de proteção.';
-  function zoomAt(fx, fy) {
-    const edge = 1 - TAP_ZOOM, pick = value => Math.min(0, Math.max(edge, .5 - TAP_ZOOM * value));
-    camera.style.transform = `translate(${pick(fx)*100}%, ${pick(fy)*100}%) scale(${TAP_ZOOM})`;
-    spinZoom = true; pins.hidden = true;
-    hint.textContent = 'Toque no carro para voltar ao tamanho normal.';
-  }
-  function zoomOut() {
-    if (!spinZoom) return;
-    spinZoom = false; moveCamera(null); syncPins();
-  }
+  const HINT_SPIN = 'Arraste para girar. “Visão geral” traz os pontos de proteção.';
   function hidePreviousCut() {
     previousFade?.cancel(); previousFade = null; previousCut.hidden = true;
   }
@@ -170,13 +159,13 @@
     });
   }
   function closePanel() {
-    active = null; spinZoom = false; panel.hidden = true; stage.classList.remove('has-detail'); stage.classList.remove('is-returning');
+    active = null; panel.hidden = true; stage.classList.remove('has-detail'); stage.classList.remove('is-returning');
     parts.forEach(button => button.setAttribute('aria-expanded', 'false'));
     moveCamera(null); hideCut();
   }
   // Os pontos correspondem ao ângulo inicial, também usado pela foto e pelos cortes.
   function syncPins() {
-    if (!ready || active || busy || spinZoom) return;
+    if (!ready || active || busy) return;
     const rest = spin.hidden || (!playing && !drag?.active && (frame < 4 || frame >= FRAME_COUNT - 4));
     pins.hidden = !rest;
     if (!spin.hidden) hint.textContent = rest ? 'Arraste para girar. Toque nos números para explorar.' : HINT_SPIN;
@@ -242,7 +231,7 @@
     const overSpin = !spin.hidden && sequenceReady;
     stop(); drag = null;
     const crossfade = keepCutForTransition();
-    spinZoom = false; pins.hidden = true; retry.hidden = true; setBusy(true);
+    pins.hidden = true; retry.hidden = true; setBusy(true);
     const returning = overSpin && frame !== 0 && !reduced.matches;
     if (!overSpin) spin.hidden = true;
     if (returning) stage.classList.add('is-returning');
@@ -309,7 +298,7 @@
     if (action === 'play') return playing ? stop() : spinTo(spin.hidden ? 0 : frame,true);
     if (action === 'previous' || action === 'next') return spinTo((spin.hidden ? 0 : frame)+(action==='previous'?-10:10));
   }));
-  stage.addEventListener('keydown',event => { if(event.key!=='Escape') return; if(active) closeDetail(lastTrigger); else zoomOut(); });
+  stage.addEventListener('keydown',event => { if(event.key==='Escape' && active) closeDetail(lastTrigger); });
   dragSurface.addEventListener('keydown',event => {
     if (!ready || busy) return;
     const current = spin.hidden ? 0 : frame;
@@ -337,18 +326,11 @@
     if(!sequenceReady) { spinTo(requestedFrame); return; }
     spin.hidden=false; queueFrame(requestedFrame); hint.textContent=HINT_SPIN;
   });
-  dragSurface.addEventListener('pointerup',event=>{
-    if (!drag || drag.active || event.pointerId!==drag.id || !ready || busy || active || spin.hidden || !sequenceReady) return;
-    if (spinZoom) return zoomOut();
-    const box = dragSurface.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    zoomAt((event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
-  });
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>dragSurface.addEventListener(type,()=>{drag=null; syncPins();}));
   spin.addEventListener('error',()=>{
     if(spin.hidden) return;
     images.delete(frameSource(frame)); sequenceReady=false; sequencePromise=null;
-    ++revision; stop(); spinZoom=false; moveCamera(null); spin.hidden=true; pins.hidden=!ready; setBusy(false);
+    ++revision; stop(); moveCamera(null); spin.hidden=true; pins.hidden=!ready; setBusy(false);
     status.textContent='O giro foi interrompido. Os seis pontos continuam disponíveis.';
     retryAction=()=>spinTo(0); retry.hidden=false;
   });
